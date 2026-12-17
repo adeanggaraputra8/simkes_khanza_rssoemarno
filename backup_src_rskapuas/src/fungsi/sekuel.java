@@ -12,6 +12,8 @@
 
 package fungsi;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.awt.Canvas;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -22,6 +24,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -2398,5 +2401,36 @@ public final class sekuel {
         return angka;
     }
    
+   public String CariPetugas(String kode) {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root;
+        JsonNode response;
+        FileReader myObj=null;
+        String iyem="";
+        try {
+            myObj = new FileReader("./cache/petugas.iyem");
+            root = mapper.readTree(myObj);
+            response = root.path("petugas");
+            if(response.isArray()){
+                for(JsonNode list:response){
+                    if(list.path("NIP").asText().equalsIgnoreCase(kode)){
+                        iyem=list.path("NamaPetugas").asText();
+                        break;
+                    }
+                }
+            }
+            myObj.close();
+        } catch (Exception ex) {
+            System.out.println("Notifikasi : "+ex);
+        }finally {
+            if (myObj != null) try { myObj.close(); } catch (Exception e) {}
+            response = null;
+            root = null;
+        }
+        if(iyem.equals("")){
+            iyem=cariIsi("select petugas.nama from petugas where petugas.nip=?",kode);
+        }
+        return iyem;
+    }
 
 }

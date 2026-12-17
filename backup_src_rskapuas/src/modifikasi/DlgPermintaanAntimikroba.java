@@ -203,7 +203,10 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
     private void initComponents() {
 
         jPopupMenu1 = new javax.swing.JPopupMenu();
-        MnCatatanObservasiIGD = new javax.swing.JMenuItem();
+        MnDisetujui = new javax.swing.JMenuItem();
+        MnDitunda = new javax.swing.JMenuItem();
+        MnDitolak = new javax.swing.JMenuItem();
+        MnDisetujiCatatan = new javax.swing.JMenuItem();
         JK = new widget.TextBox();
         Umur = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
@@ -283,19 +286,61 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
-        MnCatatanObservasiIGD.setBackground(new java.awt.Color(255, 255, 254));
-        MnCatatanObservasiIGD.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        MnCatatanObservasiIGD.setForeground(new java.awt.Color(50, 50, 50));
-        MnCatatanObservasiIGD.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
-        MnCatatanObservasiIGD.setText("Formulir Catatan Observasi Rawat Inap");
-        MnCatatanObservasiIGD.setName("MnCatatanObservasiIGD"); // NOI18N
-        MnCatatanObservasiIGD.setPreferredSize(new java.awt.Dimension(260, 26));
-        MnCatatanObservasiIGD.addActionListener(new java.awt.event.ActionListener() {
+        MnDisetujui.setBackground(new java.awt.Color(255, 255, 254));
+        MnDisetujui.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDisetujui.setForeground(new java.awt.Color(50, 50, 50));
+        MnDisetujui.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDisetujui.setText("Disetujui");
+        MnDisetujui.setName("MnDisetujui"); // NOI18N
+        MnDisetujui.setPreferredSize(new java.awt.Dimension(260, 26));
+        MnDisetujui.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                MnCatatanObservasiIGDActionPerformed(evt);
+                MnDisetujuiActionPerformed(evt);
             }
         });
-        jPopupMenu1.add(MnCatatanObservasiIGD);
+        jPopupMenu1.add(MnDisetujui);
+
+        MnDitunda.setBackground(new java.awt.Color(255, 255, 254));
+        MnDitunda.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDitunda.setForeground(new java.awt.Color(50, 50, 50));
+        MnDitunda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDitunda.setText("Ditunda");
+        MnDitunda.setName("MnDitunda"); // NOI18N
+        MnDitunda.setPreferredSize(new java.awt.Dimension(260, 26));
+        MnDitunda.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDitundaActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnDitunda);
+
+        MnDitolak.setBackground(new java.awt.Color(255, 255, 254));
+        MnDitolak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDitolak.setForeground(new java.awt.Color(50, 50, 50));
+        MnDitolak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDitolak.setText("Ditolak");
+        MnDitolak.setName("MnDitolak"); // NOI18N
+        MnDitolak.setPreferredSize(new java.awt.Dimension(260, 26));
+        MnDitolak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDitolakActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnDitolak);
+
+        MnDisetujiCatatan.setBackground(new java.awt.Color(255, 255, 254));
+        MnDisetujiCatatan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnDisetujiCatatan.setForeground(new java.awt.Color(50, 50, 50));
+        MnDisetujiCatatan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnDisetujiCatatan.setText("Disetujui dgn Cat");
+        MnDisetujiCatatan.setName("MnDisetujiCatatan"); // NOI18N
+        MnDisetujiCatatan.setPreferredSize(new java.awt.Dimension(260, 26));
+        MnDisetujiCatatan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnDisetujiCatatanActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnDisetujiCatatan);
 
         JK.setHighlighter(null);
         JK.setName("JK"); // NOI18N
@@ -473,7 +518,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-10-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-11-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -487,7 +532,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-10-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-11-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -583,7 +628,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         TPasien.setBounds(336, 10, 285, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "28-10-2026" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-11-2026" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy");
         Tanggal.setName("Tanggal"); // NOI18N
         Tanggal.setOpaque(false);
@@ -839,9 +884,14 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         FormInput.add(jLabel14);
         jLabel14.setBounds(210, 190, 70, 23);
 
-        cmbKultur.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya", " " }));
+        cmbKultur.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
         cmbKultur.setName("cmbKultur"); // NOI18N
         cmbKultur.setPreferredSize(new java.awt.Dimension(62, 28));
+        cmbKultur.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbKulturItemStateChanged(evt);
+            }
+        });
         cmbKultur.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 cmbKulturKeyPressed(evt);
@@ -993,12 +1043,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
                 GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TKdbangsal.getText(),TKeluhan.getText(),TNmAntibiotik.getText(),TDosis.getText(),
                 cmbIndikasi.getSelectedItem().toString(),cmbKultur.getSelectedItem().toString(),KetKultur.getText(),TAlasanPermintaan.getText(),"-",Tkddokter.getText()
             })==true){
-                tabMode.addRow(new String[]{
-                    TNoRw.getText(),TNoRM.getText(),TPasien.getText(),Umur.getText(),JK.getText(),TglLahir.getText(),TKdbangsal.getText(),
-                    Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
-                    GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TKdbangsal.getText(),TKeluhan.getText(),TNmAntibiotik.getText(),TDosis.getText(),
-                    cmbIndikasi.getSelectedItem().toString(),cmbKultur.getSelectedItem().toString(),KetKultur.getText(),TAlasanPermintaan.getText(),"-",Tkddokter.getText()
-                });
+                tampil();
                 LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }   
@@ -1030,7 +1075,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
             if(akses.getkode().equals("Admin Utama")){
                 hapus();
             }else{
-                if(!Tkddokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString())){
+                if(!Tkddokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString())){
                     hapus();
                 }else{
                     JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
@@ -1243,30 +1288,30 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         Valid.pindah(evt,Detik,GCS);
     }//GEN-LAST:event_BtnDokterKeyPressed
 
-    private void MnCatatanObservasiIGDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCatatanObservasiIGDActionPerformed
-        if(tbObat.getSelectedRow()>-1){
-            Map<String, Object> param = new HashMap<>();
-            param.put("namars",akses.getnamars());
-            param.put("alamatrs",akses.getalamatrs());
-            param.put("kotars",akses.getkabupatenrs());
-            param.put("propinsirs",akses.getpropinsirs());
-            param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());   
-            dpjp=Sequel.cariIsi("select dokter.nm_dokter from dpjp_ranap inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where dpjp_ranap.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-            if(dpjp.equals("")){
-                dpjp=Sequel.cariIsi("select dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
-            }
-            param.put("dpjp",dpjp);   
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
-            Valid.MyReportqry("rptFormulirCatatanObservasiRanap.jasper","report","::[ Formulir Catatan Observasi Rawat Inap ]::",
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
-                    "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap.tgl_perawatan,catatan_observasi_ranap.jam_rawat,catatan_observasi_ranap.gcs,"+
-                    "catatan_observasi_ranap.td,catatan_observasi_ranap.hr,catatan_observasi_ranap.rr,catatan_observasi_ranap.suhu,catatan_observasi_ranap.spo2,"+
-                    "petugas.nama from catatan_observasi_ranap inner join reg_periksa on catatan_observasi_ranap.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join petugas on catatan_observasi_ranap.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
-        }
-    }//GEN-LAST:event_MnCatatanObservasiIGDActionPerformed
+    private void MnDisetujuiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDisetujuiActionPerformed
+//        if(tbObat.getSelectedRow()>-1){
+//            Map<String, Object> param = new HashMap<>();
+//            param.put("namars",akses.getnamars());
+//            param.put("alamatrs",akses.getalamatrs());
+//            param.put("kotars",akses.getkabupatenrs());
+//            param.put("propinsirs",akses.getpropinsirs());
+//            param.put("kontakrs",akses.getkontakrs());
+//            param.put("emailrs",akses.getemailrs());   
+//            dpjp=Sequel.cariIsi("select dokter.nm_dokter from dpjp_ranap inner join dokter on dpjp_ranap.kd_dokter=dokter.kd_dokter where dpjp_ranap.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+//            if(dpjp.equals("")){
+//                dpjp=Sequel.cariIsi("select dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+//            }
+//            param.put("dpjp",dpjp);   
+//            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+//            Valid.MyReportqry("rptFormulirCatatanObservasiRanap.jasper","report","::[ Formulir Catatan Observasi Rawat Inap ]::",
+//                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
+//                    "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap.tgl_perawatan,catatan_observasi_ranap.jam_rawat,catatan_observasi_ranap.gcs,"+
+//                    "catatan_observasi_ranap.td,catatan_observasi_ranap.hr,catatan_observasi_ranap.rr,catatan_observasi_ranap.suhu,catatan_observasi_ranap.spo2,"+
+//                    "petugas.nama from catatan_observasi_ranap inner join reg_periksa on catatan_observasi_ranap.no_rawat=reg_periksa.no_rawat "+
+//                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+//                    "inner join petugas on catatan_observasi_ranap.nip=petugas.nip where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+//        }
+    }//GEN-LAST:event_MnDisetujuiActionPerformed
 
     private void GCSKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_GCSKeyPressed
         Valid.pindah(evt,BtnDokter,TD);
@@ -1289,36 +1334,56 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
     }//GEN-LAST:event_RRKeyPressed
 
     private void SPOKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SPOKeyPressed
-        Valid.pindah(evt,Suhu,BtnSimpan);
+        Valid.pindah(evt,Suhu,TKeluhan);
     }//GEN-LAST:event_SPOKeyPressed
 
     private void KetKulturKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KetKulturKeyPressed
-        // TODO add your handling code here:
+        Valid.pindah(evt,cmbKultur,TAlasanPermintaan);
     }//GEN-LAST:event_KetKulturKeyPressed
 
     private void cmbKulturKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cmbKulturKeyPressed
-
+          Valid.pindah(evt,cmbIndikasi,KetKultur);
     }//GEN-LAST:event_cmbKulturKeyPressed
 
     private void cmbIndikasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_cmbIndikasiKeyPressed
-        // TODO add your handling code here:
+          Valid.pindah(evt,TDosis,cmbKultur);
     }//GEN-LAST:event_cmbIndikasiKeyPressed
 
     private void TDosisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TDosisKeyPressed
-        // TODO add your handling code here:
+          Valid.pindah(evt,TNmAntibiotik,cmbIndikasi);
     }//GEN-LAST:event_TDosisKeyPressed
 
     private void TNmAntibiotikKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNmAntibiotikKeyPressed
-
+            Valid.pindah(evt,TKeluhan,TDosis);
     }//GEN-LAST:event_TNmAntibiotikKeyPressed
 
     private void TAlasanPermintaanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TAlasanPermintaanKeyPressed
-        // TODO add your handling code here:
+          Valid.pindah(evt,KetKultur,BtnSimpan);
     }//GEN-LAST:event_TAlasanPermintaanKeyPressed
 
     private void TKeluhanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKeluhanKeyPressed
-        Valid.pindah2(evt,TNmAntibiotik,TDosis);
+        Valid.pindah2(evt,SPO,TNmAntibiotik);
     }//GEN-LAST:event_TKeluhanKeyPressed
+
+    private void cmbKulturItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbKulturItemStateChanged
+         if(cmbKultur.getSelectedIndex()==0){
+             KetKultur.setVisible(false);
+         }else{
+             KetKultur.setVisible(true);
+         }
+    }//GEN-LAST:event_cmbKulturItemStateChanged
+
+    private void MnDitundaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDitundaActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_MnDitundaActionPerformed
+
+    private void MnDitolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDitolakActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_MnDitolakActionPerformed
+
+    private void MnDisetujiCatatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDisetujiCatatanActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_MnDisetujiCatatanActionPerformed
 
     /**
     * @param args the command line arguments
@@ -1359,7 +1424,10 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
     private widget.TextBox KetKultur;
     private widget.Label LCount;
     private widget.ComboBox Menit;
-    private javax.swing.JMenuItem MnCatatanObservasiIGD;
+    private javax.swing.JMenuItem MnDisetujiCatatan;
+    private javax.swing.JMenuItem MnDisetujui;
+    private javax.swing.JMenuItem MnDitolak;
+    private javax.swing.JMenuItem MnDitunda;
     private widget.TextBox NamaDokter;
     private javax.swing.JPanel PanelInput;
     private widget.TextBox RR;
@@ -1422,23 +1490,21 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         try{
             if(TCari.getText().toString().trim().equals("")){
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
-                    "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap.tgl_perawatan,catatan_observasi_ranap.jam_rawat,catatan_observasi_ranap.gcs,"+
-                    "catatan_observasi_ranap.td,catatan_observasi_ranap.hr,catatan_observasi_ranap.rr,catatan_observasi_ranap.suhu,catatan_observasi_ranap.spo2,"+
-                    "catatan_observasi_ranap.cairan,catatan_observasi_ranap.keterangan,catatan_observasi_ranap.nip,petugas.nama from catatan_observasi_ranap inner join reg_periksa on catatan_observasi_ranap.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join petugas on catatan_observasi_ranap.nip=petugas.nip where "+
-                    "catatan_observasi_ranap.tgl_perawatan between ? and ? order by catatan_observasi_ranap.tgl_perawatan");
+                    "SELECT pa.no_rawat,rp.no_rkm_medis,p.nm_pasien,CONCAT(rp.umurdaftar,' ',rp.sttsumur) as umur, p.jk, p.tgl_lahir,k.kd_bangsal,pa.tgl_perawatan,pa.jam_rawat,pa.gcs,pa.td,pa.hr,pa.rr,pa.suhu,pa.spo2,pa.keluhan,pa.antibiotik,pa.dosis,pa.indikasi,pa.hasil_kultur,pa.ket_kultur,pa.alasan_permintaan,pa.nip,pg.nama,pa.keterangan FROM permintaan_antimikroba pa " +
+                    "INNER JOIN pegawai pg on pg.nik=pa.nip " +
+                    "INNER JOIN kamar_inap ki ON ki.no_rawat=pa.no_rawat " +
+                    "INNER JOIN reg_periksa rp ON rp.no_rawat=ki.no_rawat " +
+                    "INNER JOIN pasien p on p.no_rkm_medis=rp.no_rkm_medis " +
+                    " where "+
+                    "pa.tgl_perawatan between ? and ? order by pa.tgl_perawatan");
             }else{
                 ps=koneksi.prepareStatement(
-                    "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,reg_periksa.umurdaftar,reg_periksa.sttsumur,"+
-                    "pasien.jk,pasien.tgl_lahir,catatan_observasi_ranap.tgl_perawatan,catatan_observasi_ranap.jam_rawat,catatan_observasi_ranap.gcs,"+
-                    "catatan_observasi_ranap.td,catatan_observasi_ranap.hr,catatan_observasi_ranap.rr,catatan_observasi_ranap.suhu,catatan_observasi_ranap.spo2,"+
-                    "catatan_observasi_ranap.cairan,catatan_observasi_ranap.keterangan,catatan_observasi_ranap.nip,petugas.nama from catatan_observasi_ranap inner join reg_periksa on catatan_observasi_ranap.no_rawat=reg_periksa.no_rawat "+
-                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                    "inner join petugas on catatan_observasi_ranap.nip=petugas.nip where "+
-                    "catatan_observasi_ranap.tgl_perawatan between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or catatan_observasi_ranap.nip like ? or petugas.nama like ?) "+
-                    "order by catatan_observasi_ranap.tgl_perawatan ");
+                    "SELECT pa.no_rawat,rp.no_rkm_medis,p.nm_pasien,CONCAT(rp.umurdaftar,' ',rp.sttsumur) as umur, p.jk, p.tgl_lahir,pa.kode_kamar,pa.tgl_perawatan,pa.jam_rawat,pa.gcs,pa.td,pa.hr,pa.rr,pa.suhu,pa.spo2,pa.keluhan,pa.antibiotik,pa.dosis,pa.indikasi,pa.hasil_kultur,pa.ket_kultur,pa.alasan_permintaan,pa.nip,pg.nama,pa.keterangan FROM permintaan_antimikroba pa " +
+                    "INNER JOIN reg_periksa rp ON rp.no_rawat=pa.no_rawat " +
+                    "INNER JOIN pasien p ON p.no_rkm_medis=rp.no_rkm_medis "+
+                    "LEFT JOIN pegawai pg ON pg.nik=pa.nip where "+
+                    "pa.tgl_perawatan between ? and ? and (pa.no_rawat like ? or rp.no_rkm_medis like ? or p.nm_pasien like ? or pa.antibiotik like ? or pa.indikasi like ? or pa.keterangan like ? or pg.nama like ?) "+
+                    "order by pa.tgl_perawatan ");
             }
                 
             try {
@@ -1453,16 +1519,20 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
                     ps.setString(5,"%"+TCari.getText()+"%");
                     ps.setString(6,"%"+TCari.getText()+"%");
                     ps.setString(7,"%"+TCari.getText()+"%");
+                    ps.setString(8,"%"+TCari.getText()+"%");
+                    ps.setString(9,"%"+TCari.getText()+"%");
                 }
                     
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new String[]{
                         rs.getString("no_rawat"),rs.getString("no_rkm_medis"),rs.getString("nm_pasien"),
-                        rs.getString("umurdaftar")+" "+rs.getString("sttsumur"),rs.getString("jk"),rs.getString("tgl_lahir"),
+                        rs.getString("umur"),rs.getString("jk"),rs.getString("tgl_lahir"),rs.getString("kode_kamar"),
                         rs.getString("tgl_perawatan"),rs.getString("jam_rawat"),rs.getString("gcs"),rs.getString("td"),
-                        rs.getString("hr"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo2"),rs.getString("cairan"),rs.getString("keterangan"),rs.getString("nip"),
-                        rs.getString("nama")
+                        rs.getString("hr"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo2"),rs.getString("keluhan"),
+                        rs.getString("antibiotik"),rs.getString("dosis"),rs.getString("indikasi"),rs.getString("hasil_kultur"),rs.getString("ket_kultur"),
+                        rs.getString("alasan_permintaan"),"",rs.getString("nip"),rs.getString("nama"),
+                        rs.getString("keterangan")
                     });
                 }
             } catch (Exception e) {
@@ -1534,7 +1604,7 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
             ps=koneksi.prepareStatement(
                     "select reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,pasien.tgl_lahir,reg_periksa.tgl_registrasi,reg_periksa.umurdaftar,reg_periksa.sttsumur,kamar.kd_bangsal "+
                     "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis inner join kamar_inap on reg_periksa.no_rawat=kamar_inap.no_rawat "+
-                    "inner join kamar on kamar.kd_kamar=kamar_inap.kd_kamar where reg_periksa.no_rawat=?");
+                    "inner join kamar on kamar.kd_kamar=kamar_inap.kd_kamar where reg_periksa.no_rawat=? order by kamar_inap.tgl_masuk desc,kamar_inap.jam_masuk desc limit 1");
             try {
                 ps.setString(1,TNoRw.getText());
                 rs=ps.executeQuery();
@@ -1562,19 +1632,55 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
         }
     }
     
-    public void setNoRm(String norwt, Date tgl2, String obat, String dosis) {
+    private void isiSoap() {
+        try {
+            ps=koneksi.prepareStatement(
+                    "SELECT pr.gcs,pr.tensi,pr.nadi,pr.respirasi,pr.suhu_tubuh,pr.spo2,pr.keluhan FROM pemeriksaan_ranap pr WHERE pr.no_rawat=? ORDER BY pr.tgl_perawatan DESC ,pr.jam_rawat DESC  LIMIT 1 ");
+            try {
+                ps.setString(1,TNoRw.getText());
+                rs=ps.executeQuery();
+                if(rs.next()){
+                    GCS.setText(rs.getString("gcs"));
+                    RR.setText(rs.getString("respirasi"));
+                    TD.setText(rs.getString("tensi"));
+                    HR.setText(rs.getString("nadi"));
+                    Suhu.setText(rs.getString("suhu_tubuh"));
+                    SPO.setText(rs.getString("spo2"));
+                    TKeluhan.setText(rs.getString("keluhan"));
+                }
+            } catch (Exception e) {
+                System.out.println("Notif : "+e);
+            } finally{
+                if(rs!=null){
+                    rs.close();
+                }
+                if(ps!=null){
+                    ps.close();
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : "+e);
+        }
+    }
+    
+    public void setNoRm(String norwt, Date tgl2, String obat, String dosis, String kddokter, String namadokter) {
         TNoRw.setText(norwt);
         TCari.setText(norwt);
         DTPCari2.setDate(tgl2);
+        TNmAntibiotik.setText(obat);
+        TDosis.setText(dosis);
+        Tkddokter.setText(kddokter);
+        NamaDokter.setText(namadokter);
         isRawat();
-        ChkInput.setSelected(false);
+        isiSoap();
+        ChkInput.setSelected(true);
         isForm();
     }
     
     private void isForm(){
         if(ChkInput.isSelected()==true){
             ChkInput.setVisible(false);
-            PanelInput.setPreferredSize(new Dimension(WIDTH,249));
+            PanelInput.setPreferredSize(new Dimension(WIDTH,275));
             FormInput.setVisible(true);      
             ChkInput.setVisible(true);
         }else if(ChkInput.isSelected()==false){           
@@ -1652,8 +1758,8 @@ public final class DlgPermintaanAntimikroba extends javax.swing.JDialog {
     private void ganti() {
         if(Sequel.mengedittf("permintaan_antimikroba","tgl_perawatan=? and jam_rawat=? and no_rawat=?","no_rawat=?,tgl_perawatan=?,jam_rawat=?,gcs=?,td=?,hr=?,rr=?,suhu=?,spo2=?,kd_kamar=?,keluhan=?,antibiotik=?,dosis=?,indikasi=?,hasil_kultur=?,ket_kultur=?,alasan_permintaan=?,nip=?",21,new String[]{
             TNoRw.getText(),Valid.SetTgl(Tanggal.getSelectedItem()+""),Jam.getSelectedItem()+":"+Menit.getSelectedItem()+":"+Detik.getSelectedItem(),
-            GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TKdbangsal.getText(),TKeluhan.getText(),TNmAntibiotik.getText(),TDosis.getText(),cmbIndikasi.getSelectedItem().toString(),cmbKultur.getSelectedItem().toString(),KetKultur.getText(),TAlasanPermintaan.getText(),Tkddokter.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),6).toString(),
-            tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+            GCS.getText(),TD.getText(),HR.getText(),RR.getText(),Suhu.getText(),SPO.getText(),TKdbangsal.getText(),TKeluhan.getText(),TNmAntibiotik.getText(),TDosis.getText(),cmbIndikasi.getSelectedItem().toString(),cmbKultur.getSelectedItem().toString(),KetKultur.getText(),TAlasanPermintaan.getText(),Tkddokter.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),7).toString(),
+            tbObat.getValueAt(tbObat.getSelectedRow(),8).toString(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
 //            tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
 //            tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),1);

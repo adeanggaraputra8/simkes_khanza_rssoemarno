@@ -26,15 +26,21 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import javax.swing.DefaultCellEditor;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
@@ -42,12 +48,14 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
+import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
 import org.jdesktop.swingx.autocomplete.AutoCompleteDecorator;
 import widget.Button;
+import modifikasi.DlgPermintaanAntimikroba;
 
 /**
  *
@@ -71,9 +79,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private WarnaTable2 warna2=new WarnaTable2();
     private WarnaTable2 warna3=new WarnaTable2();
     private DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
+    private DlgPermintaanAntimikroba antimikroba=new DlgPermintaanAntimikroba(null, false);
     public DlgCariDokter dokter=new DlgCariDokter(null,false);
     private String noracik="",aktifkanbatch="no",STOKKOSONGRESEP="no",qrystokkosong="",tampilkan_ppnobat_ralan="",status="",bangsal="",resep="",DEPOAKTIFOBAT="",
             kamar="",norawatibu="",kelas,bangsaldefault=Sequel.cariIsi("select set_lokasi.kd_bangsal from set_lokasi limit 1"),RESEPRAJALKEPLAN="no";
+    // Tambah kategori baru cukup di sini, contoh: {"K15","K16","K20"}
+    private static final String[] KATEGORI_ANTIMIKROBA={"K15"};
+    private static final boolean WAJIB_PERMINTAAN_ANTIMIKROBA=true;
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -1230,9 +1242,13 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         }else{
               
                                     int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, ada aturan pakai yang belum diisi, apa data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
-                                    if (reply == JOptionPane.YES_OPTION) {                 
+                                    if (reply == JOptionPane.YES_OPTION) {
+                                        
+//                                        if(!cekAntimikroba()){
+//                                            return;
+//                                        }
                                         ChkJln.setSelected(false);    
-                                        Sequel.AutoComitFalse();
+                                        Sequel.AutoComitFalse();                                        
                                         sukses=true;
                                         if(ubah==false){
                                             emptTeksobat();
@@ -1533,20 +1549,110 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     }//GEN-LAST:event_TabRawatMouseClicked
 
     private void tbObatResepRacikanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatResepRacikanKeyPressed
-        if(tbObatResepRacikan.getRowCount()!=0){
+//        if(tbObatResepRacikan.getRowCount()!=0){
+//            try {
+//                i=tbObatResepRacikan.getSelectedColumn();
+//                if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
+//                    if(i==5){
+//                        akses.setform("DlgCariObat");
+//                        aturanpakai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+//                        aturanpakai.setLocationRelativeTo(internalFrame1);
+//                        aturanpakai.setVisible(true);
+//                    }else if(i==3){
+//                        if(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),1).equals("")){
+//                            JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
+//                            tbObatResepRacikan.requestFocus();
+//                        }else{
+//                            metoderacik.isCek();
+//                            metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+//                            metoderacik.setLocationRelativeTo(internalFrame1);
+//                            metoderacik.setVisible(true);
+//                        }
+//                    }
+//                }else if(evt.getKeyCode()==KeyEvent.VK_SHIFT){
+//                    if(i==6){
+//                        TCari.requestFocus();
+//                    }
+//                }else if(evt.getKeyCode()==KeyEvent.VK_ENTER){
+//                    if(i==6){
+//                        tampildetailracikanresep();
+//                    }
+//                }
+//            } catch (Exception e) {
+//            }
+//        }
+
+ if(tbObatResepRacikan.getRowCount()!=0){
             try {
                 i=tbObatResepRacikan.getSelectedColumn();
                 if(evt.getKeyCode()==KeyEvent.VK_RIGHT){
                     if(i==5){
-                        akses.setform("DlgCariObat");
-                        aturanpakai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-                        aturanpakai.setLocationRelativeTo(internalFrame1);
+                        //pesanaktif=false;
+                        if (aturanpakai == null || !aturanpakai.isDisplayable()) {
+                            aturanpakai=new DlgCariAturanPakai(null,false);
+                            aturanpakai.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+                            aturanpakai.addWindowListener(new WindowAdapter() {
+                                @Override
+                                public void windowClosed(WindowEvent e) {
+                                    if(aturanpakai.getTable().getSelectedRow()!= -1){  
+                                        tbObatResepRacikan.setValueAt(aturanpakai.getTable().getValueAt(aturanpakai.getTable().getSelectedRow(),0).toString(),tbObatResepRacikan.getSelectedRow(),5);
+                                        tbObatResepRacikan.requestFocus();
+                                    }
+                                    aturanpakai=null;
+                                }
+                            });
+
+                            aturanpakai.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+                            aturanpakai.setLocationRelativeTo(internalFrame1);
+                        }
+                        if (aturanpakai == null) return;
+                        if (aturanpakai.isVisible()) {
+                            aturanpakai.toFront();
+                            return;
+                        }    
                         aturanpakai.setVisible(true);
                     }else if(i==3){
                         if(tbObatResepRacikan.getValueAt(tbObatResepRacikan.getSelectedRow(),1).equals("")){
                             JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
                             tbObatResepRacikan.requestFocus();
                         }else{
+                            DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
+        
+                            metoderacik.addWindowListener(new WindowListener() {
+                                @Override
+                                public void windowOpened(WindowEvent e) {}
+                                @Override
+                                public void windowClosing(WindowEvent e) {}
+                                @Override
+                                public void windowClosed(WindowEvent e) {
+                                    if(metoderacik.getTable().getSelectedRow()!= -1){  
+                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),1).toString(),tbObatResepRacikan.getSelectedRow(),2);
+                                        tbObatResepRacikan.setValueAt(metoderacik.getTable().getValueAt(metoderacik.getTable().getSelectedRow(),2).toString(),tbObatResepRacikan.getSelectedRow(),3);
+                                        tbObatResepRacikan.requestFocus();
+                                    }  
+                                }
+                                @Override
+                                public void windowIconified(WindowEvent e) {}
+                                @Override
+                                public void windowDeiconified(WindowEvent e) {}
+                                @Override
+                                public void windowActivated(WindowEvent e) {}
+                                @Override
+                                public void windowDeactivated(WindowEvent e) {}
+                            });
+
+                            metoderacik.getTable().addKeyListener(new KeyListener() {
+                                @Override
+                                public void keyTyped(KeyEvent e) {}
+                                @Override
+                                public void keyPressed(KeyEvent e) {
+                                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                                        metoderacik.dispose();
+                                    }
+                                }
+                                @Override
+                                public void keyReleased(KeyEvent e) {}
+                            }); 
                             metoderacik.isCek();
                             metoderacik.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                             metoderacik.setLocationRelativeTo(internalFrame1);
@@ -4747,6 +4853,9 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
             }
     }
     
+    
+    
+    
     private void getCekStok() {
         if(tbResep.getSelectedRow()!= -1){
             if(STOKKOSONGRESEP.equals("no")||STOKKOSONGRESEP.equals("yes")){
@@ -4779,6 +4888,211 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 }
             }
         }               
+    }
+    
+    private boolean cekAntimikroba(){
+        if(!status.equalsIgnoreCase("ranap")){
+            return true;
+        }
+ 
+        Set<String> kodeAMR=getKodeAntimikroba();
+        if(kodeAMR.isEmpty()){
+            return true;
+        }
+ 
+        // kode_brng -> {nama_brng, aturan_pakai}
+        Map<String,String[]> obatAMR=new LinkedHashMap<>();
+        for(int a=0;a<tbResep.getRowCount();a++){
+            try {
+                if(Valid.SetAngka(tbResep.getValueAt(a,1).toString())>0){
+                    String kode=tbResep.getValueAt(a,3).toString();
+                    if(kodeAMR.contains(kode)){
+                        obatAMR.put(kode,new String[]{
+                            tbResep.getValueAt(a,4).toString(),
+                            tbResep.getValueAt(a,2).toString()
+                        });
+                    }
+                }
+            } catch (Exception e) {
+            }
+        }
+        if(obatAMR.isEmpty()){
+            return true;
+        }
+ 
+        String tglResep=Valid.SetTgl(DTPBeri.getSelectedItem()+"");   // yyyy-MM-dd
+        StringBuilder peringatan=new StringBuilder();
+        // nama obat -> {tglAwal (yyyy-MM-dd), jumlah permintaan wajib}
+        Map<String,Object[]> perluForm=new LinkedHashMap<>();
+        StringBuilder namaForm=new StringBuilder();
+        StringBuilder dosisForm=new StringBuilder();
+ 
+        for(Map.Entry<String,String[]> obat:obatAMR.entrySet()){
+            String nama=obat.getValue()[0];
+            String aturan=obat.getValue()[1];
+            Object[] riwayat=getRiwayatAntimikroba(obat.getKey(),tglResep);
+            int jmlHari=(Integer)riwayat[0];
+            String tglAwal=riwayat[1].toString().equals("")?tglResep:riwayat[1].toString();
+            int wajib=(jmlHari>=7)?2:1;
+            int sudah=hitungPermintaan(nama,tglAwal);
+ 
+            System.out.println("[AMR] "+nama+" jmlHari="+jmlHari+" tglAwal="+tglAwal+
+                               " permintaan="+sudah+"/"+wajib);   // hapus setelah uji coba
+ 
+            if(jmlHari==3||jmlHari==5){
+                peringatan.append("- ").append(nama).append(" sudah diberikan selama ").append(jmlHari)
+                          .append(" hari sejak awal terapi (").append(formatTgl(tglAwal)).append(").\n")
+                          .append("  Hari ini adalah hari ke-").append(jmlHari+1).append(".\n");
+            }
+ 
+            if(sudah<wajib){
+                if(jmlHari>=7){
+                    peringatan.append("- ").append(nama).append(" sudah diberikan ").append(jmlHari)
+                              .append(" hari sejak awal terapi (").append(formatTgl(tglAwal)).append(").\n")
+                              .append("  Pemakaian lebih dari 7 hari, Form Permintaan Antimikroba wajib diisi kembali.\n");
+                }
+                perluForm.put(nama,new Object[]{tglAwal,wajib});
+                if(namaForm.length()>0){
+                    namaForm.append(", ");
+                    dosisForm.append("; ");
+                }
+                namaForm.append(nama);
+                dosisForm.append(nama).append(" ").append(aturan);
+            }
+        }
+ 
+        if(peringatan.length()>0){
+            JOptionPane.showMessageDialog(rootPane,
+                "Perhatian, penggunaan antimikroba pengendalian khusus (reserve) :\n\n"+peringatan,
+                "Peringatan Antimikroba",JOptionPane.WARNING_MESSAGE);
+        }
+ 
+        if(perluForm.isEmpty()){
+            return true;
+        }
+ 
+        JOptionPane.showMessageDialog(rootPane,
+            "Resep berisi antimikroba pengendalian khusus (reserve) :\n"+namaForm+
+            "\n\nSilahkan lengkapi dan simpan Form Permintaan Antimikroba terlebih dahulu..!!",
+            "Permintaan Antimikroba",JOptionPane.INFORMATION_MESSAGE);
+ 
+        Date tgl;
+        try {
+            tgl=new SimpleDateFormat("yyyy-MM-dd").parse(tglResep);
+        } catch (Exception e) {
+            tgl=new Date();
+        }
+ 
+        antimikroba.isCek();
+        antimikroba.setNoRm(TNoRw.getText(),tgl,namaForm.toString(),dosisForm.toString(),
+                KdDokter.getText(),NmDokter.getText());
+        antimikroba.setSize(Math.max(internalFrame1.getWidth()-20,850),Math.max(internalFrame1.getHeight()-20,600));
+        antimikroba.setLocationRelativeTo(internalFrame1);
+        antimikroba.setModal(true);
+        antimikroba.setVisible(true);      // berhenti di sini sampai form ditutup
+        antimikroba.setModal(false);
+ 
+        // pastikan permintaan benar-benar tersimpan
+        StringBuilder belum=new StringBuilder();
+        for(Map.Entry<String,Object[]> p:perluForm.entrySet()){
+            if(hitungPermintaan(p.getKey(),p.getValue()[0].toString())<(Integer)p.getValue()[1]){
+                belum.append("- ").append(p.getKey()).append("\n");
+            }
+        }
+ 
+        if(belum.length()>0){
+            if(WAJIB_PERMINTAAN_ANTIMIKROBA){
+                JOptionPane.showMessageDialog(rootPane,
+                    "Form Permintaan Antimikroba belum disimpan untuk :\n"+belum+
+                    "\nResep belum bisa disimpan..!!","Permintaan Antimikroba",JOptionPane.ERROR_MESSAGE);
+                return false;
+            }else{
+                return JOptionPane.showConfirmDialog(rootPane,
+                    "Form Permintaan Antimikroba belum disimpan untuk :\n"+belum+
+                    "\nTetap simpan resep..??","Konfirmasi",JOptionPane.YES_NO_OPTION)==JOptionPane.YES_OPTION;
+            }
+        }
+        return true;
+    }
+ 
+    // jumlah permintaan antimikroba untuk obat ini pada no.rawat ini sejak tglMulai
+    private int hitungPermintaan(String namaobat,String tglMulai){
+        int jml=0;
+        try (PreparedStatement pst=koneksi.prepareStatement(
+                "select count(*) from permintaan_antimikroba where permintaan_antimikroba.no_rawat=? "+
+                "and date(permintaan_antimikroba.tgl_perawatan)>=? and permintaan_antimikroba.antibiotik like ?")) {
+            pst.setString(1,TNoRw.getText());
+            pst.setString(2,tglMulai);
+            pst.setString(3,"%"+namaobat+"%");
+            try (ResultSet rst=pst.executeQuery()) {
+                if(rst.next()){
+                    jml=rst.getInt(1);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Hitung Permintaan Antimikroba : "+e);
+        }
+        return jml;
+    }
+ 
+    private Set<String> getKodeAntimikroba(){
+        Set<String> hasil=new HashSet<>();
+        if(KATEGORI_ANTIMIKROBA.length==0){
+            return hasil;
+        }
+        // membentuk "?,?,?" sesuai jumlah kategori -> where kode_kategori in (?,?,?)
+        StringBuilder tanda=new StringBuilder();
+        for(int a=0;a<KATEGORI_ANTIMIKROBA.length;a++){
+            tanda.append(a==0?"?":",?");
+        }
+        try (PreparedStatement pst=koneksi.prepareStatement(
+                "select databarang.kode_brng from databarang where databarang.kode_kategori in ("+tanda+")")) {
+            for(int a=0;a<KATEGORI_ANTIMIKROBA.length;a++){
+                pst.setString(a+1,KATEGORI_ANTIMIKROBA[a]);
+            }
+            try (ResultSet rst=pst.executeQuery()) {
+                while(rst.next()){
+                    hasil.add(rst.getString(1));
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Antimikroba : "+e);
+        }
+        return hasil;
+    }
+ 
+    // hasil[0] = jumlah HARI berbeda obat ini diresepkan sebelum tglResep (Integer)
+    // hasil[1] = tanggal awal terapi (yyyy-MM-dd) atau ""
+    private Object[] getRiwayatAntimikroba(String kodebrng,String tglResep){
+        Object[] hasil=new Object[]{0,""};
+        try (PreparedStatement pst=koneksi.prepareStatement(
+                "select count(distinct resep_obat.tgl_peresepan),ifnull(min(resep_obat.tgl_peresepan),'') "+
+                "from resep_obat inner join resep_dokter on resep_dokter.no_resep=resep_obat.no_resep "+
+                "where resep_obat.no_rawat=? and resep_obat.status='ranap' "+
+                "and resep_dokter.kode_brng=? and resep_obat.tgl_peresepan<?")) {
+            pst.setString(1,TNoRw.getText());
+            pst.setString(2,kodebrng);
+            pst.setString(3,tglResep);
+            try (ResultSet rst=pst.executeQuery()) {
+                if(rst.next()){
+                    hasil[0]=rst.getInt(1);
+                    hasil[1]=rst.getString(2);
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Riwayat Antimikroba : "+e);
+        }
+        return hasil;
+    }
+ 
+ 
+    private String formatTgl(String tgl){
+        // yyyy-MM-dd -> dd-MM-yyyy
+        try {
+            return tgl.substring(8,10)+"-"+tgl.substring(5,7)+"-"+tgl.substring(0,4);
+        } catch (Exception e) {
+            return tgl;
+        }
     }
     
    private List<MetodeRacik> getListMetodeRacik() {

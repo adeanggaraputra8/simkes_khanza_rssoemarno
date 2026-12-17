@@ -3120,148 +3120,181 @@ private void ppGrafikproseslahirwnActionPerformed(java.awt.event.ActionEvent evt
 }//GEN-LAST:event_ppGrafikproseslahirwnActionPerformed
 
 private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-        if(NoRm.getText().trim().equals("")){
-            Valid.textKosong(NoRm,"No.Rekam Medis");
-        }else if(NmBayi.getText().trim().equals("")){
-            Valid.textKosong(NmBayi,"nama bayi");
-        }else if(KdPenolong.getText().trim().equals("")||NmPenolong.getText().trim().equals("")){
-            Valid.textKosong(KdPenolong,"penolong");
-        }else if(NoSKL.getText().trim().equals("")){
-            Valid.textKosong(NoSKL,"No.SKL");
-        }else if(tbAPGAR.getValueAt(0,4).toString().equals("")||tbAPGAR.getValueAt(1,4).toString().equals("")||tbAPGAR.getValueAt(2,4).toString().equals("")||
-                tbAPGAR.getValueAt(3,4).toString().equals("")||tbAPGAR.getValueAt(4,4).toString().equals("")||tbAPGAR.getValueAt(0,5).toString().equals("")||
-                tbAPGAR.getValueAt(1,5).toString().equals("")||tbAPGAR.getValueAt(2,5).toString().equals("")||tbAPGAR.getValueAt(3,5).toString().equals("")||
-                tbAPGAR.getValueAt(4,5).toString().equals("")||tbAPGAR.getValueAt(0,6).toString().equals("")||tbAPGAR.getValueAt(1,6).toString().equals("")||
-                tbAPGAR.getValueAt(2,6).toString().equals("")||tbAPGAR.getValueAt(3,6).toString().equals("")||tbAPGAR.getValueAt(4,6).toString().equals("")){
-            JOptionPane.showMessageDialog(null,"Nilai APGAR harus valid...!!!");
-        }else{
-            if(Sequel.cariIsi("select pasien.no_rkm_medis from pasien where pasien.no_rkm_medis=?",NoRm.getText()).isEmpty()){ 
-                Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{"-","-"});
-                Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
-                Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
-                autoNomor();
-                Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",2,new String[]{"-","-","-","-","-"});
-                if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
-                    NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
-                    Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
-                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
-                    Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
-                    Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
-                })==true){
-                    try {
-                        if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
-                            UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
-                            LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
-                            Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
-                            KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+tbAPGAR.getValueAt(0,4).toString()+"','"+
-                            tbAPGAR.getValueAt(1,4).toString()+"','"+tbAPGAR.getValueAt(2,4).toString()+"','"+tbAPGAR.getValueAt(3,4).toString()+"','"+
-                            tbAPGAR.getValueAt(4,4).toString()+"','"+N1.getText()+"','"+tbAPGAR.getValueAt(0,5).toString()+"','"+tbAPGAR.getValueAt(1,5).toString()+"','"+
-                            tbAPGAR.getValueAt(2,5).toString()+"','"+tbAPGAR.getValueAt(3,5).toString()+"','"+tbAPGAR.getValueAt(4,5).toString()+"','"+N5.getText()+"','"+
-                            tbAPGAR.getValueAt(0,6).toString()+"','"+tbAPGAR.getValueAt(1,6).toString()+"','"+tbAPGAR.getValueAt(2,6).toString()+"','"+
-                            tbAPGAR.getValueAt(3,6).toString()+"','"+tbAPGAR.getValueAt(4,6).toString()+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
-                            Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
-                                Sequel.queryu2("delete from set_no_rkm_medis");
-                                Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
-                                emptTeks();
-                        }else{
-                            Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                        }  
-                    } catch (Exception e) {
-                        Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                        JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
-                    }    
-                }else{
-                    autoNomor();
-                    autoSKL();
-                    if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
-                            NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
-                            Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
-                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
-                            Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
-                            Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
-                        })==true){
-                            try {
-                                if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
-                                    UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
-                                    LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
-                                    Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
-                                    KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
-                                    Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
-                                    Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
-                                    Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
-                                    Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
-                                    Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
-                                    Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
-                                        Sequel.queryu2("delete from set_no_rkm_medis");
-                                        Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
-                                        emptTeks();
-                                }else{
-                                    Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                                }  
-                            } catch (Exception e) {
-                                Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                                JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
-                            }  
-                    }else{
-                        autoNomor();
-                        autoSKL();
-                        if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
-                                NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
-                                Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
-                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
-                                Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
-                                Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
-                            })==true){
-                                try {
-                                    if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
-                                        UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
-                                        LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
-                                        Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
-                                        KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
-                                        Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
-                                        Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
-                                        Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
-                                        Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
-                                        Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
-                                        Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
-                                            Sequel.queryu2("delete from set_no_rkm_medis");
-                                            Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
-                                            emptTeks();
-                                    }else{
-                                        Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                                    }  
-                                } catch (Exception e) {
-                                    Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
-                                    JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
-                                }
-                        }
-                    }
-                }
-            }else{
-                try {
-                    if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
-                            UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
-                            LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
-                            Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
-                            KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
-                            Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
-                            Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
-                            Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
-                            Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
-                            Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
-                            Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
-                            emptTeks();
-                    }
-                } catch (Exception e) {
-                    JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
-                }            
-            }
-        }
+//        if(NoRm.getText().trim().equals("")){
+//            Valid.textKosong(NoRm,"No.Rekam Medis");
+//        }else if(NmBayi.getText().trim().equals("")){
+//            Valid.textKosong(NmBayi,"nama bayi");
+//        }else if(KdPenolong.getText().trim().equals("")||NmPenolong.getText().trim().equals("")){
+//            Valid.textKosong(KdPenolong,"penolong");
+//        }else if(NoSKL.getText().trim().equals("")){
+//            Valid.textKosong(NoSKL,"No.SKL");
+//        }else if(tbAPGAR.getValueAt(0,4).toString().equals("")||tbAPGAR.getValueAt(1,4).toString().equals("")||tbAPGAR.getValueAt(2,4).toString().equals("")||
+//                tbAPGAR.getValueAt(3,4).toString().equals("")||tbAPGAR.getValueAt(4,4).toString().equals("")||tbAPGAR.getValueAt(0,5).toString().equals("")||
+//                tbAPGAR.getValueAt(1,5).toString().equals("")||tbAPGAR.getValueAt(2,5).toString().equals("")||tbAPGAR.getValueAt(3,5).toString().equals("")||
+//                tbAPGAR.getValueAt(4,5).toString().equals("")||tbAPGAR.getValueAt(0,6).toString().equals("")||tbAPGAR.getValueAt(1,6).toString().equals("")||
+//                tbAPGAR.getValueAt(2,6).toString().equals("")||tbAPGAR.getValueAt(3,6).toString().equals("")||tbAPGAR.getValueAt(4,6).toString().equals("")){
+//            JOptionPane.showMessageDialog(null,"Nilai APGAR harus valid...!!!");
+//        }else{
+//            if(Sequel.cariIsi("select pasien.no_rkm_medis from pasien where pasien.no_rkm_medis=?",NoRm.getText()).isEmpty()){ 
+//                Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{"-","-"});
+//                Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
+//                Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
+//                autoNomor();
+//                Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",2,new String[]{"-","-","-","-","-"});
+//                if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
+//                    NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
+//                    Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
+//                    Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
+//                    Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
+//                    Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
+//                })==true){
+//                    try {
+//                        if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
+//                            UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
+//                            LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
+//                            Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
+//                            KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+tbAPGAR.getValueAt(0,4).toString()+"','"+
+//                            tbAPGAR.getValueAt(1,4).toString()+"','"+tbAPGAR.getValueAt(2,4).toString()+"','"+tbAPGAR.getValueAt(3,4).toString()+"','"+
+//                            tbAPGAR.getValueAt(4,4).toString()+"','"+N1.getText()+"','"+tbAPGAR.getValueAt(0,5).toString()+"','"+tbAPGAR.getValueAt(1,5).toString()+"','"+
+//                            tbAPGAR.getValueAt(2,5).toString()+"','"+tbAPGAR.getValueAt(3,5).toString()+"','"+tbAPGAR.getValueAt(4,5).toString()+"','"+N5.getText()+"','"+
+//                            tbAPGAR.getValueAt(0,6).toString()+"','"+tbAPGAR.getValueAt(1,6).toString()+"','"+tbAPGAR.getValueAt(2,6).toString()+"','"+
+//                            tbAPGAR.getValueAt(3,6).toString()+"','"+tbAPGAR.getValueAt(4,6).toString()+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
+//                            Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
+//                                Sequel.queryu2("delete from set_no_rkm_medis");
+//                                Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
+//                                emptTeks();
+//                        }else{
+//                            Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                        }  
+//                    } catch (Exception e) {
+//                        Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                        JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
+//                    }    
+//                }else{
+//                    autoNomor();
+//                    autoSKL();
+//                    if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
+//                            NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
+//                            Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
+//                            Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
+//                            Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
+//                            Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
+//                        })==true){
+//                            try {
+//                                if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
+//                                    UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
+//                                    LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
+//                                    Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
+//                                    KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
+//                                    Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
+//                                    Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
+//                                    Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
+//                                    Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
+//                                    Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
+//                                    Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
+//                                        Sequel.queryu2("delete from set_no_rkm_medis");
+//                                        Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
+//                                        emptTeks();
+//                                }else{
+//                                    Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                                }  
+//                            } catch (Exception e) {
+//                                Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                                JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
+//                            }  
+//                    }else{
+//                        autoNomor();
+//                        autoSKL();
+//                        if(Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
+//                                NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
+//                                Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
+//                                Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
+//                                Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
+//                                Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
+//                            })==true){
+//                                try {
+//                                    if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
+//                                        UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
+//                                        LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
+//                                        Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
+//                                        KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
+//                                        Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
+//                                        Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
+//                                        Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
+//                                        Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
+//                                        Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
+//                                        Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
+//                                            Sequel.queryu2("delete from set_no_rkm_medis");
+//                                            Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()}); 
+//                                            emptTeks();
+//                                    }else{
+//                                        Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                                    }  
+//                                } catch (Exception e) {
+//                                    Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+//                                    JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
+//                                }
+//                        }
+//                    }
+//                }
+//            }else{
+//                autoNomor();
+//                try {
+//                    if(Sequel.menyimpantf("pasien_bayi","'"+NoRm.getText()+"','"+
+//                            UmurIbu.getText()+"','"+NmAyah.getText()+"','"+UmurAyah.getText()+"','"+Berat.getText()+"','"+Panjang.getText()+"','"+
+//                            LingkarKepala.getText()+"','"+Proses.getText()+"','"+Anakke.getText()+"','"+jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem()+"','"+
+//                            Keterangan.getText()+"','"+Diagnosa.getText()+"','"+PenyulitKehamilan.getText()+"','"+Ketuban.getText()+"','"+LingkarPerut.getText()+"','"+LingkarDada.getText()+"','"+
+//                            KdPenolong.getText()+"','"+NoSKL.getText()+"','"+G.getText()+"','"+P.getText()+"','"+A.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,4).toString())+"','"+
+//                            Valid.SetInteger(tbAPGAR.getValueAt(1,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,4).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,4).toString())+"','"+
+//                            Valid.SetInteger(tbAPGAR.getValueAt(4,4).toString())+"','"+N1.getText()+"','"+Valid.SetInteger(tbAPGAR.getValueAt(0,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,5).toString())+"','"+
+//                            Valid.SetInteger(tbAPGAR.getValueAt(2,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(3,5).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,5).toString())+"','"+N5.getText()+"','"+
+//                            Valid.SetInteger(tbAPGAR.getValueAt(0,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(1,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(2,6).toString())+"','"+
+//                            Valid.SetInteger(tbAPGAR.getValueAt(3,6).toString())+"','"+Valid.SetInteger(tbAPGAR.getValueAt(4,6).toString())+"','"+N10.getText()+"','"+Resusitas.getText()+"','"+ObatDiberikan.getText()+"','"+
+//                            Mikasi.getText()+"','"+Mikonium.getText()+"','"+UsiaKehamilan.getText()+"','"+TSuhu.getText()+"','"+TNadi.getText()+"','"+TRespirasi.getText()+"','"+SpO2.getText()+"','"+CatatanPerawat.getText()+"'","No.RM/No.SKL")==true){
+//                            emptTeks();
+//                    }
+//                } catch (Exception e) {
+//                    JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!");
+//                }            
+//            }
+//        }
+
+            if(NoRm.getText().trim().equals("")){
+                 Valid.textKosong(NoRm,"No.Rekam Medis");
+             }else if(NmBayi.getText().trim().equals("")){
+                 Valid.textKosong(NmBayi,"nama bayi");
+             }else if(KdPenolong.getText().trim().equals("")||NmPenolong.getText().trim().equals("")){
+                 Valid.textKosong(KdPenolong,"penolong");
+             }else if(NoSKL.getText().trim().equals("")){
+                 Valid.textKosong(NoSKL,"No.SKL");
+             }else if(!apgarLengkap()){
+                 JOptionPane.showMessageDialog(null,"Nilai APGAR harus valid...!!!");
+             }else if(!rmTerdaftar()){
+                 simpanBayiBaru();
+             }else{
+                 // No.RM di layar sudah ada di tabel pasien. Ada dua kemungkinan:
+                 // bayi ini memang sudah didaftarkan, atau nomornya sudah dipakai pasien lain.
+                 String nama=Sequel.cariIsi("select pasien.nm_pasien from pasien where pasien.no_rkm_medis=?",NoRm.getText());
+                 String tglLahir=Sequel.cariIsi("select pasien.tgl_lahir from pasien where pasien.no_rkm_medis=?",NoRm.getText());
+                 // tombol default = Batal, supaya Enter tidak sengaja menempelkan data ke pasien yang salah
+                 Object[] pilihan={"Ya, ini bayinya","Bukan, buat RM baru","Batal"};
+                 int jawab=JOptionPane.showOptionDialog(null,
+                     "No.RM "+NoRm.getText()+" sudah terdaftar atas nama "+nama+", lahir "+tglLahir+".\n"+
+                     "Apakah pasien tersebut memang bayi yang sedang diisi ini?",
+                     "Konfirmasi No.RM",JOptionPane.DEFAULT_OPTION,JOptionPane.QUESTION_MESSAGE,null,pilihan,pilihan[2]);
+                 if(jawab==0){
+                     simpanBayiTerdaftar();
+                 }else if(jawab==1){
+                     Kd2.setText(""); // kalau Kd2 terisi, autoNomor() tidak membuat nomor baru
+                     simpanBayiBaru();
+                 }
+             }
+         
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
 private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed
@@ -4764,4 +4797,126 @@ private void MnKartuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             N10.setText("");
         }
     }
+    
+      private void simpanBayiBaru(){
+             siapkanMaster();
+             for(int i=1;i<=3;i++){
+                 autoNomor();
+                 if(rmTerdaftar()){
+                     // komputer lain mungkin sedang di tengah proses simpan, tunggu sebentar
+                     try { Thread.sleep(500); } catch (InterruptedException e) { }
+                     continue;
+                 }
+                 perbaruiSKLJikaTerpakai();
+                 if(simpanPasien()){
+                     if(simpanPasienBayi()){
+                         Sequel.queryu2("delete from set_no_rkm_medis");
+                         Sequel.queryu2("insert into set_no_rkm_medis values(?)",1,new String[]{NoRm.getText()});
+                         emptTeks();
+                         return;
+                     }
+                     Sequel.meghapus("pasien","no_rkm_medis",NoRm.getText());
+                     if(!sklTerpakai()){
+                         return; // bukan bentrok nomor, mengulang tidak akan membantu
+                     }
+                 }else if(!rmTerdaftar()){
+                     return; // bukan bentrok nomor, mengulang tidak akan membantu
+                 }
+             }
+             JOptionPane.showMessageDialog(null,"No.RM "+NoRm.getText()+" / No.SKL "+NoSKL.getText()+" masih bentrok setelah 3 kali dicoba.\n"+
+                 "Isian belum hilang. Hubungi IT untuk memeriksa tabel set_no_rkm_medis.");
+         }
+
+         private void simpanBayiTerdaftar(){
+             // JANGAN panggil autoNomor() di sini: No.RM harus tetap milik pasien yang sudah ada
+             if(!Sequel.cariIsi("select pasien_bayi.no_rkm_medis from pasien_bayi where pasien_bayi.no_rkm_medis=?",NoRm.getText()).isEmpty()){
+                 JOptionPane.showMessageDialog(null,"Data kelahiran untuk No.RM "+NoRm.getText()+" sudah ada. Gunakan tombol Ganti untuk mengubahnya.");
+                 return;
+             }
+             perbaruiSKLJikaTerpakai();
+             if(simpanPasienBayi()){
+                 emptTeks();
+             }
+         }
+
+         private boolean rmTerdaftar(){
+             return !Sequel.cariIsi("select pasien.no_rkm_medis from pasien where pasien.no_rkm_medis=?",NoRm.getText()).isEmpty();
+         }
+
+         private boolean sklTerpakai(){
+             return !Sequel.cariIsi("select pasien_bayi.no_skl from pasien_bayi where pasien_bayi.no_skl=?",NoSKL.getText()).isEmpty();
+         }
+
+         private void perbaruiSKLJikaTerpakai(){
+             if(sklTerpakai()){
+                 autoSKL();
+             }
+         }
+
+         private boolean apgarLengkap(){
+             if(tbAPGAR.isEditing()){
+                 tbAPGAR.getCellEditor().stopCellEditing(); // nilai yang masih diketik ikut tersimpan
+             }
+             for(int kolom=4;kolom<=6;kolom++){
+                 for(int baris=0;baris<=4;baris++){
+                     Object nilai=tbAPGAR.getValueAt(baris,kolom);
+                     if(nilai==null||nilai.toString().trim().equals("")){
+                         return false;
+                     }
+                 }
+             }
+             return true;
+         }
+
+         private String apgar(int baris,int kolom){
+             return ""+Valid.SetInteger(tbAPGAR.getValueAt(baris,kolom).toString().trim());
+         }
+
+         private void siapkanMaster(){
+             Sequel.queryu4("insert into cacat_fisik values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert into penjab values(?,?)",2,new String[]{"-","-"});
+             Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert ignore into kecamatan values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert ignore into kabupaten values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert ignore into propinsi values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert into bahasa_pasien values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert into suku_bangsa values(?,?)",2,new String[]{"0","-"});
+             Sequel.queryu4("insert into perusahaan_pasien values(?,?,?,?,?)",2,new String[]{"-","-","-","-","-"});
+         }
+
+         private boolean simpanPasien(){
+             return Sequel.menyimpantf("pasien","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rekam Medis Pasien",36,new String[]{
+                 NoRm.getText(),NmBayi.getText(),"-",JKel.getSelectedItem().toString().substring(0,1),"-",Valid.SetTgl(Lahir.getSelectedItem()+""),Nmibu.getText(),AlamatIbu.getText(),"-","-","BELUM MENIKAH","-",
+                 Valid.SetTgl(Daftar.getSelectedItem()+""),"0",UmurBayi.getText(),"-","AYAH",NmAyah.getText(),"-","-",Sequel.cariIsi("select kelurahan.kd_kel from kelurahan where kelurahan.nm_kel=?","-"),
+                 Sequel.cariIsi("select kecamatan.kd_kec from kecamatan where kecamatan.nm_kec=?","-"),Sequel.cariIsi("select kabupaten.kd_kab from kabupaten where kabupaten.nm_kab=?","-"),"-",AlamatIbu.getText(),"-","-","-","-",
+                 Sequel.cariIsi("select suku_bangsa.id from suku_bangsa where suku_bangsa.nama_suku_bangsa=?","-"),Sequel.cariIsi("select bahasa_pasien.id from bahasa_pasien where bahasa_pasien.nama_bahasa=?","-"),
+                 Sequel.cariIsi("select cacat_fisik.id from cacat_fisik where cacat_fisik.nama_cacat=?","-"),"-","-",Sequel.cariIsi("select propinsi.kd_prop from propinsi where propinsi.nm_prop=?","-"),"-"
+             });
+         }
+
+         private boolean simpanPasienBayi(){
+             try {
+                 String[] data={
+                     NoRm.getText(),UmurIbu.getText(),NmAyah.getText(),UmurAyah.getText(),Berat.getText(),Panjang.getText(),
+                     LingkarKepala.getText(),Proses.getText(),Anakke.getText(),jam.getSelectedItem()+":"+menit.getSelectedItem()+":"+detik.getSelectedItem(),
+                     Keterangan.getText(),Diagnosa.getText(),PenyulitKehamilan.getText(),Ketuban.getText(),LingkarPerut.getText(),LingkarDada.getText(),
+                     KdPenolong.getText(),NoSKL.getText(),G.getText(),P.getText(),A.getText(),
+                     apgar(0,4),apgar(1,4),apgar(2,4),apgar(3,4),apgar(4,4),N1.getText(),
+                     apgar(0,5),apgar(1,5),apgar(2,5),apgar(3,5),apgar(4,5),N5.getText(),
+                     apgar(0,6),apgar(1,6),apgar(2,6),apgar(3,6),apgar(4,6),N10.getText(),
+                     Resusitas.getText(),ObatDiberikan.getText(),Mikasi.getText(),Mikonium.getText(),UsiaKehamilan.getText(),
+                     TSuhu.getText(),TNadi.getText(),TRespirasi.getText(),SpO2.getText(),CatatanPerawat.getText()
+                 };
+                 // pakai parameter "?" supaya tanda petik (Ma'ruf, Nu'man) tidak merusak query
+                 StringBuilder tanda=new StringBuilder("?");
+                 for(int i=1;i<data.length;i++){
+                     tanda.append(",?");
+                 }
+                 return Sequel.menyimpantf("pasien_bayi",tanda.toString(),"No.RM/No.SKL",data.length,data);
+             } catch (Exception e) {
+                 System.out.println("Simpan pasien_bayi : "+e);
+                 JOptionPane.showMessageDialog(null,"Gagal menyimpan kelahiran bayi, silahkan periksa data yang mau disimpan..!!\n"+e.getMessage());
+                 return false;
+             }
+         }
 }

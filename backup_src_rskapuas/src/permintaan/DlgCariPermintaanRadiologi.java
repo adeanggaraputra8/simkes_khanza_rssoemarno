@@ -503,7 +503,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         internalFrame5.add(jLabel26);
         jLabel26.setBounds(6, 32, 100, 23);
 
-        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-04-2026 14:35:37" }));
+        TanggalPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-06-2026 15:06:58" }));
         TanggalPulang.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPulang.setName("TanggalPulang"); // NOI18N
         TanggalPulang.setOpaque(false);
@@ -1198,7 +1198,7 @@ public class DlgCariPermintaanRadiologi extends javax.swing.JDialog {
         FormMenu.add(BtnKirimKeCR1);
 
         BtnKirimKeCR2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnKirimKeCR2.setText("Kirim Permintaan ke CR Classic");
+        BtnKirimKeCR2.setText("Kirim Permintaan ke CR");
         BtnKirimKeCR2.setFocusPainted(false);
         BtnKirimKeCR2.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnKirimKeCR2.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -2475,34 +2475,34 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
     }//GEN-LAST:event_BtnKirimKeDXActionPerformed
 
     private void BtnKirimKeCR2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimKeCR2ActionPerformed
-         if(TabPilihRawat.getSelectedIndex()==0){
+        if(TabPilihRawat.getSelectedIndex()==0){
             if(!NoRawat.equals("")){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 if(NoPermintaan.trim().equals("")){
                     Valid.textKosong(TCari,"No.Permintaan");
-                }else{   
+                }else{
                     orthanc.kirimRalanCR2(NoPermintaan);
                 }
                 TeksKosong();
                 this.setCursor(Cursor.getDefaultCursor());
-            }else{            
+            }else{
                 JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
-            } 
+            }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(!NoRawat.equals("")){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                 if(NoPermintaan.trim().equals("")){
                     Valid.textKosong(TCari,"No.Permintaan");
-                }else{   
+                }else{
                     orthanc.kirimRanapCR2(NoPermintaan);
                 }
                 TeksKosong();
                 this.setCursor(Cursor.getDefaultCursor());
-            }else{            
+            }else{
                 JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
-            } 
+            }
         }
     }//GEN-LAST:event_BtnKirimKeCR2ActionPerformed
 

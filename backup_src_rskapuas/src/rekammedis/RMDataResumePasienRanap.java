@@ -833,7 +833,6 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
         MnLaporanResumeTTE.setForeground(new java.awt.Color(50, 50, 50));
         MnLaporanResumeTTE.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
         MnLaporanResumeTTE.setText("Laporan Resume Pasien TTE");
-        MnLaporanResumeTTE.setActionCommand("Laporan Resume Pasien TTE");
         MnLaporanResumeTTE.setName("MnLaporanResumeTTE"); // NOI18N
         MnLaporanResumeTTE.setPreferredSize(new java.awt.Dimension(220, 26));
         MnLaporanResumeTTE.addActionListener(new java.awt.event.ActionListener() {
@@ -1657,6 +1656,11 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
         DIlanjutkan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kembali Ke RS", "RS Lain", "Dokter Luar", "Puskesmes", "Lainnya" }));
         DIlanjutkan.setName("DIlanjutkan"); // NOI18N
+        DIlanjutkan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DIlanjutkanItemStateChanged(evt);
+            }
+        });
         DIlanjutkan.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 DIlanjutkanKeyPressed(evt);
@@ -3276,6 +3280,17 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                  ttefile.setVisible(true);
         }
     }//GEN-LAST:event_MnLaporanResumeTTEActionPerformed
+
+    private void DIlanjutkanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DIlanjutkanItemStateChanged
+        if(DIlanjutkan.getSelectedIndex()==0){
+           label13.setVisible(true);
+           Kontrol.setVisible(true);
+        } else {
+            label13.setVisible(false);
+            Kontrol.setVisible(false);
+            Kontrol.setSelectedItem("0000-00-00 00:00:00");
+        }
+    }//GEN-LAST:event_DIlanjutkanItemStateChanged
 
     /**
     * @param args the command line arguments

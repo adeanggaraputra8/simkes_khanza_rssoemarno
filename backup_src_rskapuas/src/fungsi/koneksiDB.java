@@ -1720,4 +1720,65 @@ public class koneksiDB {
         }
         return var;
     }
+     
+  
+    public static String URLWAGATEWAY() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("URLWAGATEWAY");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String USERWAGATEWAY() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("USERWAGATEWAY");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String PASSWAGATEWAY() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("PASSWAGATEWAY");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String URLBACKENDGO() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("URLBACKENDGO()");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String WA_API_KEY() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("WA_API_KEY");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+     
+    public static String GOWADEVICEID() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("GOWADEVICEID");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
 }

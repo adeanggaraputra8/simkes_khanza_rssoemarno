@@ -7718,6 +7718,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     
     private void insertSEP(){
         Sequel.menyimpan("history_user","Now(),'"+TNoRw.getText()+"','"+akses.getkode()+"','Simpan SEP','Simpan',''");
+         Sequel.query("UPDATE reg_periksa SET jam_reg = CURTIME() WHERE no_rawat = '"+TNoRw.getText()+"' and jam_reg='09:00:00' ");
         try {
             tglkkl="0000-00-00";
             if(LakaLantas.getSelectedIndex()==1){

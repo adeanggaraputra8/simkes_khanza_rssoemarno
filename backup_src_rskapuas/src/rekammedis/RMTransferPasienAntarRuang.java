@@ -63,7 +63,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             "Obat Yang Telah Diberikan","Pemeriksaan Penunjang Yang Sudah Dilakukan","Peralatan Yang Menyertai","Keterangan Peralatan Menyertai",
             "Menyetujui Pemindahan","Nama Keluarga/Penanggung Jawab","Hubungan","Keadaan Umum SbT","TD SbT","Nadi SbT","RR SbT","Suhu Sbt",
             "Keluhan Utama Sebelum Transfer","Keadaan Umum StT","TD StT","Nadi StT","RR StT","Suhu StT","Keluhan Utama Setelah Transfer","NIP Menyerahkan",
-            "Petugas Yang Menyerahkan","NIP Menerima","Petugas Yang Menerima","Spo2 SbT","Spo2 StT","Riwayat Alergi","Alasan Admisi","Derajat Kebutuhan Perawatan Medis"
+            "Petugas Yang Menyerahkan","NIP Menerima","Petugas Yang Menerima","Spo2 SbT","Spo2 StT","Riwayat Alergi","Alasan Admisi","Derajat Kebutuhan Perawatan Medis","Temuan Signifikan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -72,7 +72,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 43; i++) {
+        for (i = 0; i < 44; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -160,6 +160,8 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 column.setPreferredWidth(200);
             }else if(i==42){
                 column.setPreferredWidth(220);
+            }else if(i==43){
+                column.setPreferredWidth(200);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -169,6 +171,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         RuangSelanjutnya.setDocument(new batasInput((byte)30).getKata(RuangSelanjutnya));
         DiagnosaUtama.setDocument(new batasInput((int)800).getKata(DiagnosaUtama));
         AlasanAdmisi.setDocument(new batasInput((int)800).getKata(AlasanAdmisi));
+        TemuanSignifikan.setDocument(new batasInput((int)800).getKata(TemuanSignifikan));
         DiagnosaSekunder.setDocument(new batasInput((int)100).getKata(DiagnosaSekunder));
         KeteranganIndikasiPindahRuang.setDocument(new batasInput((int)50).getKata(KeteranganIndikasiPindahRuang));
         ProsedurDilakukan.setDocument(new batasInput((int)800).getKata(ProsedurDilakukan));
@@ -293,6 +296,9 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jSeparator14 = new javax.swing.JSeparator();
         jLabel58 = new widget.Label();
         AlasanAdmisi = new widget.TextBox();
+        jLabel60 = new widget.Label();
+        scrollPane8 = new widget.ScrollPane();
+        TemuanSignifikan = new widget.TextArea();
         jLabel59 = new widget.Label();
         ChkDerajat0 = new widget.CekBox();
         ChkDerajat2 = new widget.CekBox();
@@ -594,7 +600,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         FormInput.setBorder(null);
         FormInput.setDoubleBuffered(false);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(954, 835));
+        FormInput.setPreferredSize(new java.awt.Dimension(954, 905));
         FormInput.setLayout(null);
 
         jSeparator14.setBackground(new java.awt.Color(239, 244, 234));
@@ -602,13 +608,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jSeparator14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator14.setName("jSeparator14"); // NOI18N
         FormInput.add(jSeparator14);
-        jSeparator14.setBounds(0, 981, 880, 0);
+        jSeparator14.setBounds(0, 1051, 880, 0);
 
         jLabel58.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel58.setText("Alasan Admisi");
         jLabel58.setName("jLabel58"); // NOI18N
         FormInput.add(jLabel58);
-        jLabel58.setBounds(15, 330, 90, 23);
+        jLabel58.setBounds(15, 120, 90, 23);
 
         AlasanAdmisi.setHighlighter(null);
         AlasanAdmisi.setName("AlasanAdmisi"); // NOI18N
@@ -618,33 +624,56 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(AlasanAdmisi);
-        AlasanAdmisi.setBounds(105, 330, 750, 23);
+        AlasanAdmisi.setBounds(105, 120, 750, 23);
+
+        jLabel60.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel60.setText("Temuan Signifikan :");
+        jLabel60.setName("jLabel60"); // NOI18N
+        FormInput.add(jLabel60);
+        jLabel60.setBounds(15, 150, 170, 23);
+
+        scrollPane8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane8.setName("scrollPane8"); // NOI18N
+
+        TemuanSignifikan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        TemuanSignifikan.setColumns(20);
+        TemuanSignifikan.setRows(5);
+        TemuanSignifikan.setName("TemuanSignifikan"); // NOI18N
+        TemuanSignifikan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TemuanSignifikanKeyPressed(evt);
+            }
+        });
+        scrollPane8.setViewportView(TemuanSignifikan);
+
+        FormInput.add(scrollPane8);
+        scrollPane8.setBounds(15, 170, 840, 43);
 
         jLabel59.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel59.setText("Derajat Kebutuhan Perawatan Medis :");
         jLabel59.setName("jLabel59"); // NOI18N
         FormInput.add(jLabel59);
-        jLabel59.setBounds(15, 360, 320, 23);
+        jLabel59.setBounds(15, 430, 320, 23);
 
         ChkDerajat0.setText("Derajat 0 (Skor 0 -0,5)");
         ChkDerajat0.setName("ChkDerajat0"); // NOI18N
         FormInput.add(ChkDerajat0);
-        ChkDerajat0.setBounds(30, 385, 250, 23);
+        ChkDerajat0.setBounds(30, 455, 250, 23);
 
         ChkDerajat2.setText("Derajat 2 ( Skor 5-6)");
         ChkDerajat2.setName("ChkDerajat2"); // NOI18N
         FormInput.add(ChkDerajat2);
-        ChkDerajat2.setBounds(300, 385, 250, 23);
+        ChkDerajat2.setBounds(300, 455, 250, 23);
 
         ChkDerajat1.setText("Derajat 1 ( Skor 1-4)");
         ChkDerajat1.setName("ChkDerajat1"); // NOI18N
         FormInput.add(ChkDerajat1);
-        ChkDerajat1.setBounds(30, 410, 250, 23);
+        ChkDerajat1.setBounds(30, 480, 250, 23);
 
         ChkDerajat3.setText("Derajat 3 (Skor >= 7)");
         ChkDerajat3.setName("ChkDerajat3"); // NOI18N
         FormInput.add(ChkDerajat3);
-        ChkDerajat3.setBounds(300, 410, 250, 23);
+        ChkDerajat3.setBounds(300, 480, 250, 23);
 
         MenyetujuiPemindahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Ya", "Tidak" }));
         MenyetujuiPemindahan.setName("MenyetujuiPemindahan"); // NOI18N
@@ -654,7 +683,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(MenyetujuiPemindahan);
-        MenyetujuiPemindahan.setBounds(775, 450, 80, 23);
+        MenyetujuiPemindahan.setBounds(775, 520, 80, 23);
 
         jLabel57.setText("Indikasi Pindah :");
         jLabel57.setName("jLabel57"); // NOI18N
@@ -717,7 +746,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel11.setBounds(740, 10, 30, 23);
 
         TanggalMasuk.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-03-2026 05:31:31" }));
+        TanggalMasuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-08-2026 11:20:14" }));
         TanggalMasuk.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalMasuk.setName("TanggalMasuk"); // NOI18N
         TanggalMasuk.setOpaque(false);
@@ -736,7 +765,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         label12.setBounds(201, 40, 55, 23);
 
         TanggalPindah.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-03-2026 05:31:31" }));
+        TanggalPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-08-2026 11:20:14" }));
         TanggalPindah.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPindah.setName("TanggalPindah"); // NOI18N
         TanggalPindah.setOpaque(false);
@@ -773,12 +802,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeteranganPeralatan);
-        KeteranganPeralatan.setBounds(288, 450, 160, 23);
+        KeteranganPeralatan.setBounds(288, 520, 160, 23);
 
         jLabel13.setText(":");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(91, 120, 10, 23);
+        jLabel13.setBounds(91, 220, 10, 23);
 
         RuangSelanjutnya.setHighlighter(null);
         RuangSelanjutnya.setName("RuangSelanjutnya"); // NOI18N
@@ -793,7 +822,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel14.setText("Metode Pemindahan :");
         jLabel14.setName("jLabel14"); // NOI18N
         FormInput.add(jLabel14);
-        jLabel14.setBounds(629, 80, 106, 23);
+        jLabel14.setBounds(629, 80, 104, 23);
 
         jLabel15.setText("Ruang Rawat Selanjutnya :");
         jLabel15.setName("jLabel15"); // NOI18N
@@ -808,13 +837,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(PeralatanMenyertai);
-        PeralatanMenyertai.setBounds(150, 450, 135, 23);
+        PeralatanMenyertai.setBounds(150, 520, 135, 23);
 
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel16.setText("Diagnosa Utama");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
-        jLabel16.setBounds(15, 120, 90, 23);
+        jLabel16.setBounds(15, 220, 90, 23);
 
         DiagnosaUtama.setHighlighter(null);
         DiagnosaUtama.setName("DiagnosaUtama"); // NOI18N
@@ -824,7 +853,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(DiagnosaUtama);
-        DiagnosaUtama.setBounds(105, 120, 750, 23);
+        DiagnosaUtama.setBounds(105, 220, 750, 23);
 
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel18.setText("Asal Ruang Rawat / Poliklinik");
@@ -841,7 +870,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel30.setText("Diagnosa Sekunder :");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(15, 150, 170, 23);
+        jLabel30.setBounds(15, 250, 170, 23);
 
         scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane1.setName("scrollPane1"); // NOI18N
@@ -858,13 +887,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane1.setViewportView(DiagnosaSekunder);
 
         FormInput.add(scrollPane1);
-        scrollPane1.setBounds(15, 170, 410, 43);
+        scrollPane1.setBounds(15, 270, 410, 43);
 
         jLabel31.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel31.setText("Prosedur Yang Sudah Dilakukan :");
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
-        jLabel31.setBounds(445, 150, 170, 23);
+        jLabel31.setBounds(445, 250, 170, 23);
 
         scrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane2.setName("scrollPane2"); // NOI18N
@@ -881,7 +910,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane2.setViewportView(ProsedurDilakukan);
 
         FormInput.add(scrollPane2);
-        scrollPane2.setBounds(445, 170, 410, 43);
+        scrollPane2.setBounds(445, 270, 410, 43);
 
         jSeparator2.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator2.setForeground(new java.awt.Color(239, 244, 234));
@@ -895,19 +924,19 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jSeparator3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator3.setName("jSeparator3"); // NOI18N
         FormInput.add(jSeparator3);
-        jSeparator3.setBounds(0, 220, 880, 1);
+        jSeparator3.setBounds(0, 320, 880, 1);
 
         jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel32.setText("Obat Yang Telah Diberikan :");
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
-        jLabel32.setBounds(15, 220, 170, 23);
+        jLabel32.setBounds(15, 320, 170, 23);
 
         jLabel33.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel33.setText("Pemeriksaan Penunjang Yang Sudah Dilakukan :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(445, 220, 370, 23);
+        jLabel33.setBounds(445, 320, 370, 23);
 
         scrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane3.setName("scrollPane3"); // NOI18N
@@ -924,7 +953,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane3.setViewportView(ObatYangDiberikan);
 
         FormInput.add(scrollPane3);
-        scrollPane3.setBounds(15, 240, 410, 73);
+        scrollPane3.setBounds(15, 340, 410, 73);
 
         scrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane4.setName("scrollPane4"); // NOI18N
@@ -941,19 +970,19 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane4.setViewportView(PemeriksaanPenunjang);
 
         FormInput.add(scrollPane4);
-        scrollPane4.setBounds(445, 240, 410, 73);
+        scrollPane4.setBounds(445, 340, 410, 73);
 
         jSeparator4.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator4.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator4.setName("jSeparator4"); // NOI18N
         FormInput.add(jSeparator4);
-        jSeparator4.setBounds(0, 320, 880, 1);
+        jSeparator4.setBounds(0, 420, 880, 1);
 
         jLabel34.setText("Pasien/Keluarga Mengetahui & Menyetujui Alasan Pemindahan :");
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
-        jLabel34.setBounds(451, 450, 320, 23);
+        jLabel34.setBounds(451, 520, 320, 23);
 
         IndikasiPindah.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kondisi Pasien Stabil", "Kondisi Pasien Tidak Ada Perubahan", "Kondisi Pasien Memburuk", "Fasilitas Kurang Memadai", "Fasilitas Butuh Lebih Baik", "Tenaga Membutuhkan Yang Lebih Ahli", "Tenaga Kurang", "Lain-lain" }));
         IndikasiPindah.setName("IndikasiPindah"); // NOI18N
@@ -978,7 +1007,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel35.setText(":");
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
-        jLabel35.setBounds(131, 450, 15, 23);
+        jLabel35.setBounds(131, 520, 15, 23);
 
         MetodePemindahan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kursi Roda", "Tempat Tidur", "Brankar", "Jalan Sendiri", "-" }));
         MetodePemindahan.setName("MetodePemindahan"); // NOI18N
@@ -994,12 +1023,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         jLabel36.setText("Peralatan Yang Menyertai");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(15, 450, 130, 23);
+        jLabel36.setBounds(15, 520, 130, 23);
 
         jLabel37.setText(":");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(374, 480, 20, 23);
+        jLabel37.setBounds(374, 550, 20, 23);
 
         NamaMenyetujui.setHighlighter(null);
         NamaMenyetujui.setName("NamaMenyetujui"); // NOI18N
@@ -1009,12 +1038,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(NamaMenyetujui);
-        NamaMenyetujui.setBounds(398, 480, 230, 23);
+        NamaMenyetujui.setBounds(398, 550, 230, 23);
 
         jLabel38.setText("Hubungan :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(621, 480, 80, 23);
+        jLabel38.setBounds(621, 550, 80, 23);
 
         HubunganMenyetujui.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kakak", "Adik", "Saudara", "Keluarga", "Kakek", "Nenek", "Orang Tua", "Suami", "Istri", "Penanggung Jawab", "Menantu", "Ipar", "Mertua", "-" }));
         HubunganMenyetujui.setName("HubunganMenyetujui"); // NOI18N
@@ -1024,32 +1053,32 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(HubunganMenyetujui);
-        HubunganMenyetujui.setBounds(705, 480, 150, 23);
+        HubunganMenyetujui.setBounds(705, 550, 150, 23);
 
         jLabel39.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel39.setText("Bila Pemberi Persetujuan Adalah Keluarga/Penanggung Jawab Pasien, Nama");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(15, 480, 380, 23);
+        jLabel39.setBounds(15, 550, 380, 23);
 
         jSeparator5.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator5.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator5.setName("jSeparator5"); // NOI18N
         FormInput.add(jSeparator5);
-        jSeparator5.setBounds(0, 510, 880, 1);
+        jSeparator5.setBounds(0, 580, 880, 1);
 
         jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel40.setText("Keadaan Pasien Saat Pindah Sebelum Transfer :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(15, 510, 320, 23);
+        jLabel40.setBounds(15, 580, 320, 23);
 
         jLabel41.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel41.setText("Keluhan Utama :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(445, 530, 170, 23);
+        jLabel41.setBounds(445, 600, 170, 23);
 
         scrollPane5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane5.setName("scrollPane5"); // NOI18N
@@ -1066,12 +1095,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane5.setViewportView(KeluhanUtamaSebelumTransfer);
 
         FormInput.add(scrollPane5);
-        scrollPane5.setBounds(445, 550, 410, 63);
+        scrollPane5.setBounds(445, 620, 410, 63);
 
         jLabel42.setText("Keadaan Umum :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(46, 530, 90, 23);
+        jLabel42.setBounds(46, 600, 90, 23);
 
         KeadaanUmumSebelumTransfer.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Gelisah", "Delirium", "Koma" }));
         KeadaanUmumSebelumTransfer.setName("KeadaanUmumSebelumTransfer"); // NOI18N
@@ -1081,7 +1110,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeadaanUmumSebelumTransfer);
-        KeadaanUmumSebelumTransfer.setBounds(140, 530, 130, 23);
+        KeadaanUmumSebelumTransfer.setBounds(140, 600, 130, 23);
 
         TDSebelumTransfer.setFocusTraversalPolicyProvider(true);
         TDSebelumTransfer.setName("TDSebelumTransfer"); // NOI18N
@@ -1091,24 +1120,24 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(TDSebelumTransfer);
-        TDSebelumTransfer.setBounds(317, 530, 60, 23);
+        TDSebelumTransfer.setBounds(317, 600, 60, 23);
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("mmHg");
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
-        jLabel23.setBounds(380, 530, 50, 23);
+        jLabel23.setBounds(380, 600, 50, 23);
 
         jLabel17.setText("Nadi :");
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
-        jLabel17.setBounds(46, 560, 90, 23);
+        jLabel17.setBounds(46, 630, 90, 23);
 
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel22.setText("x/menit");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
-        jLabel22.setBounds(203, 560, 50, 23);
+        jLabel22.setBounds(203, 630, 50, 23);
 
         NadiSebelumTransfer.setFocusTraversalPolicyProvider(true);
         NadiSebelumTransfer.setName("NadiSebelumTransfer"); // NOI18N
@@ -1118,12 +1147,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(NadiSebelumTransfer);
-        NadiSebelumTransfer.setBounds(140, 560, 60, 23);
+        NadiSebelumTransfer.setBounds(140, 630, 60, 23);
 
         jLabel26.setText("RR :");
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
-        jLabel26.setBounds(283, 560, 30, 23);
+        jLabel26.setBounds(283, 630, 30, 23);
 
         RRSebelumTransfer.setFocusTraversalPolicyProvider(true);
         RRSebelumTransfer.setName("RRSebelumTransfer"); // NOI18N
@@ -1133,18 +1162,18 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(RRSebelumTransfer);
-        RRSebelumTransfer.setBounds(317, 560, 60, 23);
+        RRSebelumTransfer.setBounds(317, 630, 60, 23);
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("x/menit");
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
-        jLabel25.setBounds(380, 560, 50, 23);
+        jLabel25.setBounds(380, 630, 50, 23);
 
         jLabel24.setText("Suhu :");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(46, 590, 90, 23);
+        jLabel24.setBounds(46, 660, 90, 23);
 
         SuhuSebelumTransfer.setFocusTraversalPolicyProvider(true);
         SuhuSebelumTransfer.setName("SuhuSebelumTransfer"); // NOI18N
@@ -1154,36 +1183,36 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(SuhuSebelumTransfer);
-        SuhuSebelumTransfer.setBounds(140, 590, 60, 23);
+        SuhuSebelumTransfer.setBounds(140, 660, 60, 23);
 
         jLabel27.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel27.setText("°C");
         jLabel27.setName("jLabel27"); // NOI18N
         FormInput.add(jLabel27);
-        jLabel27.setBounds(203, 590, 30, 23);
+        jLabel27.setBounds(203, 660, 30, 23);
 
         jLabel28.setText("TD :");
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
-        jLabel28.setBounds(283, 530, 30, 23);
+        jLabel28.setBounds(283, 600, 30, 23);
 
         jSeparator6.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator6.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator6.setName("jSeparator6"); // NOI18N
         FormInput.add(jSeparator6);
-        jSeparator6.setBounds(0, 620, 880, 1);
+        jSeparator6.setBounds(0, 690, 880, 1);
 
         jLabel43.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel43.setText("Keadaan Pasien Saat Pindah Setelah Transfer :");
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
-        jLabel43.setBounds(15, 620, 320, 23);
+        jLabel43.setBounds(15, 690, 320, 23);
 
         jLabel44.setText("Keadaan Umum :");
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
-        jLabel44.setBounds(46, 640, 90, 23);
+        jLabel44.setBounds(46, 710, 90, 23);
 
         KeadaanUmumSetelahTransfer.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Gelisah", "Delirium", "Koma" }));
         KeadaanUmumSetelahTransfer.setName("KeadaanUmumSetelahTransfer"); // NOI18N
@@ -1193,12 +1222,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(KeadaanUmumSetelahTransfer);
-        KeadaanUmumSetelahTransfer.setBounds(140, 640, 130, 23);
+        KeadaanUmumSetelahTransfer.setBounds(140, 710, 130, 23);
 
         jLabel29.setText("TD :");
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
-        jLabel29.setBounds(283, 640, 30, 23);
+        jLabel29.setBounds(283, 710, 30, 23);
 
         TDSetelahTransfer.setFocusTraversalPolicyProvider(true);
         TDSetelahTransfer.setName("TDSetelahTransfer"); // NOI18N
@@ -1208,19 +1237,19 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(TDSetelahTransfer);
-        TDSetelahTransfer.setBounds(317, 640, 60, 23);
+        TDSetelahTransfer.setBounds(317, 710, 60, 23);
 
         jLabel45.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel45.setText("mmHg");
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
-        jLabel45.setBounds(380, 640, 50, 23);
+        jLabel45.setBounds(380, 710, 50, 23);
 
         jLabel46.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel46.setText("Keluhan Utama :");
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
-        jLabel46.setBounds(445, 640, 170, 23);
+        jLabel46.setBounds(445, 710, 170, 23);
 
         scrollPane6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane6.setName("scrollPane6"); // NOI18N
@@ -1237,12 +1266,12 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane6.setViewportView(KeluhanUtamaSetelahTransfer);
 
         FormInput.add(scrollPane6);
-        scrollPane6.setBounds(445, 660, 410, 63);
+        scrollPane6.setBounds(445, 730, 410, 63);
 
         jLabel47.setText("Nadi :");
         jLabel47.setName("jLabel47"); // NOI18N
         FormInput.add(jLabel47);
-        jLabel47.setBounds(46, 670, 90, 23);
+        jLabel47.setBounds(46, 740, 90, 23);
 
         NadiSetelahTransfer.setFocusTraversalPolicyProvider(true);
         NadiSetelahTransfer.setName("NadiSetelahTransfer"); // NOI18N
@@ -1252,18 +1281,18 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(NadiSetelahTransfer);
-        NadiSetelahTransfer.setBounds(140, 670, 60, 23);
+        NadiSetelahTransfer.setBounds(140, 740, 60, 23);
 
         jLabel48.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel48.setText("x/menit");
         jLabel48.setName("jLabel48"); // NOI18N
         FormInput.add(jLabel48);
-        jLabel48.setBounds(203, 670, 50, 23);
+        jLabel48.setBounds(203, 740, 50, 23);
 
         jLabel49.setText("RR :");
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
-        jLabel49.setBounds(283, 670, 30, 23);
+        jLabel49.setBounds(283, 740, 30, 23);
 
         RRSetelahTransfer.setFocusTraversalPolicyProvider(true);
         RRSetelahTransfer.setName("RRSetelahTransfer"); // NOI18N
@@ -1273,18 +1302,18 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(RRSetelahTransfer);
-        RRSetelahTransfer.setBounds(317, 670, 60, 23);
+        RRSetelahTransfer.setBounds(317, 740, 60, 23);
 
         jLabel50.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel50.setText("x/menit");
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
-        jLabel50.setBounds(380, 670, 50, 23);
+        jLabel50.setBounds(380, 740, 50, 23);
 
         jLabel51.setText("Suhu :");
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
-        jLabel51.setBounds(46, 700, 90, 23);
+        jLabel51.setBounds(46, 770, 90, 23);
 
         SuhuSetelahTransfer.setFocusTraversalPolicyProvider(true);
         SuhuSetelahTransfer.setName("SuhuSetelahTransfer"); // NOI18N
@@ -1294,39 +1323,39 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(SuhuSetelahTransfer);
-        SuhuSetelahTransfer.setBounds(140, 700, 60, 23);
+        SuhuSetelahTransfer.setBounds(140, 770, 60, 23);
 
         jLabel52.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel52.setText("°C");
         jLabel52.setName("jLabel52"); // NOI18N
         FormInput.add(jLabel52);
-        jLabel52.setBounds(203, 700, 30, 23);
+        jLabel52.setBounds(203, 770, 30, 23);
 
         jSeparator7.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator7.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator7.setName("jSeparator7"); // NOI18N
         FormInput.add(jSeparator7);
-        jSeparator7.setBounds(0, 730, 880, 1);
+        jSeparator7.setBounds(0, 800, 880, 1);
 
         label14.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         label14.setText("Petugas / Perawat :");
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
-        label14.setBounds(15, 730, 130, 23);
+        label14.setBounds(15, 800, 130, 23);
 
         KdPetugasMenyerahkan.setEditable(false);
         KdPetugasMenyerahkan.setName("KdPetugasMenyerahkan"); // NOI18N
         KdPetugasMenyerahkan.setPreferredSize(new java.awt.Dimension(80, 23));
         FormInput.add(KdPetugasMenyerahkan);
-        KdPetugasMenyerahkan.setBounds(140, 750, 100, 23);
+        KdPetugasMenyerahkan.setBounds(140, 820, 100, 23);
 
         NmPetugasMenyerahkan.setEditable(false);
         NmPetugasMenyerahkan.setName("NmPetugasMenyerahkan"); // NOI18N
         NmPetugasMenyerahkan.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(NmPetugasMenyerahkan);
-        NmPetugasMenyerahkan.setBounds(242, 750, 180, 23);
+        NmPetugasMenyerahkan.setBounds(242, 820, 180, 23);
 
         BtnDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnDokter.setMnemonic('2');
@@ -1344,25 +1373,25 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnDokter);
-        BtnDokter.setBounds(424, 750, 28, 23);
+        BtnDokter.setBounds(424, 820, 28, 23);
 
         label15.setText("Menerima :");
         label15.setName("label15"); // NOI18N
         label15.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label15);
-        label15.setBounds(469, 750, 70, 23);
+        label15.setBounds(469, 820, 70, 23);
 
         KdPetugasMenerima.setEditable(false);
         KdPetugasMenerima.setName("KdPetugasMenerima"); // NOI18N
         KdPetugasMenerima.setPreferredSize(new java.awt.Dimension(80, 23));
         FormInput.add(KdPetugasMenerima);
-        KdPetugasMenerima.setBounds(543, 750, 100, 23);
+        KdPetugasMenerima.setBounds(543, 820, 100, 23);
 
         NmPetugasMenerima.setEditable(false);
         NmPetugasMenerima.setName("NmPetugasMenerima"); // NOI18N
         NmPetugasMenerima.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(NmPetugasMenerima);
-        NmPetugasMenerima.setBounds(645, 750, 180, 23);
+        NmPetugasMenerima.setBounds(645, 820, 180, 23);
 
         BtnMenerima.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnMenerima.setMnemonic('2');
@@ -1380,18 +1409,18 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnMenerima);
-        BtnMenerima.setBounds(827, 750, 28, 23);
+        BtnMenerima.setBounds(827, 820, 28, 23);
 
         label16.setText("Menyerahkan :");
         label16.setName("label16"); // NOI18N
         label16.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label16);
-        label16.setBounds(46, 750, 90, 23);
+        label16.setBounds(46, 820, 90, 23);
 
         jLabel53.setText("SpO2 :");
         jLabel53.setName("jLabel53"); // NOI18N
         FormInput.add(jLabel53);
-        jLabel53.setBounds(273, 590, 40, 23);
+        jLabel53.setBounds(273, 660, 40, 23);
 
         SpO2SebelumTransfer.setFocusTraversalPolicyProvider(true);
         SpO2SebelumTransfer.setName("SpO2SebelumTransfer"); // NOI18N
@@ -1401,18 +1430,18 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(SpO2SebelumTransfer);
-        SpO2SebelumTransfer.setBounds(317, 590, 60, 23);
+        SpO2SebelumTransfer.setBounds(317, 660, 60, 23);
 
         jLabel54.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel54.setText("%");
         jLabel54.setName("jLabel54"); // NOI18N
         FormInput.add(jLabel54);
-        jLabel54.setBounds(380, 590, 50, 23);
+        jLabel54.setBounds(380, 660, 50, 23);
 
         jLabel55.setText("SpO2 :");
         jLabel55.setName("jLabel55"); // NOI18N
         FormInput.add(jLabel55);
-        jLabel55.setBounds(273, 700, 40, 23);
+        jLabel55.setBounds(273, 770, 40, 23);
 
         SpO2SetelahTransfer.setFocusTraversalPolicyProvider(true);
         SpO2SetelahTransfer.setName("SpO2SetelahTransfer"); // NOI18N
@@ -1422,13 +1451,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             }
         });
         FormInput.add(SpO2SetelahTransfer);
-        SpO2SetelahTransfer.setBounds(317, 700, 60, 23);
+        SpO2SetelahTransfer.setBounds(317, 770, 60, 23);
 
         jLabel56.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel56.setText("%");
         jLabel56.setName("jLabel56"); // NOI18N
         FormInput.add(jLabel56);
-        jLabel56.setBounds(380, 700, 50, 23);
+        jLabel56.setBounds(380, 770, 50, 23);
 
         scrollPane7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane7.setName("scrollPane7"); // NOI18N
@@ -1445,13 +1474,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         scrollPane7.setViewportView(RiwayatAlergi);
 
         FormInput.add(scrollPane7);
-        scrollPane7.setBounds(145, 793, 710, 30);
+        scrollPane7.setBounds(145, 863, 710, 30);
 
         label17.setText("Riwayat Alergi :");
         label17.setName("label17"); // NOI18N
         label17.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label17);
-        label17.setBounds(50, 790, 90, 23);
+        label17.setBounds(50, 860, 90, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1493,7 +1522,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-03-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-08-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -1507,7 +1536,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-03-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30-08-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -1657,10 +1686,10 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(AsalRuang,"Asal Ruang");
         }else if(RuangSelanjutnya.getText().trim().equals("")){
             Valid.textKosong(RuangSelanjutnya,"Ruang Selanjutnya");
-        }else if(DiagnosaUtama.getText().trim().equals("")){
-            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
         }else if(AlasanAdmisi.getText().trim().equals("")){
             Valid.textKosong(AlasanAdmisi,"Alasan Admisi");
+        }else if(DiagnosaUtama.getText().trim().equals("")){
+            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
         }else if(ProsedurDilakukan.getText().trim().equals("")){
             Valid.textKosong(ProsedurDilakukan,"Prosedur Dilakukan");
         }else if(ObatYangDiberikan.getText().trim().equals("")){
@@ -1754,10 +1783,10 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             Valid.textKosong(AsalRuang,"Asal Ruang");
         }else if(RuangSelanjutnya.getText().trim().equals("")){
             Valid.textKosong(RuangSelanjutnya,"Ruang Selanjutnya");
-        }else if(DiagnosaUtama.getText().trim().equals("")){
-            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
         }else if(AlasanAdmisi.getText().trim().equals("")){
             Valid.textKosong(AlasanAdmisi,"Alasan Admisi");
+        }else if(DiagnosaUtama.getText().trim().equals("")){
+            Valid.textKosong(DiagnosaUtama,"Diagnosa Utama");
         }else if(ProsedurDilakukan.getText().trim().equals("")){
             Valid.textKosong(ProsedurDilakukan,"Prosedur Dilakukan");
         }else if(ObatYangDiberikan.getText().trim().equals("")){
@@ -2160,11 +2189,16 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_DiagnosaSekunderKeyPressed
 
     private void DiagnosaUtamaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaUtamaKeyPressed
-        Valid.pindah(evt,MetodePemindahan,DiagnosaSekunder);
+        Valid.pindah(evt,TemuanSignifikan,DiagnosaSekunder);
     }//GEN-LAST:event_DiagnosaUtamaKeyPressed
 
     private void AlasanAdmisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_AlasanAdmisiKeyPressed
+        Valid.pindah(evt,MetodePemindahan,TemuanSignifikan);
     }//GEN-LAST:event_AlasanAdmisiKeyPressed
+
+    private void TemuanSignifikanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TemuanSignifikanKeyPressed
+        Valid.pindah2(evt,AlasanAdmisi,DiagnosaUtama);
+    }//GEN-LAST:event_TemuanSignifikanKeyPressed
 
     private void ProsedurDilakukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ProsedurDilakukanKeyPressed
         Valid.pindah2(evt,DiagnosaSekunder,ObatYangDiberikan);
@@ -2187,7 +2221,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_AsalRuangKeyPressed
 
     private void MetodePemindahanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MetodePemindahanKeyPressed
-        Valid.pindah(evt,RuangSelanjutnya,DiagnosaUtama);
+        Valid.pindah(evt,RuangSelanjutnya,AlasanAdmisi);
     }//GEN-LAST:event_MetodePemindahanKeyPressed
 
     private void NamaMenyetujuiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NamaMenyetujuiKeyPressed
@@ -2306,15 +2340,15 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnRefreshPhoto1ActionPerformed
 
     private void SpO2SebelumTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SpO2SebelumTransferKeyPressed
-        // TODO add your handling code here:
+         Valid.pindah(evt,SuhuSebelumTransfer,KeluhanUtamaSebelumTransfer);
     }//GEN-LAST:event_SpO2SebelumTransferKeyPressed
 
     private void SpO2SetelahTransferKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_SpO2SetelahTransferKeyPressed
-        // TODO add your handling code here:
+       Valid.pindah(evt,SuhuSetelahTransfer,KeluhanUtamaSetelahTransfer);
     }//GEN-LAST:event_SpO2SetelahTransferKeyPressed
 
     private void RiwayatAlergiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RiwayatAlergiKeyPressed
-        // TODO add your handling code here:
+       Valid.pindah(evt,BtnMenerima,BtnSimpan);
     }//GEN-LAST:event_RiwayatAlergiKeyPressed
 
     /**
@@ -2404,6 +2438,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private javax.swing.JTabbedPane TabRawat;
     private widget.Tanggal TanggalMasuk;
     private widget.Tanggal TanggalPindah;
+    private widget.TextArea TemuanSignifikan;
     private widget.TextBox TglLahir;
     private widget.Button btnAmbil;
     private javax.swing.ButtonGroup grpDerajat;
@@ -2460,6 +2495,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.Label jLabel58;
     private widget.Label jLabel59;
     private widget.Label jLabel6;
+    private widget.Label jLabel60;
     private widget.Label jLabel7;
     private widget.Label jLabel8;
     private javax.swing.JSeparator jSeparator1;
@@ -2486,6 +2522,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private widget.ScrollPane scrollPane5;
     private widget.ScrollPane scrollPane6;
     private widget.ScrollPane scrollPane7;
+    private widget.ScrollPane scrollPane8;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
 
@@ -2509,7 +2546,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                         "petugasmenerima.nama as petugasmenerima,transfer_pasien_antar_ruang.spo2_sebelum_transfer,transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.riwayat_alergi,"+
-                        "transfer_pasien_antar_ruang.alasan_admisi,transfer_pasien_antar_ruang.derajat_kebutuhan_perawatan_medis "+
+                        "transfer_pasien_antar_ruang.alasan_admisi,transfer_pasien_antar_ruang.derajat_kebutuhan_perawatan_medis,transfer_pasien_antar_ruang.temuan_signifikan "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
                         "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
@@ -2532,7 +2569,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         "transfer_pasien_antar_ruang.nadi_sesudah_transfer,transfer_pasien_antar_ruang.rr_sesudah_transfer,transfer_pasien_antar_ruang.suhu_sesudah_transfer,"+
                         "transfer_pasien_antar_ruang.nip_menyerahkan,petugasmenyerahkan.nama as petugasmenyerahkan,transfer_pasien_antar_ruang.nip_menerima,"+
                         "petugasmenerima.nama as petugasmenerima,transfer_pasien_antar_ruang.spo2_sebelum_transfer,transfer_pasien_antar_ruang.spo2_sesudah_transfer,transfer_pasien_antar_ruang.riwayat_alergi,"+
-                        "transfer_pasien_antar_ruang.alasan_admisi,transfer_pasien_antar_ruang.derajat_kebutuhan_perawatan_medis "+
+                        "transfer_pasien_antar_ruang.alasan_admisi,transfer_pasien_antar_ruang.derajat_kebutuhan_perawatan_medis,transfer_pasien_antar_ruang.temuan_signifikan "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join transfer_pasien_antar_ruang on reg_periksa.no_rawat=transfer_pasien_antar_ruang.no_rawat "+
                         "inner join petugas as petugasmenyerahkan on transfer_pasien_antar_ruang.nip_menyerahkan=petugasmenyerahkan.nip "+
@@ -2565,7 +2602,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                         rs.getString("rr_sebelum_transfer"),rs.getString("suhu_sebelum_transfer"),rs.getString("keluhan_utama_sebelum_transfer"),rs.getString("keadaan_umum_sesudah_transfer"),
                         rs.getString("td_sesudah_transfer"),rs.getString("nadi_sesudah_transfer"),rs.getString("rr_sesudah_transfer"),rs.getString("suhu_sesudah_transfer"),rs.getString("keluhan_utama_sesudah_transfer"),
                         rs.getString("nip_menyerahkan"),rs.getString("petugasmenyerahkan"),rs.getString("nip_menerima"),rs.getString("petugasmenerima"),rs.getString("spo2_sebelum_transfer"),rs.getString("spo2_sesudah_transfer"),
-                        rs.getString("riwayat_alergi"),rs.getString("alasan_admisi"),rs.getString("derajat_kebutuhan_perawatan_medis")
+                        rs.getString("riwayat_alergi"),rs.getString("alasan_admisi"),rs.getString("derajat_kebutuhan_perawatan_medis"),rs.getString("temuan_signifikan")
                     });
                 }
             } catch (Exception e) {
@@ -2595,6 +2632,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         MetodePemindahan.setSelectedIndex(0);
         DiagnosaUtama.setText("");
         AlasanAdmisi.setText("");
+        TemuanSignifikan.setText("");
         grpDerajat.clearSelection();
         DiagnosaSekunder.setText("");
         ProsedurDilakukan.setText("");
@@ -2680,6 +2718,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             SpO2SetelahTransfer.setText(tbObat.getValueAt(tbObat.getSelectedRow(),39).toString());
             RiwayatAlergi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),40).toString());
             AlasanAdmisi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString());
+            TemuanSignifikan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),43).toString());
             String derajatTerpilih=tbObat.getValueAt(tbObat.getSelectedRow(),42).toString();
             if(derajatTerpilih.equals(ChkDerajat0.getText())){
                 ChkDerajat0.setSelected(true);
@@ -2766,7 +2805,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 "peralatan_yang_menyertai=?,keterangan_peralatan_yang_menyertai=?,pemeriksaan_penunjang_yang_dilakukan=?,pasien_keluarga_menyetujui=?,nama_menyetujui=?,hubungan_menyetujui=?,"+
                 "keluhan_utama_sebelum_transfer=?,keadaan_umum_sebelum_transfer=?,td_sebelum_transfer=?,nadi_sebelum_transfer=?,rr_sebelum_transfer=?,suhu_sebelum_transfer=?,"+
                 "keluhan_utama_sesudah_transfer=?,keadaan_umum_sesudah_transfer=?,td_sesudah_transfer=?,nadi_sesudah_transfer=?,rr_sesudah_transfer=?,suhu_sesudah_transfer=?,"+
-                "nip_menyerahkan=?,nip_menerima=?,alasan_admisi=?,derajat_kebutuhan_perawatan_medis=?,spo2_sebelum_transfer=?,spo2_sesudah_transfer=?,riwayat_alergi=?",39,new String[]{
+                "nip_menyerahkan=?,nip_menerima=?,alasan_admisi=?,derajat_kebutuhan_perawatan_medis=?,spo2_sebelum_transfer=?,spo2_sesudah_transfer=?,riwayat_alergi=?,temuan_signifikan=?",40,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TanggalMasuk.getSelectedItem()+"")+" "+TanggalMasuk.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(TanggalPindah.getSelectedItem()+"")+" "+TanggalPindah.getSelectedItem().toString().substring(11,19),AsalRuang.getText(), 
                 RuangSelanjutnya.getText(),DiagnosaUtama.getText(),DiagnosaSekunder.getText(),IndikasiPindah.getSelectedItem().toString(),KeteranganIndikasiPindahRuang.getText(), 
@@ -2777,7 +2816,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(), 
                 SuhuSetelahTransfer.getText(),KdPetugasMenyerahkan.getText(),KdPetugasMenerima.getText(),
                 AlasanAdmisi.getText(),getDerajatTerpilih(),
-                SpO2SebelumTransfer.getText(),SpO2SetelahTransfer.getText(),RiwayatAlergi.getText(),
+                SpO2SebelumTransfer.getText(),SpO2SetelahTransfer.getText(),RiwayatAlergi.getText(),TemuanSignifikan.getText(),
                 tbObat.getValueAt(tbObat.getSelectedRow(),0).toString(), tbObat.getValueAt(tbObat.getSelectedRow(),5).toString()
             })==true){
                 tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
@@ -2823,13 +2862,14 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 tbObat.setValueAt(RiwayatAlergi.getText(),tbObat.getSelectedRow(),40);
                 tbObat.setValueAt(AlasanAdmisi.getText(),tbObat.getSelectedRow(),41);
                 tbObat.setValueAt(getDerajatTerpilih(),tbObat.getSelectedRow(),42);
+                tbObat.setValueAt(TemuanSignifikan.getText(),tbObat.getSelectedRow(),43);
                 emptTeks();
                 TabRawat.setSelectedIndex(1);
         }
     }
 
     private void simpan() {
-        if(Sequel.menyimpantf("transfer_pasien_antar_ruang","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat & Tanggal Masuk",37,new String[]{
+        if(Sequel.menyimpantf("transfer_pasien_antar_ruang","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat & Tanggal Masuk",38,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TanggalMasuk.getSelectedItem()+"")+" "+TanggalMasuk.getSelectedItem().toString().substring(11,19),
                 Valid.SetTgl(TanggalPindah.getSelectedItem()+"")+" "+TanggalPindah.getSelectedItem().toString().substring(11,19),AsalRuang.getText(), 
                 RuangSelanjutnya.getText(),DiagnosaUtama.getText(),DiagnosaSekunder.getText(),IndikasiPindah.getSelectedItem().toString(),KeteranganIndikasiPindahRuang.getText(), 
@@ -2840,7 +2880,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 KeadaanUmumSetelahTransfer.getSelectedItem().toString(),TDSetelahTransfer.getText(),NadiSetelahTransfer.getText(),RRSetelahTransfer.getText(), 
                 SuhuSetelahTransfer.getText(),KdPetugasMenyerahkan.getText(),KdPetugasMenerima.getText(),
                 SpO2SebelumTransfer.getText(),SpO2SetelahTransfer.getText(),RiwayatAlergi.getText(),
-                AlasanAdmisi.getText(),getDerajatTerpilih()
+                AlasanAdmisi.getText(),getDerajatTerpilih(),TemuanSignifikan.getText()
             })==true){
                 emptTeks();
         }

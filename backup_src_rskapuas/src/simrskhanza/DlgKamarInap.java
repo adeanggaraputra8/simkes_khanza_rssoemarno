@@ -33,6 +33,7 @@ import laporan.DlgDiagnosaPenyakit;
 import informasi.InformasiAnalisaKamin;
 import keuangan.DlgKamar;
 import fungsi.WarnaTable;
+import fungsi.WarnaTableKamarInapEWS;
 import fungsi.batasInput;
 import fungsi.koneksiDB;
 import fungsi.sekuel;
@@ -264,6 +265,17 @@ public class DlgKamarInap extends javax.swing.JDialog {
             }
         }
         tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
+//        try {
+//            if(koneksiDB.AKTIFKANWARNARALAN().equals("yes")){
+//                tbKamIn.setDefaultRenderer(Object.class, new WarnaTableKamarInapEWS());
+//            }else{
+//                tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
+//            }
+//        } catch (Exception e) {
+//            tbKamIn.setDefaultRenderer(Object.class, new WarnaTable());
+//        }
+        
+
 
         norawat.setDocument(new batasInput((byte)17).getKata(norawat));
         kdkamar.setDocument(new batasInput((byte)15).getKata(kdkamar));
