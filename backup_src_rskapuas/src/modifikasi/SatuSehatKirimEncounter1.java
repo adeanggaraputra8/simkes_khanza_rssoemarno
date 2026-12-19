@@ -45,7 +45,7 @@ import org.springframework.web.client.HttpServerErrorException;
  *
  * @author dosen
  */
-public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
+public final class SatuSehatKirimEncounter1 extends javax.swing.JDialog {
     private final DefaultTableModel tabMode;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -66,7 +66,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     /** Creates new form DlgKamar
      * @param parent
      * @param modal */
-    public SatuSehatKirimEncounter(java.awt.Frame parent, boolean modal) {
+    public SatuSehatKirimEncounter1(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
 
@@ -391,7 +391,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-11-2024" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -404,7 +404,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass9.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-11-2024" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -655,7 +655,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     */
     public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(() -> {
-            SatuSehatKirimEncounter dialog = new SatuSehatKirimEncounter(new javax.swing.JFrame(), true);
+            SatuSehatKirimEncounter1 dialog = new SatuSehatKirimEncounter1(new javax.swing.JFrame(), true);
             dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                 @Override
                 public void windowClosing(java.awt.event.WindowEvent e) {
@@ -928,7 +928,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
     private java.util.List<String> cariEpisodeEnc(String noRawat, java.util.List<String[]> diagnosa){
         java.util.List<String> icd = new java.util.ArrayList<>();
         for(String[] d : diagnosa){ icd.add(d[0]); }
-        return SatuSehatKirimEpisodeOfCare.cariEpisodeUntukEncounter(api, link, idpasien, icd, cariIdEpisodeEnc(noRawat));
+        return SatuSehatKirimEpisodeOfCare2.cariEpisodeUntukEncounter(api, link, idpasien, icd, cariIdEpisodeEnc(noRawat));
     }
 
     /** Condition diagnosa (ICD-10) yang direferensi Encounter.diagnosis. */

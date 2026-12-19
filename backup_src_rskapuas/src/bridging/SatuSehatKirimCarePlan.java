@@ -33,6 +33,8 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
+import modifikasi.SatuSehatKirimEncounter1;
+import modifikasi.SatuSehatKirimEpisodeOfCare2;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -61,6 +63,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
     private StringBuilder htmlContent;   
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false; 
+
     
     /** Creates new form DlgKamar
      * @param parent
@@ -177,6 +180,10 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         ppAlergiIntolerance1 = new javax.swing.JMenuItem();
         ppQRTelaanResep = new javax.swing.JMenuItem();
         ppEpisodeOfCare = new javax.swing.JMenuItem();
+        ppEncounter = new javax.swing.JMenuItem();
+        ppEpisodeOfCareModif = new javax.swing.JMenuItem();
+        ppKirimInstruksiDiet = new javax.swing.JMenuItem();
+        ppMappingDiet = new javax.swing.JMenuItem();
         LoadHTML = new widget.editorpane();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
@@ -282,6 +289,70 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
             }
         });
         jPopupMenu1.add(ppEpisodeOfCare);
+
+        ppEncounter.setBackground(new java.awt.Color(255, 255, 254));
+        ppEncounter.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppEncounter.setForeground(new java.awt.Color(50, 50, 50));
+        ppEncounter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppEncounter.setText("Encounter");
+        ppEncounter.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppEncounter.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppEncounter.setName("ppEncounter"); // NOI18N
+        ppEncounter.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppEncounter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppEncounterActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppEncounter);
+
+        ppEpisodeOfCareModif.setBackground(new java.awt.Color(255, 255, 254));
+        ppEpisodeOfCareModif.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppEpisodeOfCareModif.setForeground(new java.awt.Color(50, 50, 50));
+        ppEpisodeOfCareModif.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppEpisodeOfCareModif.setText(" Episode Of Care Modif");
+        ppEpisodeOfCareModif.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppEpisodeOfCareModif.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppEpisodeOfCareModif.setName("ppEpisodeOfCareModif"); // NOI18N
+        ppEpisodeOfCareModif.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppEpisodeOfCareModif.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppEpisodeOfCareModifActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppEpisodeOfCareModif);
+
+        ppKirimInstruksiDiet.setBackground(new java.awt.Color(255, 255, 254));
+        ppKirimInstruksiDiet.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppKirimInstruksiDiet.setForeground(new java.awt.Color(50, 50, 50));
+        ppKirimInstruksiDiet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppKirimInstruksiDiet.setText("Instruksi Gizi");
+        ppKirimInstruksiDiet.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppKirimInstruksiDiet.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppKirimInstruksiDiet.setName("ppKirimInstruksiDiet"); // NOI18N
+        ppKirimInstruksiDiet.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppKirimInstruksiDiet.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppKirimInstruksiDietActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppKirimInstruksiDiet);
+
+        ppMappingDiet.setBackground(new java.awt.Color(255, 255, 254));
+        ppMappingDiet.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ppMappingDiet.setForeground(new java.awt.Color(50, 50, 50));
+        ppMappingDiet.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        ppMappingDiet.setText("Mapping Diet");
+        ppMappingDiet.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ppMappingDiet.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        ppMappingDiet.setName("ppMappingDiet"); // NOI18N
+        ppMappingDiet.setPreferredSize(new java.awt.Dimension(150, 26));
+        ppMappingDiet.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ppMappingDietActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(ppMappingDiet);
 
         LoadHTML.setBorder(null);
         LoadHTML.setName("LoadHTML"); // NOI18N
@@ -418,7 +489,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         jLabel15.setPreferredSize(new java.awt.Dimension(85, 23));
         panelGlass9.add(jLabel15);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-04-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -431,7 +502,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         jLabel17.setPreferredSize(new java.awt.Dimension(24, 23));
         panelGlass9.add(jLabel17);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "13-04-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "18-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -863,6 +934,42 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_ChkBelumTerkirimActionPerformed
 
+    private void ppEncounterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppEncounterActionPerformed
+       this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimEncounter1 aplikasi=new SatuSehatKirimEncounter1(null,false);
+        aplikasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        aplikasi.setLocationRelativeTo(internalFrame1);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppEncounterActionPerformed
+
+    private void ppEpisodeOfCareModifActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppEpisodeOfCareModifActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimEpisodeOfCare2 aplikasi=new SatuSehatKirimEpisodeOfCare2(null,false);
+        aplikasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        aplikasi.setLocationRelativeTo(internalFrame1);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppEpisodeOfCareModifActionPerformed
+
+    private void ppKirimInstruksiDietActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppKirimInstruksiDietActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimNutritionOrder aplikasi=new SatuSehatKirimNutritionOrder(null,false);
+        aplikasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        aplikasi.setLocationRelativeTo(internalFrame1);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppKirimInstruksiDietActionPerformed
+
+    private void ppMappingDietActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppMappingDietActionPerformed
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingDiet aplikasi=new SatuSehatMapingDiet(null,false);
+        aplikasi.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+        aplikasi.setLocationRelativeTo(internalFrame1);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }//GEN-LAST:event_ppMappingDietActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -904,7 +1011,11 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
     private widget.panelisi panelGlass9;
     private javax.swing.JMenuItem ppAlergiIntolerance1;
     private javax.swing.JMenuItem ppBersihkan;
+    private javax.swing.JMenuItem ppEncounter;
     private javax.swing.JMenuItem ppEpisodeOfCare;
+    private javax.swing.JMenuItem ppEpisodeOfCareModif;
+    private javax.swing.JMenuItem ppKirimInstruksiDiet;
+    private javax.swing.JMenuItem ppMappingDiet;
     private javax.swing.JMenuItem ppPilihSemua;
     private javax.swing.JMenuItem ppQRTelaanResep;
     private widget.Table tbObat;
