@@ -1250,49 +1250,52 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         ChkJln.setSelected(false);    
                                         Sequel.AutoComitFalse();                                        
                                         sukses=true;
-                                        if(ubah==false){
-                                            emptTeksobat();
-                                            if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
-                                                NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                                cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
-                                                })==true){                                                   
-                                                    simpandata();
-                                                    if(ChkIter.isSelected()==true){
-                                                       Sequel.menyimpan2("flagging_iterasi","?,?", "Nomor Resep",2,new String[]{
-                                                       NoResep.getText(),Iterasi.getSelectedItem().toString().substring(0, 1)
-                                                       });
-                                                    }
-                                            }else{
-                                                emptTeksobat();
-                                                if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
-                                                    NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                                    cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
-                                                    })==true){
-                                                        simpandata();
-                                                       if(ChkIter.isSelected()==true){
-                                                            Sequel.menyimpan2("flagging_iterasi","?,?", "Nomor Resep",2,new String[]{
-                                                            NoResep.getText(),Iterasi.getSelectedItem().toString().substring(0, 1)
-                                                            });
-                                                       }
-                                                }else{
-                                                    emptTeksobat();
-                                                    if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
-                                                        NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                                        cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
-                                                        })==true){
-                                                            simpandata();
-                                                            if(ChkIter.isSelected()==true){
-                                                                Sequel.menyimpan2("flagging_iterasi","?,?", "Nomor Resep",2,new String[]{
-                                                                NoResep.getText(),Iterasi.getSelectedItem().toString().substring(0, 1)
-                                                                });
-                                                            }
-                                                    }else{
-                                                        emptTeksobat();
-                                                        sukses=false;
-                                                    }
+                                        if (ubah == false) {
+
+                                    if (simpanHeaderResep()) {
+
+                                        simpandata();
+
+                                        if (ChkIter.isSelected()) {
+                                            Sequel.menyimpan2(
+                                                "flagging_iterasi",
+                                                "?,?",
+                                                "Nomor Resep",
+                                                2,
+                                                new String[]{
+                                                    NoResep.getText(),
+                                                    Iterasi.getSelectedItem().toString().substring(0, 1)
                                                 }
+                                            );
+                                        }
+
+                                    } else {
+                                        sukses = false;
+                                    }
+
+                                } else if (ubah == true) {
+
+                                    Sequel.meghapus("resep_dokter", "no_resep", NoResep.getText());
+                                    Sequel.meghapus("resep_dokter_racikan", "no_resep", NoResep.getText());
+                                    Sequel.meghapus("resep_dokter_racikan_detail", "no_resep", NoResep.getText());
+
+                                    ubah = false;
+
+                                    simpandata();
+
+                                    if (ChkIter.isSelected()) {
+                                        Sequel.menyimpan2(
+                                            "flagging_iterasi",
+                                            "?,?",
+                                            "Nomor Resep",
+                                            2,
+                                            new String[]{
+                                                NoResep.getText(),
+                                                Iterasi.getSelectedItem().toString().substring(0, 1)
                                             }
-                                        }else if(ubah==true){
+                                        );
+                                    }
+                                }else if(ubah==true){
                                             Sequel.meghapus("resep_dokter","no_resep",NoResep.getText());
                                             Sequel.meghapus("resep_dokter_racikan","no_resep",NoResep.getText());
                                             Sequel.meghapus("resep_dokter_racikan_detail","no_resep",NoResep.getText());
@@ -2670,11 +2673,20 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         }            
     }
 
-    public void emptTeksobat() {
-        if(ChkRM.isSelected()==true){
-            Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(resep_obat.no_resep,4),signed)),0) from resep_obat where resep_obat.tgl_peresepan='"+Valid.SetTgl(DTPBeri.getSelectedItem()+"")+"' or resep_obat.tgl_peresepan='"+Valid.SetTgl(DTPBeri.getSelectedItem()+"")+"' ",
-                DTPBeri.getSelectedItem().toString().substring(6,10)+DTPBeri.getSelectedItem().toString().substring(3,5)+DTPBeri.getSelectedItem().toString().substring(0,2),4,NoResep);        
-        } 
+   public void emptTeksobat() {
+        if (ChkRM.isSelected()) {
+            Valid.autoNomer3(
+                "select ifnull(MAX(CONVERT(RIGHT(resep_obat.no_resep,4),signed)),0) " +
+                "from resep_obat " +
+                "where resep_obat.tgl_peresepan='" +
+                Valid.SetTgl(DTPBeri.getSelectedItem()+"") + "'",
+                DTPBeri.getSelectedItem().toString().substring(6,10) +
+                DTPBeri.getSelectedItem().toString().substring(3,5) +
+                DTPBeri.getSelectedItem().toString().substring(0,2),
+                4,
+                NoResep
+            );
+        }
     }
 
     public JTable getTable(){
@@ -5155,4 +5167,115 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
          }
      }
     
+    private String tambahNomorResep(String noResep) {
+            try {
+                String tanggal = noResep.substring(0, 8);
+                int nomor = Integer.parseInt(noResep.substring(8)) + 1;
+
+                return tanggal + String.format("%04d", nomor);
+
+            } catch (Exception e) {
+                System.out.println("Gagal menaikkan nomor resep: " + e);
+                return noResep;
+            }
+        }
+    
+    private boolean cekDuplikatNoResep(String noResep) {
+            boolean duplikat = false;
+
+            try {
+                PreparedStatement ps = koneksi.prepareStatement(
+                    "SELECT no_resep FROM resep_obat WHERE no_resep=? FOR UPDATE"
+                );
+
+                try {
+                    ps.setString(1, noResep);
+                    ResultSet rs = ps.executeQuery();
+
+                    try {
+                        duplikat = rs.next();
+                    } finally {
+                        rs.close();
+                    }
+
+                } finally {
+                    ps.close();
+                }
+
+            } catch (Exception e) {
+                System.out.println("Cek duplikat nomor resep: " + e);
+            }
+
+            return duplikat;
+        }
+    
+    private boolean simpanHeaderResep() {
+            boolean berhasil = false;
+            int maksimalPercobaan = 10;
+
+            // Ambil nomor resep terbaru terlebih dahulu
+            emptTeksobat();
+
+            for (int x = 1; x <= maksimalPercobaan; x++) {
+
+                String noResep = NoResep.getText().trim();
+
+                if (noResep.equals("")) {
+                    return false;
+                }
+
+                berhasil = Sequel.menyimpantf2(
+                    "resep_obat",
+                    "?,?,?,?,?,?,?,?,?,?",
+                    "Nomer Resep",
+                    10,
+                    new String[]{
+                        noResep,
+                        "0000-00-00",
+                        "00:00:00",
+                        TNoRw.getText(),
+                        KdDokter.getText(),
+                        Valid.SetTgl(DTPBeri.getSelectedItem()+""),
+                        cmbJam.getSelectedItem()+":"+
+                        cmbMnt.getSelectedItem()+":"+
+                        cmbDtk.getSelectedItem(),
+                        status,
+                        "0000-00-00",
+                        "00:00:00"
+                    }
+                );
+
+                if (berhasil) {
+                    System.out.println("Berhasil menyimpan resep: " + noResep);
+                    return true;
+                }
+
+                // Jika gagal, pastikan penyebabnya memang nomor duplikat
+                if (cekDuplikatNoResep(noResep)) {
+
+                    System.out.println(
+                        "Nomor resep duplikat: " + noResep +
+                        ", percobaan ke-" + x
+                    );
+
+                    // Naikkan nomor resep satu angka
+                    NoResep.setText(tambahNomorResep(noResep));
+
+                } else {
+                    // Jika bukan duplikat, jangan terus mencoba
+                    System.out.println(
+                        "Gagal menyimpan resep. Bukan karena duplikat nomor resep."
+                    );
+                    return false;
+                }
+            }
+
+            JOptionPane.showMessageDialog(
+                null,
+                "Gagal mendapatkan nomor resep yang tersedia setelah " +
+                maksimalPercobaan + " percobaan."
+            );
+
+            return false;
+        }
 }
