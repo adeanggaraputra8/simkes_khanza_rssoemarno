@@ -52,27 +52,28 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     private DlgCariDokter dokter=new DlgCariDokter(null,false);
     private StringBuilder htmlContent;
     private String finger="";
-    
+
     /** Creates new form DlgRujuk
      * @param parent
      * @param modal */
     public RMPenilaianAwalMedisIGD(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        
+
         tabMode=new DefaultTableModel(null,new Object[]{
             "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","Kode Dokter","Nama Dokter","Tanggal","Anamnesis","Hubungan","Keluhan Utama","Riwayat Penyakit Sekarang","Riwayat Penyakit Dahulu",
             "Riwayat Penyakit Keluarga","Riwayat Penggunakan Obat","Riwayat Alergi","Keadaan Umum","GCS","Kesadaran","TD(mmHg)","Nadi(x/menit)","RR(x/menit)","Suhu","SpO2","BB(Kg)","TB(cm)","Kepala",
-            "Mata","Gigi & Mulut","Leher","Thoraks","Abdomen","Genital & Anus","Ekstremitas","Ket.Pemeriksaan Fisik","Ket.Status Lokalis","EKG","Radiologi","Laborat","Diagnosis/Asesmen","Tatalaksana"
+            "Mata","Gigi & Mulut","Leher","Thoraks","Abdomen","Genital & Anus","Ekstremitas","Ket.Pemeriksaan Fisik","Ket.Status Lokalis","EKG","Radiologi","Laborat","Diagnosis/Asesmen","Tatalaksana",
+            "Respon Awal","Jalan Napas","Apnoe/Gasping","Sesak Napas","Sianosis","Retraksi Otot Bantu Napas","Pernapasan Normal","Nadi Karotis Tdk Teraba","Takikardia","Bradikardia","Hipotermi","Hipertermi","Irama Jantung Irreguler","Sirkulasi Normal","GCS E","GCS V","GCS M","Pupil","Ket.Pupil","Refleks Cahaya","Plegi/Parese","Preventif","Kuratif","Rehabilitatif","Paliatif","Intensive","Khusus/Spesialistik","Masalah Medis"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
-        
+
         tbObat.setModel(tabMode);
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 41; i++) {
+        for (i = 0; i < 69; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -156,15 +157,71 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                 column.setPreferredWidth(150);
             }else if(i==40){
                 column.setPreferredWidth(300);
+            }else if(i==41){
+                column.setPreferredWidth(100);
+            }else if(i==42){
+                column.setPreferredWidth(100);
+            }else if(i==43){
+                column.setPreferredWidth(85);
+            }else if(i==44){
+                column.setPreferredWidth(70);
+            }else if(i==45){
+                column.setPreferredWidth(55);
+            }else if(i==46){
+                column.setPreferredWidth(140);
+            }else if(i==47){
+                column.setPreferredWidth(100);
+            }else if(i==48){
+                column.setPreferredWidth(125);
+            }else if(i==49){
+                column.setPreferredWidth(65);
+            }else if(i==50){
+                column.setPreferredWidth(65);
+            }else if(i==51){
+                column.setPreferredWidth(60);
+            }else if(i==52){
+                column.setPreferredWidth(60);
+            }else if(i==53){
+                column.setPreferredWidth(125);
+            }else if(i==54){
+                column.setPreferredWidth(90);
+            }else if(i==55){
+                column.setPreferredWidth(45);
+            }else if(i==56){
+                column.setPreferredWidth(45);
+            }else if(i==57){
+                column.setPreferredWidth(45);
+            }else if(i==58){
+                column.setPreferredWidth(70);
+            }else if(i==59){
+                column.setPreferredWidth(150);
+            }else if(i==60){
+                column.setPreferredWidth(85);
+            }else if(i==61){
+                column.setPreferredWidth(150);
+            }else if(i==62){
+                column.setPreferredWidth(60);
+            }else if(i==63){
+                column.setPreferredWidth(55);
+            }else if(i==64){
+                column.setPreferredWidth(75);
+            }else if(i==65){
+                column.setPreferredWidth(55);
+            }else if(i==66){
+                column.setPreferredWidth(60);
+            }else if(i==67){
+                column.setPreferredWidth(110);
+            }else if(i==68){
+                column.setPreferredWidth(200);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
-        
+
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         Hubungan.setDocument(new batasInput((int)30).getKata(Hubungan));
         KeluhanUtama.setDocument(new batasInput((int)2000).getKata(KeluhanUtama));
         RPS.setDocument(new batasInput((int)2000).getKata(RPS));
-        RPK.setDocument(new batasInput((int)2000).getKata(RPK));
+        RPK.setDocument(new batasInput((int)1000).getKata(RPK));
         RPD.setDocument(new batasInput((int)1000).getKata(RPD));
         RPO.setDocument(new batasInput((int)1000).getKata(RPO));
         Alergi.setDocument(new batasInput((int)50).getKata(Alergi));
@@ -179,10 +236,15 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         KetFisik.setDocument(new batasInput((int)5000).getKata(KetFisik));
         KetLokalis.setDocument(new batasInput((int)3000).getKata(KetLokalis));
         EKG.setDocument(new batasInput((int)3000).getKata(EKG));
+        Radiologi.setDocument(new batasInput((int)3000).getKata(Radiologi));
+        Laborat.setDocument(new batasInput((int)3000).getKata(Laborat));
         Diagnosis.setDocument(new batasInput((int)500).getKata(Diagnosis));
         Tatalaksana.setDocument(new batasInput((int)5000).getKata(Tatalaksana));
+        KetPupil.setDocument(new batasInput((int)100).getKata(KetPupil));
+        Plegi.setDocument(new batasInput((int)100).getKata(Plegi));
+        MasalahMedis.setDocument(new batasInput((int)3000).getKata(MasalahMedis));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
-        
+
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
                 @Override
@@ -205,7 +267,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                 }
             });
         }
-        
+
         dokter.addWindowListener(new WindowListener() {
             @Override
             public void windowOpened(WindowEvent e) {}
@@ -228,7 +290,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             @Override
             public void windowDeactivated(WindowEvent e) {}
         });
-        
+
         HTMLEditorKit kit = new HTMLEditorKit();
         LoadHTML.setEditable(true);
         LoadHTML.setEditorKit(kit);
@@ -260,6 +322,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
 
         LoadHTML = new widget.editorpane();
         jPopupMenu1 = new javax.swing.JPopupMenu();
+        GroupResponAwal = new javax.swing.ButtonGroup();
+        GroupJalanNapas = new javax.swing.ButtonGroup();
         MnPenilaianMedis = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         panelGlass8 = new widget.panelisi();
@@ -382,6 +446,71 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         jLabel82 = new widget.Label();
         scrollPane11 = new widget.ScrollPane();
         Laborat = new widget.TextArea();
+        jLabel104 = new widget.Label();
+        jLabel105 = new widget.Label();
+        jLabel106 = new widget.Label();
+        ResponSadar = new javax.swing.JRadioButton();
+        ResponSuara = new javax.swing.JRadioButton();
+        ResponNyeri = new javax.swing.JRadioButton();
+        ResponTidak = new javax.swing.JRadioButton();
+        BtnSemuaNormal = new widget.Button();
+        jSeparator2 = new javax.swing.JSeparator();
+        jLabel107 = new widget.Label();
+        jLabel108 = new widget.Label();
+        JalanNapasTotal = new javax.swing.JRadioButton();
+        JalanNapasParsial = new javax.swing.JRadioButton();
+        JalanNapasNormal = new javax.swing.JRadioButton();
+        jSeparator3 = new javax.swing.JSeparator();
+        jLabel109 = new widget.Label();
+        jLabel110 = new widget.Label();
+        ChkNapasApnoe = new widget.CekBox();
+        ChkNapasSesak = new widget.CekBox();
+        ChkNapasSianosis = new widget.CekBox();
+        ChkNapasRetraksi = new widget.CekBox();
+        ChkNapasNormal = new widget.CekBox();
+        jSeparator4 = new javax.swing.JSeparator();
+        jLabel111 = new widget.Label();
+        jLabel112 = new widget.Label();
+        ChkSirkulasiKarotis = new widget.CekBox();
+        ChkSirkulasiTakikardia = new widget.CekBox();
+        ChkSirkulasiBradikardia = new widget.CekBox();
+        ChkSirkulasiHipotermi = new widget.CekBox();
+        ChkSirkulasiHipertermi = new widget.CekBox();
+        ChkSirkulasiIrreguler = new widget.CekBox();
+        ChkSirkulasiNormal = new widget.CekBox();
+        jSeparator5 = new javax.swing.JSeparator();
+        jLabel113 = new widget.Label();
+        jLabel114 = new widget.Label();
+        jLabel115 = new widget.Label();
+        GcsE = new widget.ComboBox();
+        jLabel116 = new widget.Label();
+        GcsV = new widget.ComboBox();
+        jLabel117 = new widget.Label();
+        GcsM = new widget.ComboBox();
+        jLabel118 = new widget.Label();
+        LTotalGCS = new widget.Label();
+        jLabel119 = new widget.Label();
+        Pupil = new widget.ComboBox();
+        jLabel120 = new widget.Label();
+        KetPupil = new widget.TextBox();
+        jLabel121 = new widget.Label();
+        RefleksCahaya = new widget.ComboBox();
+        jLabel122 = new widget.Label();
+        Plegi = new widget.TextBox();
+        jSeparator6 = new javax.swing.JSeparator();
+        jLabel123 = new widget.Label();
+        jLabel125 = new widget.Label();
+        jSeparator18 = new javax.swing.JSeparator();
+        jSeparator17 = new javax.swing.JSeparator();
+        jLabel124 = new widget.Label();
+        ChkRTLPreventif = new widget.CekBox();
+        ChkRTLKuratif = new widget.CekBox();
+        ChkRTLRehabilitatif = new widget.CekBox();
+        ChkRTLPaliatif = new widget.CekBox();
+        ChkRTLIntensive = new widget.CekBox();
+        ChkRTLKhusus = new widget.CekBox();
+        scrollPane14 = new widget.ScrollPane();
+        MasalahMedis = new widget.TextArea();
         internalFrame3 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -571,7 +700,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 1383));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 1895));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -651,7 +780,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         jLabel9.setText("Riwayat Penggunaan Obat :");
         jLabel9.setName("jLabel9"); // NOI18N
         FormInput.add(jLabel9);
-        jLabel9.setBounds(0, 190, 180, 23);
+        jLabel9.setBounds(0, 575, 180, 23);
 
         Jk.setEditable(false);
         Jk.setHighlighter(null);
@@ -672,7 +801,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         jLabel12.setText("BB :");
         jLabel12.setName("jLabel12"); // NOI18N
         FormInput.add(jLabel12);
-        jLabel12.setBounds(760, 260, 30, 23);
+        jLabel12.setBounds(760, 645, 30, 23);
 
         BB.setFocusTraversalPolicyProvider(true);
         BB.setName("BB"); // NOI18N
@@ -682,13 +811,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BB);
-        BB.setBounds(794, 260, 45, 23);
+        BB.setBounds(794, 645, 45, 23);
 
         jLabel13.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel13.setText("Kg");
         jLabel13.setName("jLabel13"); // NOI18N
         FormInput.add(jLabel13);
-        jLabel13.setBounds(842, 260, 30, 23);
+        jLabel13.setBounds(842, 645, 30, 23);
 
         TB.setFocusTraversalPolicyProvider(true);
         TB.setName("TB"); // NOI18N
@@ -698,18 +827,18 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TB);
-        TB.setBounds(672, 260, 45, 23);
+        TB.setBounds(672, 645, 45, 23);
 
         jLabel15.setText("TB :");
         jLabel15.setName("jLabel15"); // NOI18N
         FormInput.add(jLabel15);
-        jLabel15.setBounds(638, 260, 30, 23);
+        jLabel15.setBounds(638, 645, 30, 23);
 
         jLabel16.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel16.setText("x/menit");
         jLabel16.setName("jLabel16"); // NOI18N
         FormInput.add(jLabel16);
-        jLabel16.setBounds(370, 290, 50, 23);
+        jLabel16.setBounds(370, 675, 50, 23);
 
         Nadi.setFocusTraversalPolicyProvider(true);
         Nadi.setName("Nadi"); // NOI18N
@@ -719,17 +848,17 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Nadi);
-        Nadi.setBounds(322, 290, 45, 23);
+        Nadi.setBounds(322, 675, 45, 23);
 
         jLabel17.setText("Nadi :");
         jLabel17.setName("jLabel17"); // NOI18N
         FormInput.add(jLabel17);
-        jLabel17.setBounds(278, 290, 40, 23);
+        jLabel17.setBounds(278, 675, 40, 23);
 
         jLabel18.setText("Suhu :");
         jLabel18.setName("jLabel18"); // NOI18N
         FormInput.add(jLabel18);
-        jLabel18.setBounds(606, 290, 40, 23);
+        jLabel18.setBounds(606, 675, 40, 23);
 
         Suhu.setFocusTraversalPolicyProvider(true);
         Suhu.setName("Suhu"); // NOI18N
@@ -739,12 +868,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Suhu);
-        Suhu.setBounds(650, 290, 45, 23);
+        Suhu.setBounds(650, 675, 45, 23);
 
         jLabel22.setText("TD :");
         jLabel22.setName("jLabel22"); // NOI18N
         FormInput.add(jLabel22);
-        jLabel22.setBounds(0, 290, 127, 23);
+        jLabel22.setBounds(0, 675, 127, 23);
 
         TD.setFocusTraversalPolicyProvider(true);
         TD.setName("TD"); // NOI18N
@@ -754,31 +883,31 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TD);
-        TD.setBounds(131, 290, 76, 23);
+        TD.setBounds(131, 675, 76, 23);
 
         jLabel20.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel20.setText("°C");
         jLabel20.setName("jLabel20"); // NOI18N
         FormInput.add(jLabel20);
-        jLabel20.setBounds(698, 290, 30, 23);
+        jLabel20.setBounds(698, 675, 30, 23);
 
         jLabel23.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel23.setText("mmHg");
         jLabel23.setName("jLabel23"); // NOI18N
         FormInput.add(jLabel23);
-        jLabel23.setBounds(210, 290, 50, 23);
+        jLabel23.setBounds(210, 675, 50, 23);
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel24.setText(" cm");
         jLabel24.setName("jLabel24"); // NOI18N
         FormInput.add(jLabel24);
-        jLabel24.setBounds(720, 260, 30, 23);
+        jLabel24.setBounds(720, 645, 30, 23);
 
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel25.setText("x/menit");
         jLabel25.setName("jLabel25"); // NOI18N
         FormInput.add(jLabel25);
-        jLabel25.setBounds(527, 290, 50, 23);
+        jLabel25.setBounds(527, 675, 50, 23);
 
         RR.setFocusTraversalPolicyProvider(true);
         RR.setName("RR"); // NOI18N
@@ -788,17 +917,17 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(RR);
-        RR.setBounds(479, 290, 45, 23);
+        RR.setBounds(479, 675, 45, 23);
 
         jLabel26.setText("RR :");
         jLabel26.setName("jLabel26"); // NOI18N
         FormInput.add(jLabel26);
-        jLabel26.setBounds(435, 290, 40, 23);
+        jLabel26.setBounds(435, 675, 40, 23);
 
         jLabel37.setText("Riwayat Alergi :");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(440, 190, 150, 23);
+        jLabel37.setBounds(440, 575, 150, 23);
 
         Alergi.setFocusTraversalPolicyProvider(true);
         Alergi.setName("Alergi"); // NOI18N
@@ -808,7 +937,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Alergi);
-        Alergi.setBounds(594, 190, 260, 23);
+        Alergi.setBounds(594, 575, 260, 23);
 
         Anamnesis.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Autoanamnesis", "Alloanamnesis" }));
         Anamnesis.setName("Anamnesis"); // NOI18N
@@ -835,12 +964,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane1.setViewportView(KeluhanUtama);
 
         FormInput.add(scrollPane1);
-        scrollPane1.setBounds(129, 90, 310, 43);
+        scrollPane1.setBounds(129, 475, 310, 43);
 
         jLabel30.setText("Riwayat Penyakit Sekarang :");
         jLabel30.setName("jLabel30"); // NOI18N
         FormInput.add(jLabel30);
-        jLabel30.setBounds(440, 90, 150, 23);
+        jLabel30.setBounds(440, 475, 150, 23);
 
         scrollPane2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane2.setName("scrollPane2"); // NOI18N
@@ -857,12 +986,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane2.setViewportView(RPD);
 
         FormInput.add(scrollPane2);
-        scrollPane2.setBounds(594, 140, 260, 43);
+        scrollPane2.setBounds(594, 525, 260, 43);
 
         jLabel31.setText("Riwayat Penyakit Dahulu :");
         jLabel31.setName("jLabel31"); // NOI18N
         FormInput.add(jLabel31);
-        jLabel31.setBounds(440, 140, 150, 23);
+        jLabel31.setBounds(440, 525, 150, 23);
 
         scrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane3.setName("scrollPane3"); // NOI18N
@@ -879,12 +1008,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane3.setViewportView(RPK);
 
         FormInput.add(scrollPane3);
-        scrollPane3.setBounds(184, 140, 255, 42);
+        scrollPane3.setBounds(184, 525, 255, 42);
 
         jLabel32.setText("Riwayat Penyakit Keluarga :");
         jLabel32.setName("jLabel32"); // NOI18N
         FormInput.add(jLabel32);
-        jLabel32.setBounds(0, 140, 180, 23);
+        jLabel32.setBounds(0, 525, 180, 23);
 
         scrollPane4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane4.setName("scrollPane4"); // NOI18N
@@ -901,7 +1030,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane4.setViewportView(RPO);
 
         FormInput.add(scrollPane4);
-        scrollPane4.setBounds(184, 190, 255, 42);
+        scrollPane4.setBounds(184, 575, 255, 42);
 
         scrollPane5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane5.setName("scrollPane5"); // NOI18N
@@ -918,12 +1047,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane5.setViewportView(KetFisik);
 
         FormInput.add(scrollPane5);
-        scrollPane5.setBounds(514, 320, 340, 113);
+        scrollPane5.setBounds(514, 705, 340, 113);
 
         jLabel28.setText("GCS(E,V,M) :");
         jLabel28.setName("jLabel28"); // NOI18N
         FormInput.add(jLabel28);
-        jLabel28.setBounds(489, 260, 70, 23);
+        jLabel28.setBounds(489, 645, 70, 23);
 
         GCS.setFocusTraversalPolicyProvider(true);
         GCS.setName("GCS"); // NOI18N
@@ -933,13 +1062,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(GCS);
-        GCS.setBounds(563, 260, 60, 23);
+        GCS.setBounds(563, 645, 60, 23);
 
         jLabel94.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel94.setText("II. PEMERIKSAAN FISIK");
         jLabel94.setName("jLabel94"); // NOI18N
         FormInput.add(jLabel94);
-        jLabel94.setBounds(10, 240, 180, 23);
+        jLabel94.setBounds(10, 625, 180, 23);
 
         jSeparator1.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator1.setForeground(new java.awt.Color(239, 244, 234));
@@ -966,7 +1095,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         jLabel33.setText("Keluhan Utama :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(0, 90, 125, 23);
+        jLabel33.setBounds(0, 475, 125, 23);
 
         scrollPane7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane7.setName("scrollPane7"); // NOI18N
@@ -983,19 +1112,19 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane7.setViewportView(RPS);
 
         FormInput.add(scrollPane7);
-        scrollPane7.setBounds(594, 90, 260, 43);
+        scrollPane7.setBounds(594, 475, 260, 43);
 
         jSeparator12.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator12.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator12.setName("jSeparator12"); // NOI18N
         FormInput.add(jSeparator12);
-        jSeparator12.setBounds(0, 240, 880, 1);
+        jSeparator12.setBounds(0, 625, 880, 1);
 
         jLabel39.setText("Kesadaran :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(265, 260, 70, 23);
+        jLabel39.setBounds(265, 645, 70, 23);
 
         Keadaan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Sehat", "Sakit Ringan", "Sakit Sedang", "Sakit Berat" }));
         Keadaan.setName("Keadaan"); // NOI18N
@@ -1005,12 +1134,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Keadaan);
-        Keadaan.setBounds(131, 260, 118, 23);
+        Keadaan.setBounds(131, 645, 118, 23);
 
         jLabel40.setText("Kepala :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(0, 320, 127, 23);
+        jLabel40.setBounds(0, 705, 127, 23);
 
         Kesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Apatis", "Somnolen", "Sopor", "Koma" }));
         Kesadaran.setName("Kesadaran"); // NOI18N
@@ -1020,17 +1149,17 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kesadaran);
-        Kesadaran.setBounds(339, 260, 130, 23);
+        Kesadaran.setBounds(339, 645, 130, 23);
 
         jLabel41.setText("Keadaan Umum :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(0, 260, 127, 23);
+        jLabel41.setBounds(0, 645, 127, 23);
 
         jLabel29.setText("SpO2 :");
         jLabel29.setName("jLabel29"); // NOI18N
         FormInput.add(jLabel29);
-        jLabel29.setBounds(750, 290, 40, 23);
+        jLabel29.setBounds(750, 675, 40, 23);
 
         SPO.setFocusTraversalPolicyProvider(true);
         SPO.setName("SPO"); // NOI18N
@@ -1040,13 +1169,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(SPO);
-        SPO.setBounds(794, 290, 45, 23);
+        SPO.setBounds(794, 675, 45, 23);
 
         jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel35.setText("%");
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
-        jLabel35.setBounds(842, 290, 30, 23);
+        jLabel35.setBounds(842, 675, 30, 23);
 
         Kepala.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Kepala.setName("Kepala"); // NOI18N
@@ -1056,12 +1185,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kepala);
-        Kepala.setBounds(131, 320, 128, 23);
+        Kepala.setBounds(131, 705, 128, 23);
 
         jLabel44.setText("Gigi & Mulut :");
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
-        jLabel44.setBounds(0, 380, 127, 23);
+        jLabel44.setBounds(0, 765, 127, 23);
 
         Gigi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Gigi.setName("Gigi"); // NOI18N
@@ -1071,12 +1200,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Gigi);
-        Gigi.setBounds(131, 380, 128, 23);
+        Gigi.setBounds(131, 765, 128, 23);
 
         jLabel45.setText("Leher :");
         jLabel45.setName("jLabel45"); // NOI18N
         FormInput.add(jLabel45);
-        jLabel45.setBounds(0, 410, 127, 23);
+        jLabel45.setBounds(0, 795, 127, 23);
 
         Leher.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Leher.setName("Leher"); // NOI18N
@@ -1086,12 +1215,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Leher);
-        Leher.setBounds(131, 410, 128, 23);
+        Leher.setBounds(131, 795, 128, 23);
 
         jLabel46.setText("Thoraks :");
         jLabel46.setName("jLabel46"); // NOI18N
         FormInput.add(jLabel46);
-        jLabel46.setBounds(267, 320, 95, 23);
+        jLabel46.setBounds(267, 705, 95, 23);
 
         Thoraks.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Thoraks.setName("Thoraks"); // NOI18N
@@ -1101,12 +1230,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Thoraks);
-        Thoraks.setBounds(366, 320, 128, 23);
+        Thoraks.setBounds(366, 705, 128, 23);
 
         jLabel49.setText("Abdomen :");
         jLabel49.setName("jLabel49"); // NOI18N
         FormInput.add(jLabel49);
-        jLabel49.setBounds(267, 350, 95, 23);
+        jLabel49.setBounds(267, 735, 95, 23);
 
         Abdomen.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Abdomen.setName("Abdomen"); // NOI18N
@@ -1116,12 +1245,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Abdomen);
-        Abdomen.setBounds(366, 350, 128, 23);
+        Abdomen.setBounds(366, 735, 128, 23);
 
         jLabel50.setText("Genital & Anus :");
         jLabel50.setName("jLabel50"); // NOI18N
         FormInput.add(jLabel50);
-        jLabel50.setBounds(267, 380, 95, 23);
+        jLabel50.setBounds(267, 765, 95, 23);
 
         Genital.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Genital.setName("Genital"); // NOI18N
@@ -1131,12 +1260,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Genital);
-        Genital.setBounds(366, 380, 128, 23);
+        Genital.setBounds(366, 765, 128, 23);
 
         jLabel51.setText("Ekstremitas :");
         jLabel51.setName("jLabel51"); // NOI18N
         FormInput.add(jLabel51);
-        jLabel51.setBounds(267, 410, 95, 23);
+        jLabel51.setBounds(267, 795, 95, 23);
 
         Ekstremitas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Ekstremitas.setName("Ekstremitas"); // NOI18N
@@ -1146,20 +1275,20 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Ekstremitas);
-        Ekstremitas.setBounds(366, 410, 128, 23);
+        Ekstremitas.setBounds(366, 795, 128, 23);
 
         jSeparator13.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator13.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator13.setName("jSeparator13"); // NOI18N
         FormInput.add(jSeparator13);
-        jSeparator13.setBounds(0, 440, 880, 1);
+        jSeparator13.setBounds(0, 825, 880, 1);
 
         jLabel99.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel99.setText("I. RIWAYAT KESEHATAN");
         jLabel99.setName("jLabel99"); // NOI18N
         FormInput.add(jLabel99);
-        jLabel99.setBounds(10, 70, 180, 23);
+        jLabel99.setBounds(10, 455, 180, 23);
 
         PanelWall.setBackground(new java.awt.Color(29, 29, 29));
         PanelWall.setBackgroundImage(new javax.swing.ImageIcon(getClass().getResource("/picture/semua.png"))); // NOI18N
@@ -1169,7 +1298,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         PanelWall.setWarna(new java.awt.Color(110, 110, 110));
         PanelWall.setLayout(null);
         FormInput.add(PanelWall);
-        PanelWall.setBounds(45, 460, 809, 300);
+        PanelWall.setBounds(45, 845, 809, 300);
 
         scrollPane8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane8.setName("scrollPane8"); // NOI18N
@@ -1187,26 +1316,26 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane8.setViewportView(KetLokalis);
 
         FormInput.add(scrollPane8);
-        scrollPane8.setBounds(44, 780, 810, 83);
+        scrollPane8.setBounds(44, 1165, 810, 83);
 
         jLabel79.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel79.setText("Keterangan :");
         jLabel79.setName("jLabel79"); // NOI18N
         FormInput.add(jLabel79);
-        jLabel79.setBounds(44, 760, 100, 23);
+        jLabel79.setBounds(44, 1145, 100, 23);
 
         jSeparator14.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator14.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator14.setName("jSeparator14"); // NOI18N
         FormInput.add(jSeparator14);
-        jSeparator14.setBounds(0, 870, 880, 1);
+        jSeparator14.setBounds(0, 1255, 880, 1);
 
         jLabel100.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel100.setText("III. STATUS LOKALIS");
         jLabel100.setName("jLabel100"); // NOI18N
         FormInput.add(jLabel100);
-        jLabel100.setBounds(10, 440, 180, 23);
+        jLabel100.setBounds(10, 825, 180, 23);
 
         scrollPane9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane9.setName("scrollPane9"); // NOI18N
@@ -1224,20 +1353,20 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane9.setViewportView(EKG);
 
         FormInput.add(scrollPane9);
-        scrollPane9.setBounds(44, 910, 260, 63);
+        scrollPane9.setBounds(44, 1295, 260, 63);
 
         jSeparator15.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator15.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator15.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator15.setName("jSeparator15"); // NOI18N
         FormInput.add(jSeparator15);
-        jSeparator15.setBounds(0, 980, 880, 1);
+        jSeparator15.setBounds(0, 1365, 880, 1);
 
         jLabel101.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel101.setText("IV. PEMERIKSAAN PENUNJANG");
         jLabel101.setName("jLabel101"); // NOI18N
         FormInput.add(jLabel101);
-        jLabel101.setBounds(10, 870, 190, 23);
+        jLabel101.setBounds(10, 1255, 190, 23);
 
         scrollPane12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane12.setName("scrollPane12"); // NOI18N
@@ -1254,20 +1383,20 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane12.setViewportView(Diagnosis);
 
         FormInput.add(scrollPane12);
-        scrollPane12.setBounds(44, 1000, 810, 43);
+        scrollPane12.setBounds(44, 1455, 810, 43);
 
         jSeparator16.setBackground(new java.awt.Color(239, 244, 234));
         jSeparator16.setForeground(new java.awt.Color(239, 244, 234));
         jSeparator16.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator16.setName("jSeparator16"); // NOI18N
         FormInput.add(jSeparator16);
-        jSeparator16.setBounds(0, 1050, 880, 1);
+        jSeparator16.setBounds(0, 1505, 880, 1);
 
         jLabel102.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel102.setText("V. DIAGNOSIS/ASESMEN");
+        jLabel102.setText("VI. DIAGNOSIS/ASESMEN");
         jLabel102.setName("jLabel102"); // NOI18N
         FormInput.add(jLabel102);
-        jLabel102.setBounds(10, 980, 190, 23);
+        jLabel102.setBounds(10, 1435, 190, 23);
 
         scrollPane13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane13.setName("scrollPane13"); // NOI18N
@@ -1284,13 +1413,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane13.setViewportView(Tatalaksana);
 
         FormInput.add(scrollPane13);
-        scrollPane13.setBounds(44, 1070, 810, 303);
+        scrollPane13.setBounds(44, 1525, 810, 303);
 
         jLabel103.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel103.setText("VI. TATALAKSANA");
+        jLabel103.setText("VII. TATALAKSANA");
         jLabel103.setName("jLabel103"); // NOI18N
         FormInput.add(jLabel103);
-        jLabel103.setBounds(10, 1050, 190, 23);
+        jLabel103.setBounds(10, 1505, 190, 23);
 
         label11.setText("Tanggal :");
         label11.setName("label11"); // NOI18N
@@ -1314,7 +1443,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         jLabel42.setText("Mata :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(0, 350, 127, 23);
+        jLabel42.setBounds(0, 735, 127, 23);
 
         Mata.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Normal", "Abnormal", "Tidak Diperiksa" }));
         Mata.setName("Mata"); // NOI18N
@@ -1324,19 +1453,19 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(Mata);
-        Mata.setBounds(131, 350, 128, 23);
+        Mata.setBounds(131, 735, 128, 23);
 
         jLabel80.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel80.setText("EKG :");
         jLabel80.setName("jLabel80"); // NOI18N
         FormInput.add(jLabel80);
-        jLabel80.setBounds(44, 890, 150, 23);
+        jLabel80.setBounds(44, 1275, 150, 23);
 
         jLabel81.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel81.setText("Radiologi :");
         jLabel81.setName("jLabel81"); // NOI18N
         FormInput.add(jLabel81);
-        jLabel81.setBounds(319, 890, 150, 23);
+        jLabel81.setBounds(319, 1275, 150, 23);
 
         scrollPane10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane10.setName("scrollPane10"); // NOI18N
@@ -1354,13 +1483,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane10.setViewportView(Radiologi);
 
         FormInput.add(scrollPane10);
-        scrollPane10.setBounds(319, 910, 260, 63);
+        scrollPane10.setBounds(319, 1295, 260, 63);
 
         jLabel82.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel82.setText("Laborat :");
         jLabel82.setName("jLabel82"); // NOI18N
         FormInput.add(jLabel82);
-        jLabel82.setBounds(594, 890, 150, 23);
+        jLabel82.setBounds(594, 1275, 150, 23);
 
         scrollPane11.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane11.setName("scrollPane11"); // NOI18N
@@ -1378,7 +1507,562 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         scrollPane11.setViewportView(Laborat);
 
         FormInput.add(scrollPane11);
-        scrollPane11.setBounds(594, 910, 260, 63);
+        scrollPane11.setBounds(594, 1295, 260, 63);
+
+        jLabel104.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel104.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel104.setText("PRIMARY SURVEY");
+        jLabel104.setName("jLabel104"); // NOI18N
+        FormInput.add(jLabel104);
+        jLabel104.setBounds(10, 73, 300, 23);
+
+        jLabel105.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel105.setText("I. RESPON AWAL");
+        jLabel105.setName("jLabel105"); // NOI18N
+        FormInput.add(jLabel105);
+        jLabel105.setBounds(10, 93, 300, 23);
+
+        jLabel106.setText("Respon Awal :");
+        jLabel106.setName("jLabel106"); // NOI18N
+        FormInput.add(jLabel106);
+        jLabel106.setBounds(0, 113, 127, 23);
+
+        ResponSadar.setBackground(new java.awt.Color(255, 255, 255));
+        GroupResponAwal.add(ResponSadar);
+        ResponSadar.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ResponSadar.setForeground(new java.awt.Color(50, 50, 50));
+        ResponSadar.setText("Sadar");
+        ResponSadar.setName("ResponSadar"); // NOI18N
+        FormInput.add(ResponSadar);
+        ResponSadar.setBounds(131, 113, 90, 23);
+
+        ResponSuara.setBackground(new java.awt.Color(255, 255, 255));
+        GroupResponAwal.add(ResponSuara);
+        ResponSuara.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ResponSuara.setForeground(new java.awt.Color(50, 50, 50));
+        ResponSuara.setText("Merespon Suara");
+        ResponSuara.setName("ResponSuara"); // NOI18N
+        FormInput.add(ResponSuara);
+        ResponSuara.setBounds(226, 113, 125, 23);
+
+        ResponNyeri.setBackground(new java.awt.Color(255, 255, 255));
+        GroupResponAwal.add(ResponNyeri);
+        ResponNyeri.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ResponNyeri.setForeground(new java.awt.Color(50, 50, 50));
+        ResponNyeri.setText("Merespon Nyeri");
+        ResponNyeri.setName("ResponNyeri"); // NOI18N
+        FormInput.add(ResponNyeri);
+        ResponNyeri.setBounds(356, 113, 125, 23);
+
+        ResponTidak.setBackground(new java.awt.Color(255, 255, 255));
+        GroupResponAwal.add(ResponTidak);
+        ResponTidak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ResponTidak.setForeground(new java.awt.Color(50, 50, 50));
+        ResponTidak.setText("Tidak Ada Respon");
+        ResponTidak.setName("ResponTidak"); // NOI18N
+        FormInput.add(ResponTidak);
+        ResponTidak.setBounds(486, 113, 135, 23);
+
+        BtnSemuaNormal.setMnemonic('N');
+        BtnSemuaNormal.setText("Semua Normal");
+        BtnSemuaNormal.setToolTipText("Alt+N");
+        BtnSemuaNormal.setName("BtnSemuaNormal"); // NOI18N
+        BtnSemuaNormal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSemuaNormalActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnSemuaNormal);
+        BtnSemuaNormal.setBounds(724, 111, 130, 26);
+
+        jSeparator2.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator2.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator2.setName("jSeparator2"); // NOI18N
+        FormInput.add(jSeparator2);
+        jSeparator2.setBounds(0, 143, 880, 1);
+
+        jLabel107.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel107.setText("II. A - PENGKAJIAN JALAN NAPAS (AIRWAY)");
+        jLabel107.setName("jLabel107"); // NOI18N
+        FormInput.add(jLabel107);
+        jLabel107.setBounds(10, 143, 350, 23);
+
+        jLabel108.setText("Jalan Napas :");
+        jLabel108.setName("jLabel108"); // NOI18N
+        FormInput.add(jLabel108);
+        jLabel108.setBounds(0, 163, 127, 23);
+
+        JalanNapasTotal.setBackground(new java.awt.Color(255, 255, 255));
+        GroupJalanNapas.add(JalanNapasTotal);
+        JalanNapasTotal.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        JalanNapasTotal.setForeground(new java.awt.Color(50, 50, 50));
+        JalanNapasTotal.setText("Obstruksi Total");
+        JalanNapasTotal.setName("JalanNapasTotal"); // NOI18N
+        FormInput.add(JalanNapasTotal);
+        JalanNapasTotal.setBounds(131, 163, 120, 23);
+
+        JalanNapasParsial.setBackground(new java.awt.Color(255, 255, 255));
+        GroupJalanNapas.add(JalanNapasParsial);
+        JalanNapasParsial.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        JalanNapasParsial.setForeground(new java.awt.Color(50, 50, 50));
+        JalanNapasParsial.setText("Obstruksi Parsial");
+        JalanNapasParsial.setName("JalanNapasParsial"); // NOI18N
+        FormInput.add(JalanNapasParsial);
+        JalanNapasParsial.setBounds(256, 163, 130, 23);
+
+        JalanNapasNormal.setBackground(new java.awt.Color(255, 255, 255));
+        GroupJalanNapas.add(JalanNapasNormal);
+        JalanNapasNormal.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        JalanNapasNormal.setForeground(new java.awt.Color(50, 50, 50));
+        JalanNapasNormal.setText("Normal");
+        JalanNapasNormal.setName("JalanNapasNormal"); // NOI18N
+        FormInput.add(JalanNapasNormal);
+        JalanNapasNormal.setBounds(391, 163, 90, 23);
+
+        jSeparator3.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator3.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator3.setName("jSeparator3"); // NOI18N
+        FormInput.add(jSeparator3);
+        jSeparator3.setBounds(0, 193, 880, 1);
+
+        jLabel109.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel109.setText("III. B - PENGKAJIAN PERNAPASAN (BREATHING)");
+        jLabel109.setName("jLabel109"); // NOI18N
+        FormInput.add(jLabel109);
+        jLabel109.setBounds(10, 193, 350, 23);
+
+        jLabel110.setText("Pernapasan :");
+        jLabel110.setName("jLabel110"); // NOI18N
+        FormInput.add(jLabel110);
+        jLabel110.setBounds(0, 213, 127, 23);
+
+        ChkNapasApnoe.setBackground(new java.awt.Color(255, 255, 255));
+        ChkNapasApnoe.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkNapasApnoe.setForeground(new java.awt.Color(50, 50, 50));
+        ChkNapasApnoe.setText("Apnoe/Gasping");
+        ChkNapasApnoe.setName("ChkNapasApnoe"); // NOI18N
+        ChkNapasApnoe.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkNapasLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkNapasApnoe);
+        ChkNapasApnoe.setBounds(131, 213, 115, 23);
+
+        ChkNapasSesak.setBackground(new java.awt.Color(255, 255, 255));
+        ChkNapasSesak.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkNapasSesak.setForeground(new java.awt.Color(50, 50, 50));
+        ChkNapasSesak.setText("Sesak Napas");
+        ChkNapasSesak.setName("ChkNapasSesak"); // NOI18N
+        ChkNapasSesak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkNapasLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkNapasSesak);
+        ChkNapasSesak.setBounds(251, 213, 105, 23);
+
+        ChkNapasSianosis.setBackground(new java.awt.Color(255, 255, 255));
+        ChkNapasSianosis.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkNapasSianosis.setForeground(new java.awt.Color(50, 50, 50));
+        ChkNapasSianosis.setText("Sianosis");
+        ChkNapasSianosis.setName("ChkNapasSianosis"); // NOI18N
+        ChkNapasSianosis.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkNapasLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkNapasSianosis);
+        ChkNapasSianosis.setBounds(361, 213, 85, 23);
+
+        ChkNapasRetraksi.setBackground(new java.awt.Color(255, 255, 255));
+        ChkNapasRetraksi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkNapasRetraksi.setForeground(new java.awt.Color(50, 50, 50));
+        ChkNapasRetraksi.setText("Retraksi Otot Bantu Napas");
+        ChkNapasRetraksi.setName("ChkNapasRetraksi"); // NOI18N
+        ChkNapasRetraksi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkNapasLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkNapasRetraksi);
+        ChkNapasRetraksi.setBounds(451, 213, 175, 23);
+
+        ChkNapasNormal.setBackground(new java.awt.Color(255, 255, 255));
+        ChkNapasNormal.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkNapasNormal.setForeground(new java.awt.Color(50, 50, 50));
+        ChkNapasNormal.setText("Normal");
+        ChkNapasNormal.setName("ChkNapasNormal"); // NOI18N
+        ChkNapasNormal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkNapasNormalActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkNapasNormal);
+        ChkNapasNormal.setBounds(631, 213, 80, 23);
+
+        jSeparator4.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator4.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator4.setName("jSeparator4"); // NOI18N
+        FormInput.add(jSeparator4);
+        jSeparator4.setBounds(0, 243, 880, 1);
+
+        jLabel111.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel111.setText("IV. C - PENGKAJIAN SIRKULASI (CIRCULATION)");
+        jLabel111.setName("jLabel111"); // NOI18N
+        FormInput.add(jLabel111);
+        jLabel111.setBounds(10, 243, 350, 23);
+
+        jLabel112.setText("Sirkulasi :");
+        jLabel112.setName("jLabel112"); // NOI18N
+        FormInput.add(jLabel112);
+        jLabel112.setBounds(0, 263, 127, 23);
+
+        ChkSirkulasiKarotis.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiKarotis.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiKarotis.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiKarotis.setText("Nadi Karotis Tidak Teraba");
+        ChkSirkulasiKarotis.setName("ChkSirkulasiKarotis"); // NOI18N
+        ChkSirkulasiKarotis.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiKarotis);
+        ChkSirkulasiKarotis.setBounds(131, 263, 170, 23);
+
+        ChkSirkulasiTakikardia.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiTakikardia.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiTakikardia.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiTakikardia.setText("Takikardia");
+        ChkSirkulasiTakikardia.setName("ChkSirkulasiTakikardia"); // NOI18N
+        ChkSirkulasiTakikardia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiTakikardia);
+        ChkSirkulasiTakikardia.setBounds(306, 263, 95, 23);
+
+        ChkSirkulasiBradikardia.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiBradikardia.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiBradikardia.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiBradikardia.setText("Bradikardia");
+        ChkSirkulasiBradikardia.setName("ChkSirkulasiBradikardia"); // NOI18N
+        ChkSirkulasiBradikardia.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiBradikardia);
+        ChkSirkulasiBradikardia.setBounds(406, 263, 95, 23);
+
+        ChkSirkulasiHipotermi.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiHipotermi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiHipotermi.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiHipotermi.setText("Hipotermi");
+        ChkSirkulasiHipotermi.setName("ChkSirkulasiHipotermi"); // NOI18N
+        ChkSirkulasiHipotermi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiHipotermi);
+        ChkSirkulasiHipotermi.setBounds(506, 263, 90, 23);
+
+        ChkSirkulasiHipertermi.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiHipertermi.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiHipertermi.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiHipertermi.setText("Hipertermi");
+        ChkSirkulasiHipertermi.setName("ChkSirkulasiHipertermi"); // NOI18N
+        ChkSirkulasiHipertermi.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiHipertermi);
+        ChkSirkulasiHipertermi.setBounds(601, 263, 90, 23);
+
+        ChkSirkulasiIrreguler.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiIrreguler.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiIrreguler.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiIrreguler.setText("Irama Jantung Irreguler");
+        ChkSirkulasiIrreguler.setName("ChkSirkulasiIrreguler"); // NOI18N
+        ChkSirkulasiIrreguler.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiLainActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiIrreguler);
+        ChkSirkulasiIrreguler.setBounds(696, 263, 158, 23);
+
+        ChkSirkulasiNormal.setBackground(new java.awt.Color(255, 255, 255));
+        ChkSirkulasiNormal.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkSirkulasiNormal.setForeground(new java.awt.Color(50, 50, 50));
+        ChkSirkulasiNormal.setText("Normal");
+        ChkSirkulasiNormal.setName("ChkSirkulasiNormal"); // NOI18N
+        ChkSirkulasiNormal.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ChkSirkulasiNormalActionPerformed(evt);
+            }
+        });
+        FormInput.add(ChkSirkulasiNormal);
+        ChkSirkulasiNormal.setBounds(131, 288, 80, 23);
+
+        jSeparator5.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator5.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator5.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator5.setName("jSeparator5"); // NOI18N
+        FormInput.add(jSeparator5);
+        jSeparator5.setBounds(0, 318, 880, 1);
+
+        jLabel113.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel113.setText("V. D - PENGKAJIAN DISABILITY");
+        jLabel113.setName("jLabel113"); // NOI18N
+        FormInput.add(jLabel113);
+        jLabel113.setBounds(10, 318, 350, 23);
+
+        jLabel114.setText("GCS(E,V,M) :");
+        jLabel114.setName("jLabel114"); // NOI18N
+        FormInput.add(jLabel114);
+        jLabel114.setBounds(0, 338, 127, 23);
+
+        jLabel115.setText("E :");
+        jLabel115.setName("jLabel115"); // NOI18N
+        FormInput.add(jLabel115);
+        jLabel115.setBounds(131, 338, 20, 23);
+
+        GcsE.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3", "4" }));
+        GcsE.setName("GcsE"); // NOI18N
+        GcsE.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                GcsItemStateChanged(evt);
+            }
+        });
+        GcsE.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                GcsEKeyPressed(evt);
+            }
+        });
+        FormInput.add(GcsE);
+        GcsE.setBounds(155, 338, 60, 23);
+
+        jLabel116.setText("V :");
+        jLabel116.setName("jLabel116"); // NOI18N
+        FormInput.add(jLabel116);
+        jLabel116.setBounds(225, 338, 20, 23);
+
+        GcsV.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3", "4", "5" }));
+        GcsV.setName("GcsV"); // NOI18N
+        GcsV.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                GcsItemStateChanged(evt);
+            }
+        });
+        GcsV.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                GcsVKeyPressed(evt);
+            }
+        });
+        FormInput.add(GcsV);
+        GcsV.setBounds(249, 338, 60, 23);
+
+        jLabel117.setText("M :");
+        jLabel117.setName("jLabel117"); // NOI18N
+        FormInput.add(jLabel117);
+        jLabel117.setBounds(319, 338, 20, 23);
+
+        GcsM.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "1", "2", "3", "4", "5", "6" }));
+        GcsM.setName("GcsM"); // NOI18N
+        GcsM.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                GcsItemStateChanged(evt);
+            }
+        });
+        GcsM.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                GcsMKeyPressed(evt);
+            }
+        });
+        FormInput.add(GcsM);
+        GcsM.setBounds(343, 338, 60, 23);
+
+        jLabel118.setText("Total :");
+        jLabel118.setName("jLabel118"); // NOI18N
+        FormInput.add(jLabel118);
+        jLabel118.setBounds(413, 338, 40, 23);
+
+        LTotalGCS.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        LTotalGCS.setText("-");
+        LTotalGCS.setName("LTotalGCS"); // NOI18N
+        FormInput.add(LTotalGCS);
+        LTotalGCS.setBounds(457, 338, 250, 23);
+
+        jLabel119.setText("Pupil :");
+        jLabel119.setName("jLabel119"); // NOI18N
+        FormInput.add(jLabel119);
+        jLabel119.setBounds(0, 368, 127, 23);
+
+        Pupil.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Isokor", "Anisokor", "Miosis", "Midriasis" }));
+        Pupil.setName("Pupil"); // NOI18N
+        Pupil.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                PupilKeyPressed(evt);
+            }
+        });
+        FormInput.add(Pupil);
+        Pupil.setBounds(131, 368, 150, 23);
+
+        jLabel120.setText("Keterangan :");
+        jLabel120.setName("jLabel120"); // NOI18N
+        FormInput.add(jLabel120);
+        jLabel120.setBounds(290, 368, 95, 23);
+
+        KetPupil.setName("KetPupil"); // NOI18N
+        KetPupil.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                KetPupilKeyPressed(evt);
+            }
+        });
+        FormInput.add(KetPupil);
+        KetPupil.setBounds(389, 368, 465, 23);
+
+        jLabel121.setText("Refleks Cahaya :");
+        jLabel121.setName("jLabel121"); // NOI18N
+        FormInput.add(jLabel121);
+        jLabel121.setBounds(0, 398, 127, 23);
+
+        RefleksCahaya.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "+/+", "+/-", "-/+", "-/-" }));
+        RefleksCahaya.setName("RefleksCahaya"); // NOI18N
+        RefleksCahaya.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                RefleksCahayaKeyPressed(evt);
+            }
+        });
+        FormInput.add(RefleksCahaya);
+        RefleksCahaya.setBounds(131, 398, 150, 23);
+
+        jLabel122.setText("Plegi / Parese :");
+        jLabel122.setName("jLabel122"); // NOI18N
+        FormInput.add(jLabel122);
+        jLabel122.setBounds(290, 398, 95, 23);
+
+        Plegi.setName("Plegi"); // NOI18N
+        Plegi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                PlegiKeyPressed(evt);
+            }
+        });
+        FormInput.add(Plegi);
+        Plegi.setBounds(389, 398, 465, 23);
+
+        jSeparator6.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator6.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator6.setName("jSeparator6"); // NOI18N
+        FormInput.add(jSeparator6);
+        jSeparator6.setBounds(0, 428, 880, 1);
+
+        jLabel123.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel123.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel123.setText("SECONDARY SURVEY");
+        jLabel123.setName("jLabel123"); // NOI18N
+        FormInput.add(jLabel123);
+        jLabel123.setBounds(10, 431, 300, 23);
+
+        jLabel125.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel125.setText("V. MASALAH MEDIS");
+        jLabel125.setName("jLabel125"); // NOI18N
+        FormInput.add(jLabel125);
+        jLabel125.setBounds(10, 1365, 190, 23);
+
+        jSeparator18.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator18.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator18.setName("jSeparator18"); // NOI18N
+        FormInput.add(jSeparator18);
+        jSeparator18.setBounds(0, 1435, 880, 1);
+
+        jSeparator17.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator17.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator17.setName("jSeparator17"); // NOI18N
+        FormInput.add(jSeparator17);
+        jSeparator17.setBounds(0, 1835, 880, 1);
+
+        jLabel124.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel124.setText("VIII. RENCANA TINDAK LANJUT PERAWATAN PASIEN");
+        jLabel124.setName("jLabel124"); // NOI18N
+        FormInput.add(jLabel124);
+        jLabel124.setBounds(10, 1835, 350, 23);
+
+        ChkRTLPreventif.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLPreventif.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLPreventif.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLPreventif.setText("Preventif");
+        ChkRTLPreventif.setName("ChkRTLPreventif"); // NOI18N
+        FormInput.add(ChkRTLPreventif);
+        ChkRTLPreventif.setBounds(44, 1858, 90, 23);
+
+        ChkRTLKuratif.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLKuratif.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLKuratif.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLKuratif.setText("Kuratif");
+        ChkRTLKuratif.setName("ChkRTLKuratif"); // NOI18N
+        FormInput.add(ChkRTLKuratif);
+        ChkRTLKuratif.setBounds(139, 1858, 85, 23);
+
+        ChkRTLRehabilitatif.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLRehabilitatif.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLRehabilitatif.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLRehabilitatif.setText("Rehabilitatif");
+        ChkRTLRehabilitatif.setName("ChkRTLRehabilitatif"); // NOI18N
+        FormInput.add(ChkRTLRehabilitatif);
+        ChkRTLRehabilitatif.setBounds(229, 1858, 105, 23);
+
+        ChkRTLPaliatif.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLPaliatif.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLPaliatif.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLPaliatif.setText("Paliatif");
+        ChkRTLPaliatif.setName("ChkRTLPaliatif"); // NOI18N
+        FormInput.add(ChkRTLPaliatif);
+        ChkRTLPaliatif.setBounds(339, 1858, 85, 23);
+
+        ChkRTLIntensive.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLIntensive.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLIntensive.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLIntensive.setText("Intensive");
+        ChkRTLIntensive.setName("ChkRTLIntensive"); // NOI18N
+        FormInput.add(ChkRTLIntensive);
+        ChkRTLIntensive.setBounds(429, 1858, 90, 23);
+
+        ChkRTLKhusus.setBackground(new java.awt.Color(255, 255, 255));
+        ChkRTLKhusus.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        ChkRTLKhusus.setForeground(new java.awt.Color(50, 50, 50));
+        ChkRTLKhusus.setText("Khusus / Spesialistik");
+        ChkRTLKhusus.setName("ChkRTLKhusus"); // NOI18N
+        FormInput.add(ChkRTLKhusus);
+        ChkRTLKhusus.setBounds(524, 1858, 160, 23);
+
+        scrollPane14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane14.setName("scrollPane14"); // NOI18N
+
+        MasalahMedis.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        MasalahMedis.setColumns(20);
+        MasalahMedis.setRows(3);
+        MasalahMedis.setName("MasalahMedis"); // NOI18N
+        MasalahMedis.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                MasalahMedisKeyPressed(evt);
+            }
+        });
+        scrollPane14.setViewportView(MasalahMedis);
+
+        FormInput.add(scrollPane14);
+        scrollPane14.setBounds(44, 1385, 810, 43);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1498,7 +2182,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     private void TNoRwKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoRwKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN){
             isRawat();
-        }else{            
+        }else{
             Valid.pindah(evt,TCari,BtnDokter);
         }
 }//GEN-LAST:event_TNoRwKeyPressed
@@ -1518,6 +2202,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             Valid.textKosong(RPD,"Riwayat Penyakit Dahulu");
         }else if(RPO.getText().trim().equals("")){
             Valid.textKosong(RPO,"Riwayat Pengunaan obat");
+        }else if(isianValid()==false){
+            // pesan sudah ditampilkan oleh isianValid()
         }else{
             if(Sequel.menyimpantf("penilaian_medis_igd","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",36,new String[]{
                     TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),KdDokter.getText(),Anamnesis.getSelectedItem().toString(),Hubungan.getText(),
@@ -1526,6 +2212,13 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                     Thoraks.getSelectedItem().toString(),Abdomen.getSelectedItem().toString(),Genital.getSelectedItem().toString(),Ekstremitas.getSelectedItem().toString(),KetFisik.getText(),KetLokalis.getText(),EKG.getText(),
                     Radiologi.getText(),Laborat.getText(),Diagnosis.getText(),Tatalaksana.getText()
                 })==true){
+                     if(Sequel.menyimpantf("md_penilaian_medis_igd_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",29,new String[]{
+                            TNoRw.getText(),pilihResponAwal(),pilihJalanNapas(),(ChkNapasApnoe.isSelected()?"Ya":"Tidak"),(ChkNapasSesak.isSelected()?"Ya":"Tidak"),(ChkNapasSianosis.isSelected()?"Ya":"Tidak"),(ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),(ChkNapasNormal.isSelected()?"Ya":"Tidak"),(ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),(ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),(ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),GcsE.getSelectedItem().toString(),GcsV.getSelectedItem().toString(),GcsM.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),KetPupil.getText(),RefleksCahaya.getSelectedItem().toString(),Plegi.getText(),(ChkRTLPreventif.isSelected()?"Ya":"Tidak"),(ChkRTLKuratif.isSelected()?"Ya":"Tidak"),(ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),(ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),(ChkRTLIntensive.isSelected()?"Ya":"Tidak"),(ChkRTLKhusus.isSelected()?"Ya":"Tidak"),MasalahMedis.getText()
+                        })==false){
+                        // tabel lanjutan gagal -> batalkan data utama agar 2 tabel tetap sinkron
+                        Sequel.queryu2("delete from penilaian_medis_igd where no_rawat=?",1,new String[]{TNoRw.getText()});
+                        return;
+                     }
                      i=JOptionPane.showConfirmDialog(null, "Mau sekalian data ini masuk SOAP ????","Konfirmasi",JOptionPane.YES_NO_OPTION);
                         if(i==JOptionPane.YES_OPTION){
                             Sequel.menyimpan("pemeriksaan_ralan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",21,new String[]{
@@ -1539,7 +2232,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                                     Anamnesis.getSelectedItem().toString(),Hubungan.getText(),KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPK.getText(),RPO.getText(),Alergi.getText(),Keadaan.getSelectedItem().toString(),GCS.getText(),Kesadaran.getSelectedItem().toString(),
                                     TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),SPO.getText(),BB.getText(),TB.getText(),Kepala.getSelectedItem().toString(),Mata.getSelectedItem().toString(),Gigi.getSelectedItem().toString(),Leher.getSelectedItem().toString(),
                                     Thoraks.getSelectedItem().toString(),Abdomen.getSelectedItem().toString(),Genital.getSelectedItem().toString(),Ekstremitas.getSelectedItem().toString(),KetFisik.getText(),KetLokalis.getText(),EKG.getText(),Radiologi.getText(),Laborat.getText(),
-                                    Diagnosis.getText(),Tatalaksana.getText()
+                                    Diagnosis.getText(),Tatalaksana.getText(),pilihResponAwal(),pilihJalanNapas(),(ChkNapasApnoe.isSelected()?"Ya":"Tidak"),(ChkNapasSesak.isSelected()?"Ya":"Tidak"),(ChkNapasSianosis.isSelected()?"Ya":"Tidak"),(ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),(ChkNapasNormal.isSelected()?"Ya":"Tidak"),(ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),(ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),(ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),GcsE.getSelectedItem().toString(),GcsV.getSelectedItem().toString(),GcsM.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),KetPupil.getText(),RefleksCahaya.getSelectedItem().toString(),Plegi.getText(),(ChkRTLPreventif.isSelected()?"Ya":"Tidak"),(ChkRTLKuratif.isSelected()?"Ya":"Tidak"),(ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),(ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),(ChkRTLIntensive.isSelected()?"Ya":"Tidak"),(ChkRTLKhusus.isSelected()?"Ya":"Tidak"),MasalahMedis.getText()
                                 });
                                 LCount.setText(""+tabMode.getRowCount());
                                 emptTeks();
@@ -1549,14 +2242,14 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                                     Anamnesis.getSelectedItem().toString(),Hubungan.getText(),KeluhanUtama.getText(),RPS.getText(),RPD.getText(),RPK.getText(),RPO.getText(),Alergi.getText(),Keadaan.getSelectedItem().toString(),GCS.getText(),Kesadaran.getSelectedItem().toString(),
                                     TD.getText(),Nadi.getText(),RR.getText(),Suhu.getText(),SPO.getText(),BB.getText(),TB.getText(),Kepala.getSelectedItem().toString(),Mata.getSelectedItem().toString(),Gigi.getSelectedItem().toString(),Leher.getSelectedItem().toString(),
                                     Thoraks.getSelectedItem().toString(),Abdomen.getSelectedItem().toString(),Genital.getSelectedItem().toString(),Ekstremitas.getSelectedItem().toString(),KetFisik.getText(),KetLokalis.getText(),EKG.getText(),Radiologi.getText(),Laborat.getText(),
-                                    Diagnosis.getText(),Tatalaksana.getText()
+                                    Diagnosis.getText(),Tatalaksana.getText(),pilihResponAwal(),pilihJalanNapas(),(ChkNapasApnoe.isSelected()?"Ya":"Tidak"),(ChkNapasSesak.isSelected()?"Ya":"Tidak"),(ChkNapasSianosis.isSelected()?"Ya":"Tidak"),(ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),(ChkNapasNormal.isSelected()?"Ya":"Tidak"),(ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),(ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),(ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),GcsE.getSelectedItem().toString(),GcsV.getSelectedItem().toString(),GcsM.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),KetPupil.getText(),RefleksCahaya.getSelectedItem().toString(),Plegi.getText(),(ChkRTLPreventif.isSelected()?"Ya":"Tidak"),(ChkRTLKuratif.isSelected()?"Ya":"Tidak"),(ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),(ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),(ChkRTLIntensive.isSelected()?"Ya":"Tidak"),(ChkRTLKhusus.isSelected()?"Ya":"Tidak"),MasalahMedis.getText()
                                 });
                                 LCount.setText(""+tabMode.getRowCount());
                                 emptTeks();
                         }
             }
         }
-    
+
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
     private void BtnSimpanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSimpanKeyPressed
@@ -1590,8 +2283,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             }
         }else{
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
-        }              
-            
+        }
+
 }//GEN-LAST:event_BtnHapusActionPerformed
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
@@ -1617,6 +2310,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             Valid.textKosong(RPD,"Riwayat Penyakit Dahulu");
         }else if(RPO.getText().trim().equals("")){
             Valid.textKosong(RPO,"Riwayat Pengunaan obat");
+        }else if(isianValid()==false){
+            // pesan sudah ditampilkan oleh isianValid()
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1660,7 +2355,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         }else if(tabMode.getRowCount()!=0){
             try{
                 htmlContent = new StringBuilder();
-                htmlContent.append(                             
+                htmlContent.append(
                     "<tr class='isi'>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='105px'><b>No.Rawat</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>No.RM</b></td>"+
@@ -1703,6 +2398,34 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='170px'><b>Laborat</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Diagnosis/Asesmen</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='300px'><b>Tatalaksana</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Respon Awal</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Jalan Napas</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Apnoe/Gasping</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Sesak Napas</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Sianosis</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='140px'><b>Retraksi Otot Bantu Napas</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='100px'><b>Pernapasan Normal</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Nadi Karotis Tdk Teraba</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Takikardia</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='65px'><b>Bradikardia</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Hipotermi</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Hipertermi</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='125px'><b>Irama Jantung Irreguler</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='90px'><b>Sirkulasi Normal</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>GCS E</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>GCS V</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='45px'><b>GCS M</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='70px'><b>Pupil</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Ket.Pupil</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='85px'><b>Refleks Cahaya</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='150px'><b>Plegi/Parese</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Preventif</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Kuratif</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='75px'><b>Rehabilitatif</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='55px'><b>Paliatif</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='60px'><b>Intensive</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='110px'><b>Khusus/Spesialistik</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center' width='200px'><b>Masalah Medis</b></td>"+
                     "</tr>"
                 );
                 for (i = 0; i < tabMode.getRowCount(); i++) {
@@ -1728,7 +2451,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                             "<td valign='top'>"+tbObat.getValueAt(i,17).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,18).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,19).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+ 
+                            "<td valign='top'>"+tbObat.getValueAt(i,20).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,21).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,22).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,23).toString()+"</td>"+
@@ -1748,18 +2471,46 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                             "<td valign='top'>"+tbObat.getValueAt(i,37).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,38).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,39).toString()+"</td>"+
-                            "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+ 
+                            "<td valign='top'>"+tbObat.getValueAt(i,40).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,41).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,42).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,43).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,44).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,45).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,46).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,47).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,48).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,49).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,50).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,51).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,52).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,53).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,54).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,55).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,56).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,57).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,58).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,59).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,60).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,61).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,62).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,63).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,64).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,65).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,66).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,67).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,68).toString()+"</td>"+
                         "</tr>");
                 }
                 LoadHTML.setText(
                     "<html>"+
-                      "<table width='4600px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                      "<table width='7000px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                        htmlContent.toString()+
                       "</table>"+
                     "</html>"
                 );
 
-                File g = new File("file2.css");            
+                File g = new File("file2.css");
                 BufferedWriter bg = new BufferedWriter(new FileWriter(g));
                 bg.write(
                     ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
@@ -1774,8 +2525,8 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                 );
                 bg.close();
 
-                File f = new File("DataPenilaianAwalMedisRanap.html");            
-                BufferedWriter bw = new BufferedWriter(new FileWriter(f));            
+                File f = new File("DataPenilaianAwalMedisRanap.html");
+                BufferedWriter bw = new BufferedWriter(new FileWriter(f));
                 bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
                             "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />"+
                             "<table width='4600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
@@ -1784,12 +2535,12 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                                         "<font size='4' face='Tahoma'>"+akses.getnamars()+"</font><br>"+
                                         akses.getalamatrs()+", "+akses.getkabupatenrs()+", "+akses.getpropinsirs()+"<br>"+
                                         akses.getkontakrs()+", E-mail : "+akses.getemailrs()+"<br><br>"+
-                                        "<font size='2' face='Tahoma'>DATA PENILAIAN AWAL MEDIS IGD<br><br></font>"+        
+                                        "<font size='2' face='Tahoma'>DATA PENILAIAN AWAL MEDIS IGD<br><br></font>"+
                                     "</td>"+
                                "</tr>"+
                             "</table>")
                 );
-                bw.close();                         
+                bw.close();
                 Desktop.getDesktop().browse(f.toURI());
 
             }catch(Exception e){
@@ -1849,7 +2600,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                 getData();
             } catch (java.lang.NullPointerException e) {
             }
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
+            if(evt.getClickCount()==2){
                 TabRawat.setSelectedIndex(0);
             }
         }
@@ -1873,7 +2624,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
 }//GEN-LAST:event_tbObatKeyPressed
 
     private void KdDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KdDokterKeyPressed
-        
+
     }//GEN-LAST:event_KdDokterKeyPressed
 
     private void BtnDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokterActionPerformed
@@ -1921,7 +2672,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_AnamnesisKeyPressed
 
     private void KeluhanUtamaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeluhanUtamaKeyPressed
-        Valid.pindah2(evt,Hubungan,RPS);
+        Valid.pindah2(evt,Plegi,RPS);
     }//GEN-LAST:event_KeluhanUtamaKeyPressed
 
     private void RPDKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_RPDKeyPressed
@@ -1997,7 +2748,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_EKGKeyPressed
 
     private void DiagnosisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosisKeyPressed
-        Valid.pindah2(evt,Laborat,Tatalaksana);
+        Valid.pindah2(evt,MasalahMedis,Tatalaksana);
     }//GEN-LAST:event_DiagnosisKeyPressed
 
     private void TatalaksanaKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TatalaksanaKeyPressed
@@ -2009,7 +2760,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_TglAsuhanKeyPressed
 
     private void HubunganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_HubunganKeyPressed
-        Valid.pindah(evt,Anamnesis,KeluhanUtama);
+        Valid.pindah(evt,Anamnesis,GcsE);
     }//GEN-LAST:event_HubunganKeyPressed
 
     private void MnPenilaianMedisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPenilaianMedisActionPerformed
@@ -2020,24 +2771,25 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             param.put("kotars",akses.getkabupatenrs());
             param.put("propinsirs",akses.getpropinsirs());
             param.put("kontakrs",akses.getkontakrs());
-            param.put("emailrs",akses.getemailrs());          
-            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            param.put("emailrs",akses.getemailrs());
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             try {
                 param.put("lokalis",getClass().getResource("/picture/semua.png").openStream());
             } catch (Exception e) {
-            } 
+            }
             finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString())); 
-            
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
+
             Valid.MyReportqry("rptCetakPenilaianAwalMedisIGD.jasper","report","::[ Laporan Penilaian Awal Medis IGD ]::",
                 "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,penilaian_medis_igd.tanggal,"+
                 "penilaian_medis_igd.kd_dokter,penilaian_medis_igd.anamnesis,penilaian_medis_igd.hubungan,penilaian_medis_igd.keluhan_utama,penilaian_medis_igd.rps,penilaian_medis_igd.rpk,penilaian_medis_igd.rpd,penilaian_medis_igd.rpo,penilaian_medis_igd.alergi,"+
                 "penilaian_medis_igd.keadaan,penilaian_medis_igd.gcs,penilaian_medis_igd.kesadaran,penilaian_medis_igd.td,penilaian_medis_igd.nadi,penilaian_medis_igd.rr,penilaian_medis_igd.suhu,penilaian_medis_igd.spo,penilaian_medis_igd.bb,penilaian_medis_igd.tb,"+
                 "penilaian_medis_igd.kepala,penilaian_medis_igd.mata,penilaian_medis_igd.gigi,penilaian_medis_igd.leher,penilaian_medis_igd.thoraks,penilaian_medis_igd.abdomen,penilaian_medis_igd.ekstremitas,penilaian_medis_igd.genital,penilaian_medis_igd.ket_fisik,"+
-                "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter "+
+                "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter"+
+                        ",ifnull(md_penilaian_medis_igd_lanjutan.respon_awal,'-') as respon_awal,ifnull(md_penilaian_medis_igd_lanjutan.jalan_napas,'-') as jalan_napas,ifnull(md_penilaian_medis_igd_lanjutan.napas_apnoe,'Tidak') as napas_apnoe,ifnull(md_penilaian_medis_igd_lanjutan.napas_sesak,'Tidak') as napas_sesak,ifnull(md_penilaian_medis_igd_lanjutan.napas_sianosis,'Tidak') as napas_sianosis,ifnull(md_penilaian_medis_igd_lanjutan.napas_retraksi,'Tidak') as napas_retraksi,ifnull(md_penilaian_medis_igd_lanjutan.napas_normal,'Tidak') as napas_normal,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_karotis,'Tidak') as sirkulasi_karotis,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_takikardia,'Tidak') as sirkulasi_takikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_bradikardia,'Tidak') as sirkulasi_bradikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipotermi,'Tidak') as sirkulasi_hipotermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipertermi,'Tidak') as sirkulasi_hipertermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_irreguler,'Tidak') as sirkulasi_irreguler,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_normal,'Tidak') as sirkulasi_normal,ifnull(md_penilaian_medis_igd_lanjutan.gcs_e,'-') as gcs_e,ifnull(md_penilaian_medis_igd_lanjutan.gcs_v,'-') as gcs_v,ifnull(md_penilaian_medis_igd_lanjutan.gcs_m,'-') as gcs_m,ifnull(md_penilaian_medis_igd_lanjutan.pupil,'-') as pupil,ifnull(md_penilaian_medis_igd_lanjutan.ket_pupil,'') as ket_pupil,ifnull(md_penilaian_medis_igd_lanjutan.refleks_cahaya,'-') as refleks_cahaya,ifnull(md_penilaian_medis_igd_lanjutan.plegi_parese,'') as plegi_parese,ifnull(md_penilaian_medis_igd_lanjutan.rtl_preventif,'Tidak') as rtl_preventif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_kuratif,'Tidak') as rtl_kuratif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_rehabilitatif,'Tidak') as rtl_rehabilitatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_paliatif,'Tidak') as rtl_paliatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_intensive,'Tidak') as rtl_intensive,ifnull(md_penilaian_medis_igd_lanjutan.rtl_khusus,'Tidak') as rtl_khusus,ifnull(md_penilaian_medis_igd_lanjutan.masalah_medis,'') as masalah_medis,ifnull(nullif(concat_ws(', ',if(md_penilaian_medis_igd_lanjutan.napas_apnoe='Ya','Apnoe/Gasping',null),if(md_penilaian_medis_igd_lanjutan.napas_sesak='Ya','Sesak Napas',null),if(md_penilaian_medis_igd_lanjutan.napas_sianosis='Ya','Sianosis',null),if(md_penilaian_medis_igd_lanjutan.napas_retraksi='Ya','Retraksi Otot Bantu Napas',null),if(md_penilaian_medis_igd_lanjutan.napas_normal='Ya','Normal',null)),''),'-') as ps_pernapasan,ifnull(nullif(concat_ws(', ',if(md_penilaian_medis_igd_lanjutan.sirkulasi_karotis='Ya','Nadi Karotis Tidak Teraba',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_takikardia='Ya','Takikardia',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_bradikardia='Ya','Bradikardia',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_hipotermi='Ya','Hipotermi',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_hipertermi='Ya','Hipertermi',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_irreguler='Ya','Irama Jantung Irreguler',null),if(md_penilaian_medis_igd_lanjutan.sirkulasi_normal='Ya','Normal',null)),''),'-') as ps_sirkulasi,ifnull(nullif(concat_ws(', ',if(md_penilaian_medis_igd_lanjutan.rtl_preventif='Ya','Preventif',null),if(md_penilaian_medis_igd_lanjutan.rtl_kuratif='Ya','Kuratif',null),if(md_penilaian_medis_igd_lanjutan.rtl_rehabilitatif='Ya','Rehabilitatif',null),if(md_penilaian_medis_igd_lanjutan.rtl_paliatif='Ya','Paliatif',null),if(md_penilaian_medis_igd_lanjutan.rtl_intensive='Ya','Intensive',null),if(md_penilaian_medis_igd_lanjutan.rtl_khusus='Ya','Khusus / Spesialistik',null)),''),'-') as ps_rtl "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_medis_igd on reg_periksa.no_rawat=penilaian_medis_igd.no_rawat "+
-                "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter where penilaian_medis_igd.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter left join md_penilaian_medis_igd_lanjutan on penilaian_medis_igd.no_rawat=md_penilaian_medis_igd_lanjutan.no_rawat where penilaian_medis_igd.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }
     }//GEN-LAST:event_MnPenilaianMedisActionPerformed
 
@@ -2050,7 +2802,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_RadiologiKeyPressed
 
     private void LaboratKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_LaboratKeyPressed
-        Valid.pindah2(evt,Radiologi,Diagnosis);
+        Valid.pindah2(evt,Radiologi,MasalahMedis);
     }//GEN-LAST:event_LaboratKeyPressed
 
     /**
@@ -2207,6 +2959,73 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
     private widget.ScrollPane scrollPane8;
     private widget.ScrollPane scrollPane9;
     private widget.Table tbObat;
+    private widget.Label jLabel104;
+    private widget.Label jLabel105;
+    private widget.Label jLabel106;
+    private javax.swing.JRadioButton ResponSadar;
+    private javax.swing.JRadioButton ResponSuara;
+    private javax.swing.JRadioButton ResponNyeri;
+    private javax.swing.JRadioButton ResponTidak;
+    private widget.Button BtnSemuaNormal;
+    private javax.swing.JSeparator jSeparator2;
+    private widget.Label jLabel107;
+    private widget.Label jLabel108;
+    private javax.swing.JRadioButton JalanNapasTotal;
+    private javax.swing.JRadioButton JalanNapasParsial;
+    private javax.swing.JRadioButton JalanNapasNormal;
+    private javax.swing.JSeparator jSeparator3;
+    private widget.Label jLabel109;
+    private widget.Label jLabel110;
+    private widget.CekBox ChkNapasApnoe;
+    private widget.CekBox ChkNapasSesak;
+    private widget.CekBox ChkNapasSianosis;
+    private widget.CekBox ChkNapasRetraksi;
+    private widget.CekBox ChkNapasNormal;
+    private javax.swing.JSeparator jSeparator4;
+    private widget.Label jLabel111;
+    private widget.Label jLabel112;
+    private widget.CekBox ChkSirkulasiKarotis;
+    private widget.CekBox ChkSirkulasiTakikardia;
+    private widget.CekBox ChkSirkulasiBradikardia;
+    private widget.CekBox ChkSirkulasiHipotermi;
+    private widget.CekBox ChkSirkulasiHipertermi;
+    private widget.CekBox ChkSirkulasiIrreguler;
+    private widget.CekBox ChkSirkulasiNormal;
+    private javax.swing.JSeparator jSeparator5;
+    private widget.Label jLabel113;
+    private widget.Label jLabel114;
+    private widget.Label jLabel115;
+    private widget.ComboBox GcsE;
+    private widget.Label jLabel116;
+    private widget.ComboBox GcsV;
+    private widget.Label jLabel117;
+    private widget.ComboBox GcsM;
+    private widget.Label jLabel118;
+    private widget.Label LTotalGCS;
+    private widget.Label jLabel119;
+    private widget.ComboBox Pupil;
+    private widget.Label jLabel120;
+    private widget.TextBox KetPupil;
+    private widget.Label jLabel121;
+    private widget.ComboBox RefleksCahaya;
+    private widget.Label jLabel122;
+    private widget.TextBox Plegi;
+    private javax.swing.JSeparator jSeparator6;
+    private widget.Label jLabel123;
+    private widget.Label jLabel125;
+    private javax.swing.JSeparator jSeparator18;
+    private javax.swing.JSeparator jSeparator17;
+    private widget.Label jLabel124;
+    private widget.CekBox ChkRTLPreventif;
+    private widget.CekBox ChkRTLKuratif;
+    private widget.CekBox ChkRTLRehabilitatif;
+    private widget.CekBox ChkRTLPaliatif;
+    private widget.CekBox ChkRTLIntensive;
+    private widget.CekBox ChkRTLKhusus;
+    private javax.swing.ButtonGroup GroupResponAwal;
+    private javax.swing.ButtonGroup GroupJalanNapas;
+    private widget.ScrollPane scrollPane14;
+    private widget.TextArea MasalahMedis;
     // End of variables declaration//GEN-END:variables
 
     public void tampil() {
@@ -2218,10 +3037,11 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                         "penilaian_medis_igd.kd_dokter,penilaian_medis_igd.anamnesis,penilaian_medis_igd.hubungan,penilaian_medis_igd.keluhan_utama,penilaian_medis_igd.rps,penilaian_medis_igd.rpk,penilaian_medis_igd.rpd,penilaian_medis_igd.rpo,penilaian_medis_igd.alergi,"+
                         "penilaian_medis_igd.keadaan,penilaian_medis_igd.gcs,penilaian_medis_igd.kesadaran,penilaian_medis_igd.td,penilaian_medis_igd.nadi,penilaian_medis_igd.rr,penilaian_medis_igd.suhu,penilaian_medis_igd.spo,penilaian_medis_igd.bb,penilaian_medis_igd.tb,"+
                         "penilaian_medis_igd.kepala,penilaian_medis_igd.mata,penilaian_medis_igd.gigi,penilaian_medis_igd.leher,penilaian_medis_igd.thoraks,penilaian_medis_igd.abdomen,penilaian_medis_igd.ekstremitas,penilaian_medis_igd.genital,penilaian_medis_igd.ket_fisik,"+
-                        "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter "+
+                        "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter"+
+                        ",ifnull(md_penilaian_medis_igd_lanjutan.respon_awal,'-') as respon_awal,ifnull(md_penilaian_medis_igd_lanjutan.jalan_napas,'-') as jalan_napas,ifnull(md_penilaian_medis_igd_lanjutan.napas_apnoe,'Tidak') as napas_apnoe,ifnull(md_penilaian_medis_igd_lanjutan.napas_sesak,'Tidak') as napas_sesak,ifnull(md_penilaian_medis_igd_lanjutan.napas_sianosis,'Tidak') as napas_sianosis,ifnull(md_penilaian_medis_igd_lanjutan.napas_retraksi,'Tidak') as napas_retraksi,ifnull(md_penilaian_medis_igd_lanjutan.napas_normal,'Tidak') as napas_normal,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_karotis,'Tidak') as sirkulasi_karotis,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_takikardia,'Tidak') as sirkulasi_takikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_bradikardia,'Tidak') as sirkulasi_bradikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipotermi,'Tidak') as sirkulasi_hipotermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipertermi,'Tidak') as sirkulasi_hipertermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_irreguler,'Tidak') as sirkulasi_irreguler,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_normal,'Tidak') as sirkulasi_normal,ifnull(md_penilaian_medis_igd_lanjutan.gcs_e,'-') as gcs_e,ifnull(md_penilaian_medis_igd_lanjutan.gcs_v,'-') as gcs_v,ifnull(md_penilaian_medis_igd_lanjutan.gcs_m,'-') as gcs_m,ifnull(md_penilaian_medis_igd_lanjutan.pupil,'-') as pupil,ifnull(md_penilaian_medis_igd_lanjutan.ket_pupil,'') as ket_pupil,ifnull(md_penilaian_medis_igd_lanjutan.refleks_cahaya,'-') as refleks_cahaya,ifnull(md_penilaian_medis_igd_lanjutan.plegi_parese,'') as plegi_parese,ifnull(md_penilaian_medis_igd_lanjutan.rtl_preventif,'Tidak') as rtl_preventif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_kuratif,'Tidak') as rtl_kuratif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_rehabilitatif,'Tidak') as rtl_rehabilitatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_paliatif,'Tidak') as rtl_paliatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_intensive,'Tidak') as rtl_intensive,ifnull(md_penilaian_medis_igd_lanjutan.rtl_khusus,'Tidak') as rtl_khusus,ifnull(md_penilaian_medis_igd_lanjutan.masalah_medis,'') as masalah_medis "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join penilaian_medis_igd on reg_periksa.no_rawat=penilaian_medis_igd.no_rawat "+
-                        "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter where "+
+                        "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter left join md_penilaian_medis_igd_lanjutan on penilaian_medis_igd.no_rawat=md_penilaian_medis_igd_lanjutan.no_rawat where "+
                         "penilaian_medis_igd.tanggal between ? and ? order by penilaian_medis_igd.tanggal");
             }else{
                 ps=koneksi.prepareStatement(
@@ -2229,14 +3049,15 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                         "penilaian_medis_igd.kd_dokter,penilaian_medis_igd.anamnesis,penilaian_medis_igd.hubungan,penilaian_medis_igd.keluhan_utama,penilaian_medis_igd.rps,penilaian_medis_igd.rpk,penilaian_medis_igd.rpd,penilaian_medis_igd.rpo,penilaian_medis_igd.alergi,"+
                         "penilaian_medis_igd.keadaan,penilaian_medis_igd.gcs,penilaian_medis_igd.kesadaran,penilaian_medis_igd.td,penilaian_medis_igd.nadi,penilaian_medis_igd.rr,penilaian_medis_igd.suhu,penilaian_medis_igd.spo,penilaian_medis_igd.bb,penilaian_medis_igd.tb,"+
                         "penilaian_medis_igd.kepala,penilaian_medis_igd.mata,penilaian_medis_igd.gigi,penilaian_medis_igd.leher,penilaian_medis_igd.thoraks,penilaian_medis_igd.abdomen,penilaian_medis_igd.ekstremitas,penilaian_medis_igd.genital,penilaian_medis_igd.ket_fisik,"+
-                        "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter "+
+                        "penilaian_medis_igd.ket_lokalis,penilaian_medis_igd.ekg,penilaian_medis_igd.rad,penilaian_medis_igd.lab,penilaian_medis_igd.diagnosis,penilaian_medis_igd.tata,dokter.nm_dokter"+
+                        ",ifnull(md_penilaian_medis_igd_lanjutan.respon_awal,'-') as respon_awal,ifnull(md_penilaian_medis_igd_lanjutan.jalan_napas,'-') as jalan_napas,ifnull(md_penilaian_medis_igd_lanjutan.napas_apnoe,'Tidak') as napas_apnoe,ifnull(md_penilaian_medis_igd_lanjutan.napas_sesak,'Tidak') as napas_sesak,ifnull(md_penilaian_medis_igd_lanjutan.napas_sianosis,'Tidak') as napas_sianosis,ifnull(md_penilaian_medis_igd_lanjutan.napas_retraksi,'Tidak') as napas_retraksi,ifnull(md_penilaian_medis_igd_lanjutan.napas_normal,'Tidak') as napas_normal,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_karotis,'Tidak') as sirkulasi_karotis,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_takikardia,'Tidak') as sirkulasi_takikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_bradikardia,'Tidak') as sirkulasi_bradikardia,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipotermi,'Tidak') as sirkulasi_hipotermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_hipertermi,'Tidak') as sirkulasi_hipertermi,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_irreguler,'Tidak') as sirkulasi_irreguler,ifnull(md_penilaian_medis_igd_lanjutan.sirkulasi_normal,'Tidak') as sirkulasi_normal,ifnull(md_penilaian_medis_igd_lanjutan.gcs_e,'-') as gcs_e,ifnull(md_penilaian_medis_igd_lanjutan.gcs_v,'-') as gcs_v,ifnull(md_penilaian_medis_igd_lanjutan.gcs_m,'-') as gcs_m,ifnull(md_penilaian_medis_igd_lanjutan.pupil,'-') as pupil,ifnull(md_penilaian_medis_igd_lanjutan.ket_pupil,'') as ket_pupil,ifnull(md_penilaian_medis_igd_lanjutan.refleks_cahaya,'-') as refleks_cahaya,ifnull(md_penilaian_medis_igd_lanjutan.plegi_parese,'') as plegi_parese,ifnull(md_penilaian_medis_igd_lanjutan.rtl_preventif,'Tidak') as rtl_preventif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_kuratif,'Tidak') as rtl_kuratif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_rehabilitatif,'Tidak') as rtl_rehabilitatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_paliatif,'Tidak') as rtl_paliatif,ifnull(md_penilaian_medis_igd_lanjutan.rtl_intensive,'Tidak') as rtl_intensive,ifnull(md_penilaian_medis_igd_lanjutan.rtl_khusus,'Tidak') as rtl_khusus,ifnull(md_penilaian_medis_igd_lanjutan.masalah_medis,'') as masalah_medis "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join penilaian_medis_igd on reg_periksa.no_rawat=penilaian_medis_igd.no_rawat "+
-                        "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter where "+
+                        "inner join dokter on penilaian_medis_igd.kd_dokter=dokter.kd_dokter left join md_penilaian_medis_igd_lanjutan on penilaian_medis_igd.no_rawat=md_penilaian_medis_igd_lanjutan.no_rawat where "+
                         "penilaian_medis_igd.tanggal between ? and ? and (reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                         "penilaian_medis_igd.kd_dokter like ? or dokter.nm_dokter like ?) order by penilaian_medis_igd.tanggal");
             }
-                
+
             try {
                 if(TCari.getText().trim().equals("")){
                     ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+"")+" 00:00:00");
@@ -2249,7 +3070,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                     ps.setString(5,"%"+TCari.getText()+"%");
                     ps.setString(6,"%"+TCari.getText()+"%");
                     ps.setString(7,"%"+TCari.getText()+"%");
-                }   
+                }
                 rs=ps.executeQuery();
                 while(rs.next()){
                     tabMode.addRow(new String[]{
@@ -2257,7 +3078,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                         rs.getString("anamnesis"),rs.getString("hubungan"),rs.getString("keluhan_utama"),rs.getString("rps"),rs.getString("rpd"),rs.getString("rpk"),rs.getString("rpo"),rs.getString("alergi"),
                         rs.getString("keadaan"),rs.getString("gcs"),rs.getString("kesadaran"),rs.getString("td"),rs.getString("nadi"),rs.getString("rr"),rs.getString("suhu"),rs.getString("spo"),rs.getString("bb"),
                         rs.getString("tb"),rs.getString("kepala"),rs.getString("mata"),rs.getString("gigi"),rs.getString("leher"),rs.getString("thoraks"),rs.getString("abdomen"),rs.getString("genital"),
-                        rs.getString("ekstremitas"),rs.getString("ket_fisik"),rs.getString("ket_lokalis"),rs.getString("ekg"),rs.getString("rad"),rs.getString("lab"),rs.getString("diagnosis"),rs.getString("tata")
+                        rs.getString("ekstremitas"),rs.getString("ket_fisik"),rs.getString("ket_lokalis"),rs.getString("ekg"),rs.getString("rad"),rs.getString("lab"),rs.getString("diagnosis"),rs.getString("tata"),rs.getString("respon_awal"),rs.getString("jalan_napas"),rs.getString("napas_apnoe"),rs.getString("napas_sesak"),rs.getString("napas_sianosis"),rs.getString("napas_retraksi"),rs.getString("napas_normal"),rs.getString("sirkulasi_karotis"),rs.getString("sirkulasi_takikardia"),rs.getString("sirkulasi_bradikardia"),rs.getString("sirkulasi_hipotermi"),rs.getString("sirkulasi_hipertermi"),rs.getString("sirkulasi_irreguler"),rs.getString("sirkulasi_normal"),rs.getString("gcs_e"),rs.getString("gcs_v"),rs.getString("gcs_m"),rs.getString("pupil"),rs.getString("ket_pupil"),rs.getString("refleks_cahaya"),rs.getString("plegi_parese"),rs.getString("rtl_preventif"),rs.getString("rtl_kuratif"),rs.getString("rtl_rehabilitatif"),rs.getString("rtl_paliatif"),rs.getString("rtl_intensive"),rs.getString("rtl_khusus"),rs.getString("masalah_medis")
                     });
                 }
             } catch (Exception e) {
@@ -2270,7 +3091,7 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                     ps.close();
                 }
             }
-            
+
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);
         }
@@ -2310,18 +3131,80 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
         Laborat.setText("");
         Diagnosis.setText("");
         Tatalaksana.setText("");
+        GroupResponAwal.clearSelection();
+        GroupJalanNapas.clearSelection();
+        ChkNapasApnoe.setSelected(false);
+        ChkNapasSesak.setSelected(false);
+        ChkNapasSianosis.setSelected(false);
+        ChkNapasRetraksi.setSelected(false);
+        ChkNapasNormal.setSelected(false);
+        ChkSirkulasiKarotis.setSelected(false);
+        ChkSirkulasiTakikardia.setSelected(false);
+        ChkSirkulasiBradikardia.setSelected(false);
+        ChkSirkulasiHipotermi.setSelected(false);
+        ChkSirkulasiHipertermi.setSelected(false);
+        ChkSirkulasiIrreguler.setSelected(false);
+        ChkSirkulasiNormal.setSelected(false);
+        GcsE.setSelectedIndex(0);
+        GcsV.setSelectedIndex(0);
+        GcsM.setSelectedIndex(0);
+        Pupil.setSelectedIndex(0);
+        KetPupil.setText("");
+        RefleksCahaya.setSelectedIndex(0);
+        Plegi.setText("");
+        ChkRTLPreventif.setSelected(false);
+        ChkRTLKuratif.setSelected(false);
+        ChkRTLRehabilitatif.setSelected(false);
+        ChkRTLPaliatif.setSelected(false);
+        ChkRTLIntensive.setSelected(false);
+        ChkRTLKhusus.setSelected(false);
+        MasalahMedis.setText("");
+        GCS.setText("");
         TglAsuhan.setDate(new Date());
         TabRawat.setSelectedIndex(0);
         Anamnesis.requestFocus();
-    } 
+    }
 
     private void getData() {
         if(tbObat.getSelectedRow()!= -1){
-            TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()); 
+            TNoRw.setText(tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNoRM.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             TPasien.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString());
-            Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString()); 
+            Jk.setText(tbObat.getValueAt(tbObat.getSelectedRow(),4).toString());
+            if(BtnDokter.isEnabled()){
+                // dokter hanya ikut terisi bila user bukan login dokter, supaya cek "dokter yang bersangkutan" tetap berlaku
+                KdDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+                NmDokter.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
+            }
+            setResponAwal(tbObat.getValueAt(tbObat.getSelectedRow(),41).toString());
+            setJalanNapas(tbObat.getValueAt(tbObat.getSelectedRow(),42).toString());
+            ChkNapasApnoe.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),43).toString().equals("Ya"));
+            ChkNapasSesak.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),44).toString().equals("Ya"));
+            ChkNapasSianosis.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),45).toString().equals("Ya"));
+            ChkNapasRetraksi.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),46).toString().equals("Ya"));
+            ChkNapasNormal.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),47).toString().equals("Ya"));
+            ChkSirkulasiKarotis.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),48).toString().equals("Ya"));
+            ChkSirkulasiTakikardia.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),49).toString().equals("Ya"));
+            ChkSirkulasiBradikardia.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),50).toString().equals("Ya"));
+            ChkSirkulasiHipotermi.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),51).toString().equals("Ya"));
+            ChkSirkulasiHipertermi.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),52).toString().equals("Ya"));
+            ChkSirkulasiIrreguler.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),53).toString().equals("Ya"));
+            ChkSirkulasiNormal.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),54).toString().equals("Ya"));
+            GcsE.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),55).toString());
+            GcsV.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),56).toString());
+            GcsM.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),57).toString());
+            Pupil.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),58).toString());
+            KetPupil.setText(tbObat.getValueAt(tbObat.getSelectedRow(),59).toString());
+            RefleksCahaya.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),60).toString());
+            Plegi.setText(tbObat.getValueAt(tbObat.getSelectedRow(),61).toString());
+            ChkRTLPreventif.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),62).toString().equals("Ya"));
+            ChkRTLKuratif.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),63).toString().equals("Ya"));
+            ChkRTLRehabilitatif.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),64).toString().equals("Ya"));
+            ChkRTLPaliatif.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),65).toString().equals("Ya"));
+            ChkRTLIntensive.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),66).toString().equals("Ya"));
+            ChkRTLKhusus.setSelected(tbObat.getValueAt(tbObat.getSelectedRow(),67).toString().equals("Ya"));
+            MasalahMedis.setText(tbObat.getValueAt(tbObat.getSelectedRow(),68).toString());
             Anamnesis.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString());
             Hubungan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString());
             KeluhanUtama.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
@@ -2389,14 +3272,197 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
             System.out.println("Notif : "+e);
         }
     }
- 
+
     public void setNoRm(String norwt,Date tgl2) {
         TNoRw.setText(norwt);
         TCari.setText(norwt);
-        DTPCari2.setDate(tgl2);    
-        isRawat(); 
+        DTPCari2.setDate(tgl2);
+        isRawat();
     }
-    
+
+    private void BtnSemuaNormalActionPerformed(java.awt.event.ActionEvent evt) {
+        ResponSadar.setSelected(true);
+        JalanNapasNormal.setSelected(true);
+        ChkNapasApnoe.setSelected(false);
+        ChkNapasSesak.setSelected(false);
+        ChkNapasSianosis.setSelected(false);
+        ChkNapasRetraksi.setSelected(false);
+        ChkNapasNormal.setSelected(true);
+        ChkSirkulasiKarotis.setSelected(false);
+        ChkSirkulasiTakikardia.setSelected(false);
+        ChkSirkulasiBradikardia.setSelected(false);
+        ChkSirkulasiHipotermi.setSelected(false);
+        ChkSirkulasiHipertermi.setSelected(false);
+        ChkSirkulasiIrreguler.setSelected(false);
+        ChkSirkulasiNormal.setSelected(true);
+        GcsE.setSelectedItem("4");
+        GcsV.setSelectedItem("5");
+        GcsM.setSelectedItem("6");
+        Pupil.setSelectedItem("Isokor");
+        RefleksCahaya.setSelectedItem("+/+");
+    }
+
+    private void ChkNapasNormalActionPerformed(java.awt.event.ActionEvent evt) {
+        if(ChkNapasNormal.isSelected()){
+            ChkNapasApnoe.setSelected(false);
+            ChkNapasSesak.setSelected(false);
+            ChkNapasSianosis.setSelected(false);
+            ChkNapasRetraksi.setSelected(false);
+        }
+    }
+
+    private void ChkNapasLainActionPerformed(java.awt.event.ActionEvent evt) {
+        if(((javax.swing.JCheckBox)evt.getSource()).isSelected()){
+            ChkNapasNormal.setSelected(false);
+        }
+    }
+
+    private void ChkSirkulasiNormalActionPerformed(java.awt.event.ActionEvent evt) {
+        if(ChkSirkulasiNormal.isSelected()){
+            ChkSirkulasiKarotis.setSelected(false);
+            ChkSirkulasiTakikardia.setSelected(false);
+            ChkSirkulasiBradikardia.setSelected(false);
+            ChkSirkulasiHipotermi.setSelected(false);
+            ChkSirkulasiHipertermi.setSelected(false);
+            ChkSirkulasiIrreguler.setSelected(false);
+        }
+    }
+
+    private void ChkSirkulasiLainActionPerformed(java.awt.event.ActionEvent evt) {
+        if(((javax.swing.JCheckBox)evt.getSource()).isSelected()){
+            ChkSirkulasiNormal.setSelected(false);
+        }
+    }
+
+    private void GcsItemStateChanged(java.awt.event.ItemEvent evt) {
+        if(GcsE.getSelectedItem().toString().equals("-")||GcsV.getSelectedItem().toString().equals("-")||GcsM.getSelectedItem().toString().equals("-")){
+            LTotalGCS.setText("-");
+        }else{
+            LTotalGCS.setText((Integer.parseInt(GcsE.getSelectedItem().toString())+Integer.parseInt(GcsV.getSelectedItem().toString())+Integer.parseInt(GcsM.getSelectedItem().toString()))+
+                    " (E"+GcsE.getSelectedItem()+" V"+GcsV.getSelectedItem()+" M"+GcsM.getSelectedItem()+")");
+            // isi otomatis GCS(E,V,M) di Pemeriksaan Fisik, mis. E4 V5 M6 -> "456"
+            GCS.setText(GcsE.getSelectedItem().toString()+GcsV.getSelectedItem().toString()+GcsM.getSelectedItem().toString());
+        }
+    }
+
+    private void GcsEKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,Hubungan,GcsV);
+    }
+
+    private void GcsVKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,GcsE,GcsM);
+    }
+
+    private void GcsMKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,GcsV,Pupil);
+    }
+
+    private void PupilKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,GcsM,KetPupil);
+    }
+
+    private void KetPupilKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,Pupil,RefleksCahaya);
+    }
+
+    private void RefleksCahayaKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,KetPupil,Plegi);
+    }
+
+    private void MasalahMedisKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah2(evt,Laborat,Diagnosis);
+    }
+
+    private void PlegiKeyPressed(java.awt.event.KeyEvent evt) {
+        Valid.pindah(evt,RefleksCahaya,KeluhanUtama);
+    }
+
+    /** Cek panjang & karakter isian sebelum disimpan ke database.
+     *  batasInput hanya menahan ketikan, teks yang di-paste bisa melebihi batas,
+     *  dan tabel memakai charset latin1 sehingga karakter seperti \u2265 \u2192 tidak bisa disimpan. */
+    private boolean isianValid(){
+        Object[][] isian={
+            {Hubungan,"Hubungan",100},{KeluhanUtama,"Keluhan Utama",2000},{RPS,"Riwayat Penyakit Sekarang",2000},
+            {RPK,"Riwayat Penyakit Keluarga",1000},{RPD,"Riwayat Penyakit Dahulu",1000},{RPO,"Riwayat Penggunaan Obat",1000},
+            {Alergi,"Riwayat Alergi",100},{GCS,"GCS(E,V,M)",10},{TD,"TD",8},{Nadi,"Nadi",5},{RR,"RR",5},{Suhu,"Suhu",5},
+            {SPO,"SpO2",5},{BB,"BB",5},{TB,"TB",5},{KetFisik,"Keterangan Pemeriksaan Fisik",65535},
+            {KetLokalis,"Keterangan Status Lokalis",65535},{EKG,"EKG",65535},{Radiologi,"Radiologi",65535},
+            {Laborat,"Laborat",65535},{MasalahMedis,"Masalah Medis",65535},{Diagnosis,"Diagnosis/Asesmen",500},
+            {Tatalaksana,"Tatalaksana",65535},{KetPupil,"Keterangan Pupil",100},{Plegi,"Plegi / Parese",100}
+        };
+        java.nio.charset.CharsetEncoder latin=java.nio.charset.Charset.forName("windows-1252").newEncoder();
+        for(Object[] o:isian){
+            javax.swing.text.JTextComponent teks=(javax.swing.text.JTextComponent)o[0];
+            if(teks.getText().length()>(Integer)o[2]){
+                JOptionPane.showMessageDialog(null,"Maaf, isian "+o[1]+" maksimal "+o[2]+" karakter, sekarang "+teks.getText().length()+" karakter...!!");
+                TabRawat.setSelectedIndex(0);
+                teks.requestFocus();
+                return false;
+            }
+            if(!latin.canEncode(teks.getText())){
+                String tdk="";
+                for(char c:teks.getText().toCharArray()){
+                    if(!latin.canEncode(c)&&tdk.indexOf(c)<0){
+                        tdk=tdk+c+" ";
+                    }
+                }
+                JOptionPane.showMessageDialog(null,"Maaf, isian "+o[1]+" berisi karakter yang tidak bisa disimpan : "+tdk.trim()+"\nSilahkan ganti, misalnya \u2265 menjadi >= dan \u2192 menjadi ->");
+                TabRawat.setSelectedIndex(0);
+                teks.requestFocus();
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private String pilihResponAwal(){
+        if(ResponSadar.isSelected()){
+            return "Sadar";
+        }else if(ResponSuara.isSelected()){
+            return "Merespon Suara";
+        }else if(ResponNyeri.isSelected()){
+            return "Merespon Nyeri";
+        }else if(ResponTidak.isSelected()){
+            return "Tidak Ada Respon";
+        }
+        return "-";
+    }
+
+    private void setResponAwal(String isi){
+        GroupResponAwal.clearSelection();
+        if(isi.equals("Sadar")){
+            ResponSadar.setSelected(true);
+        }else if(isi.equals("Merespon Suara")){
+            ResponSuara.setSelected(true);
+        }else if(isi.equals("Merespon Nyeri")){
+            ResponNyeri.setSelected(true);
+        }else if(isi.equals("Tidak Ada Respon")){
+            ResponTidak.setSelected(true);
+        }
+    }
+
+    private String pilihJalanNapas(){
+        if(JalanNapasTotal.isSelected()){
+            return "Obstruksi Total";
+        }else if(JalanNapasParsial.isSelected()){
+            return "Obstruksi Parsial";
+        }else if(JalanNapasNormal.isSelected()){
+            return "Normal";
+        }
+        return "-";
+    }
+
+    private void setJalanNapas(String isi){
+        GroupJalanNapas.clearSelection();
+        if(isi.equals("Obstruksi Total")){
+            JalanNapasTotal.setSelected(true);
+        }else if(isi.equals("Obstruksi Parsial")){
+            JalanNapasParsial.setSelected(true);
+        }else if(isi.equals("Normal")){
+            JalanNapasNormal.setSelected(true);
+        }
+    }
+
     public void isCek(){
         BtnSimpan.setEnabled(akses.getpenilaian_awal_medis_igd());
         BtnHapus.setEnabled(akses.getpenilaian_awal_medis_igd());
@@ -2410,14 +3476,17 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                 KdDokter.setText("");
                 JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
             }
-        }            
+        }
     }
-    
+
     public void setTampil(){
        TabRawat.setSelectedIndex(1);
     }
 
     private void hapus() {
+        Sequel.queryu2("delete from md_penilaian_medis_igd_lanjutan where no_rawat=?",1,new String[]{
+            tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+        });
         if(Sequel.queryu2tf("delete from penilaian_medis_igd where no_rawat=?",1,new String[]{
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
@@ -2437,6 +3506,15 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                     Thoraks.getSelectedItem().toString(),Abdomen.getSelectedItem().toString(),Genital.getSelectedItem().toString(),Ekstremitas.getSelectedItem().toString(),KetFisik.getText(),KetLokalis.getText(),EKG.getText(),
                     Radiologi.getText(),Laborat.getText(),Diagnosis.getText(),Tatalaksana.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
             })==true){
+               if(Sequel.cariIsi("select md_penilaian_medis_igd_lanjutan.no_rawat from md_penilaian_medis_igd_lanjutan where md_penilaian_medis_igd_lanjutan.no_rawat=?",TNoRw.getText()).equals("")){
+                   Sequel.menyimpantf("md_penilaian_medis_igd_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",29,new String[]{
+                       TNoRw.getText(),pilihResponAwal(),pilihJalanNapas(),(ChkNapasApnoe.isSelected()?"Ya":"Tidak"),(ChkNapasSesak.isSelected()?"Ya":"Tidak"),(ChkNapasSianosis.isSelected()?"Ya":"Tidak"),(ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),(ChkNapasNormal.isSelected()?"Ya":"Tidak"),(ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),(ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),(ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),GcsE.getSelectedItem().toString(),GcsV.getSelectedItem().toString(),GcsM.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),KetPupil.getText(),RefleksCahaya.getSelectedItem().toString(),Plegi.getText(),(ChkRTLPreventif.isSelected()?"Ya":"Tidak"),(ChkRTLKuratif.isSelected()?"Ya":"Tidak"),(ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),(ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),(ChkRTLIntensive.isSelected()?"Ya":"Tidak"),(ChkRTLKhusus.isSelected()?"Ya":"Tidak"),MasalahMedis.getText()
+                   });
+               }else{
+                   Sequel.mengedittf("md_penilaian_medis_igd_lanjutan","no_rawat=?","respon_awal=?,jalan_napas=?,napas_apnoe=?,napas_sesak=?,napas_sianosis=?,napas_retraksi=?,napas_normal=?,sirkulasi_karotis=?,sirkulasi_takikardia=?,sirkulasi_bradikardia=?,sirkulasi_hipotermi=?,sirkulasi_hipertermi=?,sirkulasi_irreguler=?,sirkulasi_normal=?,gcs_e=?,gcs_v=?,gcs_m=?,pupil=?,ket_pupil=?,refleks_cahaya=?,plegi_parese=?,rtl_preventif=?,rtl_kuratif=?,rtl_rehabilitatif=?,rtl_paliatif=?,rtl_intensive=?,rtl_khusus=?,masalah_medis=?",29,new String[]{
+                       pilihResponAwal(),pilihJalanNapas(),(ChkNapasApnoe.isSelected()?"Ya":"Tidak"),(ChkNapasSesak.isSelected()?"Ya":"Tidak"),(ChkNapasSianosis.isSelected()?"Ya":"Tidak"),(ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),(ChkNapasNormal.isSelected()?"Ya":"Tidak"),(ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),(ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),(ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),(ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),GcsE.getSelectedItem().toString(),GcsV.getSelectedItem().toString(),GcsM.getSelectedItem().toString(),Pupil.getSelectedItem().toString(),KetPupil.getText(),RefleksCahaya.getSelectedItem().toString(),Plegi.getText(),(ChkRTLPreventif.isSelected()?"Ya":"Tidak"),(ChkRTLKuratif.isSelected()?"Ya":"Tidak"),(ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),(ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),(ChkRTLIntensive.isSelected()?"Ya":"Tidak"),(ChkRTLKhusus.isSelected()?"Ya":"Tidak"),MasalahMedis.getText(),TNoRw.getText()
+                   });
+               }
                tbObat.setValueAt(TNoRw.getText(),tbObat.getSelectedRow(),0);
                tbObat.setValueAt(TNoRM.getText(),tbObat.getSelectedRow(),1);
                tbObat.setValueAt(TPasien.getText(),tbObat.getSelectedRow(),2);
@@ -2478,6 +3556,34 @@ public final class RMPenilaianAwalMedisIGD extends javax.swing.JDialog {
                tbObat.setValueAt(Laborat.getText(),tbObat.getSelectedRow(),38);
                tbObat.setValueAt(Diagnosis.getText(),tbObat.getSelectedRow(),39);
                tbObat.setValueAt(Tatalaksana.getText(),tbObat.getSelectedRow(),40);
+               tbObat.setValueAt(pilihResponAwal(),tbObat.getSelectedRow(),41);
+               tbObat.setValueAt(pilihJalanNapas(),tbObat.getSelectedRow(),42);
+               tbObat.setValueAt((ChkNapasApnoe.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),43);
+               tbObat.setValueAt((ChkNapasSesak.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),44);
+               tbObat.setValueAt((ChkNapasSianosis.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),45);
+               tbObat.setValueAt((ChkNapasRetraksi.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),46);
+               tbObat.setValueAt((ChkNapasNormal.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),47);
+               tbObat.setValueAt((ChkSirkulasiKarotis.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),48);
+               tbObat.setValueAt((ChkSirkulasiTakikardia.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),49);
+               tbObat.setValueAt((ChkSirkulasiBradikardia.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),50);
+               tbObat.setValueAt((ChkSirkulasiHipotermi.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),51);
+               tbObat.setValueAt((ChkSirkulasiHipertermi.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),52);
+               tbObat.setValueAt((ChkSirkulasiIrreguler.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),53);
+               tbObat.setValueAt((ChkSirkulasiNormal.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),54);
+               tbObat.setValueAt(GcsE.getSelectedItem().toString(),tbObat.getSelectedRow(),55);
+               tbObat.setValueAt(GcsV.getSelectedItem().toString(),tbObat.getSelectedRow(),56);
+               tbObat.setValueAt(GcsM.getSelectedItem().toString(),tbObat.getSelectedRow(),57);
+               tbObat.setValueAt(Pupil.getSelectedItem().toString(),tbObat.getSelectedRow(),58);
+               tbObat.setValueAt(KetPupil.getText(),tbObat.getSelectedRow(),59);
+               tbObat.setValueAt(RefleksCahaya.getSelectedItem().toString(),tbObat.getSelectedRow(),60);
+               tbObat.setValueAt(Plegi.getText(),tbObat.getSelectedRow(),61);
+               tbObat.setValueAt((ChkRTLPreventif.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),62);
+               tbObat.setValueAt((ChkRTLKuratif.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),63);
+               tbObat.setValueAt((ChkRTLRehabilitatif.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),64);
+               tbObat.setValueAt((ChkRTLPaliatif.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),65);
+               tbObat.setValueAt((ChkRTLIntensive.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),66);
+               tbObat.setValueAt((ChkRTLKhusus.isSelected()?"Ya":"Tidak"),tbObat.getSelectedRow(),67);
+               tbObat.setValueAt(MasalahMedis.getText(),tbObat.getSelectedRow(),68);
                emptTeks();
                TabRawat.setSelectedIndex(1);
         }

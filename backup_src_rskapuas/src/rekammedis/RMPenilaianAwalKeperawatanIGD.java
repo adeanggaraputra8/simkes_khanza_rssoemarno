@@ -55,7 +55,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private DlgCariPetugas petugas=new DlgCariPetugas(null,false);
     private boolean[] pilih; 
     private String[] kode,masalah;
-    private String masalahkeperawatanigd="",finger=""; 
+    private String masalahkeperawatanigd="",masalahkepigd="",finger=""; 
     private StringBuilder htmlContent;
     private File file;
     private FileWriter fileWriter;
@@ -80,7 +80,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             "Pekerjaan","Pembayaran","Nilai-nilai Kebudayaan","Ket. Nilai-nilai Kebudayaan","Pendidikan Pasien","Pendidikan PJ","Ket. Pendidikan PJ",
             "Edukasi Diberikan Kepada","Ket. Edukasi Diberikan Kepada","Kemampuan Aktifitas Sehari-hari","Aktifitas","Alat bantu","Ket. Alat bantu",
             "Tingkat Nyeri","Provokes","Ket. Provokes","Kualitas","Ket. Kualitas","Lokasi","Menyebar","Skala Nyeri","Durasi","Nyeri Hilang","Ket. Hilang Nyeri","Lapor Ke Dokter",
-            "Jam Lapor","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Penilaian Resiko Jatuh","Lapor Dokter","Ket. Lapor","Rencana","NIP","Nama Petugas"
+            "Jam Lapor","Cara Berjalan A","Cara Berjalan B","Cara Berjalan C","Hasil Penilaian Resiko Jatuh","Lapor Dokter","Ket. Lapor","Rencana","NIP","Nama Petugas","Masalah Keperawatan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -90,7 +90,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 81; i++) {
+        for (i = 0; i < 82; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -254,12 +254,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 column.setPreferredWidth(75);
             }else if(i==80){
                 column.setPreferredWidth(150);
+            }else if(i==81){
+                column.setPreferredWidth(250);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabModeMasalah=new DefaultTableModel(null,new Object[]{
-                "P","KODE","MASALAH KEPERAWATAN"
+                "P","KODE","DIAGNOSA KEPERAWATAN"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -290,13 +292,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==2){
-                column.setPreferredWidth(350);
+                column.setPreferredWidth(375);
             }
         }
         tbMasalahKeperawatan.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabModeDetailMasalah=new DefaultTableModel(null,new Object[]{
-                "Kode","Masalah Keperawatan"
+                "Kode","Diagnosa Keperawatan"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -349,7 +351,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==2){
-                column.setPreferredWidth(350);
+                column.setPreferredWidth(375);
             }
         }
         tbRencanaKeperawatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -409,6 +411,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         KetDokter.setDocument(new batasInput((byte)15).getKata(KetDokter));
         KetLapor.setDocument(new batasInput((int)15).getKata(KetLapor));
         Rencana.setDocument(new batasInput((int)200).getKata(Rencana));
+        MasalahKep.setDocument(new batasInput((int)500).getKata(MasalahKep));
         TCari.setDocument(new batasInput((int)100).getKata(TCari));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
@@ -705,6 +708,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         BtnCariMasalah = new widget.Button();
         TCariMasalah = new widget.TextBox();
         label12 = new widget.Label();
+        ScrollMasalahKep = new widget.ScrollPane();
+        jLabel40 = new widget.Label();
+        jSeparator13 = new javax.swing.JSeparator();
+        MasalahKep = new widget.TextArea();
+        ScrollDetailMasalahKep = new widget.ScrollPane();
+        DetailMasalahKep = new widget.TextArea();
         TabRencanaKeperawatan = new javax.swing.JTabbedPane();
         panelBiasa1 = new widget.PanelBiasa();
         Scroll9 = new widget.ScrollPane();
@@ -737,6 +746,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         TPasien1 = new widget.TextBox();
         BtnPrint1 = new widget.Button();
         FormMasalahRencana = new widget.PanelBiasa();
+        TabDetailMasalah = new javax.swing.JTabbedPane();
         Scroll7 = new widget.ScrollPane();
         tbMasalahDetailMasalah = new widget.Table();
         Scroll10 = new widget.ScrollPane();
@@ -913,7 +923,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 1203));
+        FormInput.setPreferredSize(new java.awt.Dimension(880, 1325));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -2227,7 +2237,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Scroll8.setViewportView(tbMasalahKeperawatan);
 
         FormInput.add(Scroll8);
-        Scroll8.setBounds(10, 1020, 400, 143);
+        Scroll8.setBounds(10, 1115, 417, 165);
+
 
         BtnTambahMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahMasalah.setMnemonic('3');
@@ -2240,7 +2251,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahMasalah);
-        BtnTambahMasalah.setBounds(363, 1170, 28, 23);
+        BtnTambahMasalah.setBounds(399, 1290, 28, 23);
 
         BtnAllMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllMasalah.setMnemonic('2');
@@ -2258,7 +2269,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllMasalah);
-        BtnAllMasalah.setBounds(331, 1170, 28, 23);
+        BtnAllMasalah.setBounds(367, 1290, 28, 23);
 
         BtnCariMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariMasalah.setMnemonic('1');
@@ -2276,7 +2287,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariMasalah);
-        BtnCariMasalah.setBounds(299, 1170, 28, 23);
+        BtnCariMasalah.setBounds(335, 1290, 28, 23);
 
         TCariMasalah.setToolTipText("Alt+C");
         TCariMasalah.setName("TCariMasalah"); // NOI18N
@@ -2287,13 +2298,44 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariMasalah);
-        TCariMasalah.setBounds(80, 1170, 215, 23);
+        TCariMasalah.setBounds(74, 1290, 257, 23);
 
         label12.setText("Key Word :");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label12);
-        label12.setBounds(16, 1170, 60, 23);
+        label12.setBounds(10, 1290, 60, 23);
+
+        jLabel40.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel40.setText("Masalah Keperawatan :");
+        jLabel40.setName("jLabel40"); // NOI18N
+        FormInput.add(jLabel40);
+        jLabel40.setBounds(10, 1016, 200, 20);
+
+        ScrollMasalahKep.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        ScrollMasalahKep.setName("ScrollMasalahKep"); // NOI18N
+
+        MasalahKep.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        MasalahKep.setColumns(20);
+        MasalahKep.setRows(5);
+        MasalahKep.setName("MasalahKep"); // NOI18N
+        MasalahKep.setOpaque(true);
+        MasalahKep.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                MasalahKepKeyPressed(evt);
+            }
+        });
+        ScrollMasalahKep.setViewportView(MasalahKep);
+
+        FormInput.add(ScrollMasalahKep);
+        ScrollMasalahKep.setBounds(10, 1038, 844, 60);
+
+        jSeparator13.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator13.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator13.setName("jSeparator13"); // NOI18N
+        FormInput.add(jSeparator13);
+        jSeparator13.setBounds(0, 1105, 880, 1);
 
         TabRencanaKeperawatan.setBackground(new java.awt.Color(255, 255, 254));
         TabRencanaKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
@@ -2333,13 +2375,13 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         TabRencanaKeperawatan.addTab("Rencana Keperawatan Lainnya", scrollPane5);
 
         FormInput.add(TabRencanaKeperawatan);
-        TabRencanaKeperawatan.setBounds(433, 1020, 420, 143);
+        TabRencanaKeperawatan.setBounds(437, 1115, 417, 165);
 
         label13.setText("Key Word :");
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label13);
-        label13.setBounds(439, 1170, 60, 23);
+        label13.setBounds(437, 1290, 60, 23);
 
         TCariRencana.setToolTipText("Alt+C");
         TCariRencana.setName("TCariRencana"); // NOI18N
@@ -2350,7 +2392,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariRencana);
-        TCariRencana.setBounds(503, 1170, 235, 23);
+        TCariRencana.setBounds(501, 1290, 257, 23);
 
         BtnCariRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariRencana.setMnemonic('1');
@@ -2368,7 +2410,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariRencana);
-        BtnCariRencana.setBounds(742, 1170, 28, 23);
+        BtnCariRencana.setBounds(762, 1290, 28, 23);
 
         BtnAllRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllRencana.setMnemonic('2');
@@ -2386,7 +2428,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllRencana);
-        BtnAllRencana.setBounds(774, 1170, 28, 23);
+        BtnAllRencana.setBounds(794, 1290, 28, 23);
 
         BtnTambahRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahRencana.setMnemonic('3');
@@ -2399,7 +2441,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahRencana);
-        BtnTambahRencana.setBounds(806, 1170, 28, 23);
+        BtnTambahRencana.setBounds(826, 1290, 28, 23);
 
         scrollInput.setViewportView(FormInput);
 
@@ -2571,6 +2613,22 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         FormMasalahRencana.setName("FormMasalahRencana"); // NOI18N
         FormMasalahRencana.setLayout(new java.awt.GridLayout(3, 0, 1, 1));
 
+        TabDetailMasalah.setBackground(new java.awt.Color(255, 255, 254));
+        TabDetailMasalah.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        TabDetailMasalah.setForeground(new java.awt.Color(50, 50, 50));
+        TabDetailMasalah.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        TabDetailMasalah.setName("TabDetailMasalah"); // NOI18N
+
+        ScrollDetailMasalahKep.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)));
+        ScrollDetailMasalahKep.setName("ScrollDetailMasalahKep"); // NOI18N
+
+        DetailMasalahKep.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        DetailMasalahKep.setColumns(20);
+        DetailMasalahKep.setRows(5);
+        DetailMasalahKep.setName("DetailMasalahKep"); // NOI18N
+        ScrollDetailMasalahKep.setViewportView(DetailMasalahKep);
+
+
         Scroll7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)));
         Scroll7.setName("Scroll7"); // NOI18N
         Scroll7.setOpaque(true);
@@ -2578,7 +2636,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         tbMasalahDetailMasalah.setName("tbMasalahDetailMasalah"); // NOI18N
         Scroll7.setViewportView(tbMasalahDetailMasalah);
 
-        FormMasalahRencana.add(Scroll7);
+        TabDetailMasalah.addTab("Diagnosa Keperawatan", Scroll7);
+        TabDetailMasalah.addTab("Masalah Keperawatan", ScrollDetailMasalahKep);
+
+        FormMasalahRencana.add(TabDetailMasalah);
 
         Scroll10.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)));
         Scroll10.setName("Scroll10"); // NOI18N
@@ -2648,6 +2709,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
                             Sequel.menyimpan2("penilaian_awal_keperawatan_igd_masalah","?,?",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()});
                         }
+                    }
+                    
+                    if(!MasalahKep.getText().trim().equals("")){
+                        Sequel.menyimpan2("md_penilaian_awal_keperawatan_igd_lanjutan","?,?",2,new String[]{TNoRw.getText(),MasalahKep.getText()});
                     }
                     
                     for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
@@ -2828,7 +2893,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                             "<td valign='middle' bgcolor='#FFFAFA' align='center' width='8%'><b>IV. PENGKAJIAN FUNGSI</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center' width='12%'><b>V. SKALA NYERI</b></td>"+
                             "<td valign='middle' bgcolor='#FFFAFA' align='center' width='16%'><b>VI. PENILAIAN RESIKO JATUH (GET UP AND GO)</b></td>"+
-                            "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>MASALAH & RENCANA KEPERAWATAN</b></td>"+
+                            "<td valign='middle' bgcolor='#FFFAFA' align='center' width='11%'><b>DIAGNOSA, MASALAH & RENCANA KEPERAWATAN</b></td>"+
                         "</tr>"
                     );
                     while(rs.next()){
@@ -2853,6 +2918,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                                 ps2.close();
                             }
                         }
+                        masalahkepigd=Sequel.cariIsi("select masalah_keperawatan from md_penilaian_awal_keperawatan_igd_lanjutan where no_rawat=?",rs.getString("no_rawat"));
                         htmlContent.append(
                             "<tr class='isi'>"+
                                 "<td valign='top' cellpadding='0' cellspacing='0'>"+
@@ -3076,7 +3142,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                                     "</table>"+
                                 "</td>"+
                                 "<td valign='top' cellpadding='0' cellspacing='0'>"+
-                                    "Masalah Keperawatan : "+masalahkeperawatanigd+"<br><br>"+
+                                    "Diagnosa Keperawatan : "+masalahkeperawatanigd+"<br><br>"+
+                                    "Masalah Keperawatan : "+masalahkepigd+"<br><br>"+
                                     "Rencana Keperawatan : "+rs.getString("rencana")+
                                 "</td>"+
                             "</tr>"
@@ -3192,8 +3259,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 getMasalah();
             } catch (java.lang.NullPointerException e) {
             }
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
-                TabRawat.setSelectedIndex(0);
+            if(evt.getClickCount()==2){
+                try {
+                    getData();
+                    TabRawat.setSelectedIndex(0);
+                } catch (java.lang.NullPointerException e) {
+                }
             }
         }
 }//GEN-LAST:event_tbObatMouseClicked
@@ -3294,8 +3365,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     }//GEN-LAST:event_HasilKeyPressed
 
     private void KetLaporKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KetLaporKeyPressed
-        Valid.pindah(evt,Lapor,Rencana);
+        Valid.pindah(evt,Lapor,MasalahKep);
     }//GEN-LAST:event_KetLaporKeyPressed
+
+    private void MasalahKepKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahKepKeyPressed
+        Valid.pindah2(evt,KetLapor,TCariMasalah);
+    }//GEN-LAST:event_MasalahKepKeyPressed
 
     private void MSAKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MSAKeyPressed
         Valid.pindah(evt,BJM,Hasil);
@@ -3430,6 +3505,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 System.out.println("Notif : "+e);
             }
             param.put("masalah",masalahkeperawatanigd);  
+            param.put("masalah_kep",Sequel.cariIsi("select masalah_keperawatan from md_penilaian_awal_keperawatan_igd_lanjutan where no_rawat=?",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()));
             try {
                 masalahkeperawatanigd="";
                 ps2=koneksi.prepareStatement(
@@ -3468,13 +3544,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"+
                         "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"+
                         "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,"+
-                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama "+
+                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama,ifnull(md_penilaian_awal_keperawatan_igd_lanjutan.masalah_keperawatan,'') as masalah_keperawatan "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join penilaian_awal_keperawatan_igd on reg_periksa.no_rawat=penilaian_awal_keperawatan_igd.no_rawat "+
                         "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
-                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik "+
+                        "left join md_penilaian_awal_keperawatan_igd_lanjutan on md_penilaian_awal_keperawatan_igd_lanjutan.no_rawat=penilaian_awal_keperawatan_igd.no_rawat where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }  
@@ -3931,6 +4008,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Label jLabel37;
     private widget.Label jLabel38;
     private widget.Label jLabel39;
+    private widget.Label jLabel40;
     private widget.Label jLabel50;
     private widget.Label jLabel51;
     private widget.Label jLabel52;
@@ -3975,6 +4053,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private javax.swing.JSeparator jSeparator10;
     private javax.swing.JSeparator jSeparator11;
     private javax.swing.JSeparator jSeparator12;
+    private javax.swing.JSeparator jSeparator13;
     private javax.swing.JSeparator jSeparator4;
     private javax.swing.JSeparator jSeparator6;
     private javax.swing.JSeparator jSeparator8;
@@ -3997,6 +4076,11 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
     private widget.Table tbObat;
     private widget.Table tbRencanaDetail;
     private widget.Table tbRencanaKeperawatan;
+    private widget.TextArea DetailMasalahKep;
+    private widget.TextArea MasalahKep;
+    private widget.ScrollPane ScrollDetailMasalahKep;
+    private widget.ScrollPane ScrollMasalahKep;
+    private javax.swing.JTabbedPane TabDetailMasalah;
     // End of variables declaration//GEN-END:variables
 
      private void tampil() {
@@ -4015,13 +4099,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"+
                         "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"+
                         "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,"+
-                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama "+
+                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama,ifnull(md_penilaian_awal_keperawatan_igd_lanjutan.masalah_keperawatan,'') as masalah_keperawatan "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join penilaian_awal_keperawatan_igd on reg_periksa.no_rawat=penilaian_awal_keperawatan_igd.no_rawat "+
                         "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
-                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where "+
+                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik "+
+                        "left join md_penilaian_awal_keperawatan_igd_lanjutan on md_penilaian_awal_keperawatan_igd_lanjutan.no_rawat=penilaian_awal_keperawatan_igd.no_rawat where "+
                         "penilaian_awal_keperawatan_igd.tanggal between ? and ? order by penilaian_awal_keperawatan_igd.tanggal");
             }else{
                 ps=koneksi.prepareStatement(
@@ -4036,13 +4121,14 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         "penilaian_awal_keperawatan_igd.nyeri,penilaian_awal_keperawatan_igd.provokes,penilaian_awal_keperawatan_igd.ket_provokes,penilaian_awal_keperawatan_igd.quality,penilaian_awal_keperawatan_igd.ket_quality,penilaian_awal_keperawatan_igd.lokasi,penilaian_awal_keperawatan_igd.menyebar,"+
                         "penilaian_awal_keperawatan_igd.skala_nyeri,penilaian_awal_keperawatan_igd.durasi,penilaian_awal_keperawatan_igd.nyeri_hilang,penilaian_awal_keperawatan_igd.ket_nyeri,penilaian_awal_keperawatan_igd.pada_dokter,penilaian_awal_keperawatan_igd.ket_dokter,"+
                         "penilaian_awal_keperawatan_igd.berjalan_a,penilaian_awal_keperawatan_igd.berjalan_b,penilaian_awal_keperawatan_igd.berjalan_c,penilaian_awal_keperawatan_igd.hasil,penilaian_awal_keperawatan_igd.lapor,penilaian_awal_keperawatan_igd.ket_lapor,"+
-                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama "+
+                        "penilaian_awal_keperawatan_igd.rencana,penilaian_awal_keperawatan_igd.nip,petugas.nama,ifnull(md_penilaian_awal_keperawatan_igd_lanjutan.masalah_keperawatan,'') as masalah_keperawatan "+
                         "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                         "inner join penilaian_awal_keperawatan_igd on reg_periksa.no_rawat=penilaian_awal_keperawatan_igd.no_rawat "+
                         "inner join petugas on penilaian_awal_keperawatan_igd.nip=petugas.nip "+
                         "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                         "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
-                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where "+
+                        "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik "+
+                        "left join md_penilaian_awal_keperawatan_igd_lanjutan on md_penilaian_awal_keperawatan_igd_lanjutan.no_rawat=penilaian_awal_keperawatan_igd.no_rawat where "+
                         "penilaian_awal_keperawatan_igd.tanggal between ? and ? and "+
                         "(reg_periksa.no_rawat like ? or pasien.no_rkm_medis like ? or pasien.nm_pasien like ? or "+
                         "penilaian_awal_keperawatan_igd.nip like ? or petugas.nama like ?) "+
@@ -4073,7 +4159,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         rs.getString("sebutkan"),rs.getString("hubungan"),rs.getString("stts_nikah"),rs.getString("tinggal_dengan"),rs.getString("ket_tinggal"),rs.getString("pekerjaan"),rs.getString("png_jawab"),rs.getString("budaya"),rs.getString("ket_budaya"),rs.getString("pnd"),rs.getString("pendidikan_pj"),rs.getString("ket_pendidikan_pj"),rs.getString("edukasi"),
                         rs.getString("ket_edukasi"),rs.getString("kemampuan"),rs.getString("aktifitas"),rs.getString("alat_bantu"),rs.getString("ket_bantu"),rs.getString("nyeri"),rs.getString("provokes"),rs.getString("ket_provokes"),rs.getString("quality"),rs.getString("ket_quality"),
                         rs.getString("lokasi"),rs.getString("menyebar"),rs.getString("skala_nyeri"),rs.getString("durasi"),rs.getString("nyeri_hilang"),rs.getString("ket_nyeri"),rs.getString("pada_dokter"),rs.getString("ket_dokter"),
-                        rs.getString("berjalan_a"),rs.getString("berjalan_b"),rs.getString("berjalan_c"),rs.getString("hasil"),rs.getString("lapor"),rs.getString("ket_lapor"),rs.getString("rencana"),rs.getString("nip"),rs.getString("nama")
+                        rs.getString("berjalan_a"),rs.getString("berjalan_b"),rs.getString("berjalan_c"),rs.getString("hasil"),rs.getString("lapor"),rs.getString("ket_lapor"),rs.getString("rencana"),rs.getString("nip"),rs.getString("nama"),rs.getString("masalah_keperawatan")
                     });
                 }
             } catch (Exception e) {
@@ -4161,8 +4247,12 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
         Lapor.setSelectedIndex(0);
         KetLapor.setText("");
         Rencana.setText("");
+        MasalahKep.setText("");
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
+        }
+        for (i = 0; i < tabModeRencana.getRowCount(); i++) {
+            tabModeRencana.setValueAt(false,i,0);
         }
         TabRawat.setSelectedIndex(0);
         Informasi.requestFocus();
@@ -4178,7 +4268,7 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             Bahasa.setText(tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
             CacatFisik.setText(tbObat.getValueAt(tbObat.getSelectedRow(),6).toString());
             TglLahir.setText(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()); 
-            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()); 
+            Informasi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString()); 
             KeluhanUtama.setText(tbObat.getValueAt(tbObat.getSelectedRow(),10).toString());
             RPD.setText(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());
             RPO.setText(tbObat.getValueAt(tbObat.getSelectedRow(),12).toString());
@@ -4276,6 +4366,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             } catch (Exception e) {
                 System.out.println("Notif : "+e);
             }
+            
+            MasalahKep.setText(tbObat.getValueAt(tbObat.getSelectedRow(),81).toString());
             
             try {
                 Valid.tabelKosong(tabModeRencana);
@@ -4599,6 +4691,8 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                 System.out.println("Notif : "+e);
             }
             
+            DetailMasalahKep.setText(tbObat.getValueAt(tbObat.getSelectedRow(),81).toString());
+            
             try {
                 Valid.tabelKosong(tabModeDetailRencana);
                 ps=koneksi.prepareStatement(
@@ -4651,6 +4745,11 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
                         Sequel.menyimpan2("penilaian_awal_keperawatan_igd_masalah","?,?",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()});
                     }
                 }
+                Sequel.meghapus("md_penilaian_awal_keperawatan_igd_lanjutan","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+                Sequel.meghapus("md_penilaian_awal_keperawatan_igd_lanjutan","no_rawat",TNoRw.getText());
+                if(!MasalahKep.getText().trim().equals("")){
+                    Sequel.menyimpan2("md_penilaian_awal_keperawatan_igd_lanjutan","?,?",2,new String[]{TNoRw.getText(),MasalahKep.getText()});
+                }
                 Sequel.meghapus("penilaian_awal_keperawatan_ralan_rencana_igd","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 for (i = 0; i < tbRencanaKeperawatan.getRowCount(); i++) {
                     if(tbRencanaKeperawatan.getValueAt(i,0).toString().equals("true")){
@@ -4672,8 +4771,10 @@ public final class RMPenilaianAwalKeperawatanIGD extends javax.swing.JDialog {
             TNoRM1.setText("");
             TPasien1.setText("");
             Sequel.meghapus("penilaian_awal_keperawatan_igd_masalah","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            Sequel.meghapus("md_penilaian_awal_keperawatan_igd_lanjutan","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             Sequel.meghapus("penilaian_awal_keperawatan_ralan_rencana_igd","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             Valid.tabelKosong(tabModeDetailMasalah);
+            DetailMasalahKep.setText("");
             Valid.tabelKosong(tabModeDetailRencana);
             ChkAccor.setSelected(false);
             isMenu();

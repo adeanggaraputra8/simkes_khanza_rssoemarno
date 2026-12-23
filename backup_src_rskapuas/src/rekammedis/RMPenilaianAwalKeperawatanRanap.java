@@ -68,7 +68,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         initComponents();
         
         tabMode=new DefaultTableModel(null,new Object[]{
-            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","NIP Pengkaji 1","Nama Pengkaji 1","NIP Pengkaji 2","Nama Pengkaji 2","Kode DPJP","Nama DPJP",
+            "No.Rawat","No.RM","Nama Pasien","Tgl.Lahir","J.K.","NIP Pengkaji","Nama Pengkaji","NIP Pengkaji 2","Nama Pengkaji 2","Kode DPJP","Nama DPJP",
             "Tgl.Asuhan","Macam Kasus","Anamnesis","Tiba Di Ruang Rawat","Cara Masuk","Riwayat Penyakit Saat Ini","Riwayat Penyakit Dahulu","Riwayat Penyakit Keluarga",
             "Riwayat Penggunaan Obat","Riwayat Pembedahan","Riwayat Dirawat Di RS","Alat Bantu Yang Dipakai","Dalam Keadaan Hamil/Sedang Menyusui","Riwayat Transfusi Darah",
             "Riwayat Alergi","Merokok","Batang/Hari","Alkohol","Gelas/Hari","Obat Tidur","Olah Raga","Kesadaran Mental","Keadaan Umum","GCS(E,V,M)","TD(mmHg)",
@@ -86,7 +86,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             "Skala Sydney 5","N.S. 5","Skala Sydney 6","N.S. 6","Skala Sydney 7","N.S. 7","Skala Sydney 8","N.S. 8","Skala Sydney 9","N.S. 9","Skala Sydney 10","N.S. 10",
             "Skala Sydney 11","N.S. 11","T.S.","1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?","Skor 1","2. Apakah asupan makan berkurang karena tidak nafsu makan ?",
             "Skor 2","Total Skor","Pasien dengan diagnosis khusus","Keterangan Diagnosa Khusus","Sudah dibaca dan diketahui oleh Dietisen","Jam Dibaca Dietisen",
-            "Rencana Keperawatan Lainnya"
+            "Rencana Keperawatan Lainnya","DP Usia Lanjut ≥ 65 Th","DP Tinggal Sendiri","DP Keterbatasan Fisik/Kognitif","DP Diagnosa Medis Kompleks","DP Perawatan Berkelanjutan Di Rumah","DP Obat Antikoagulan/Antiplatelet/NSAID","DP Mendapat ≥ 5 Jenis Obat","DP Readmisi ≥ 3x Dalam 6 Bulan","DP Perburukan Kesehatan","DP Masalah Finansial/Akses Faskes","DP Pasien Tidak Dikenal","Lanjut Form Perencanaan Pulang","Masalah Keperawatan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -96,7 +96,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 175; i++) {
+        for (i = 0; i < 188; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -109,13 +109,17 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }else if(i==4){
                 column.setPreferredWidth(25);
             }else if(i==5){
-                column.setPreferredWidth(85);
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==6){
-                column.setPreferredWidth(150);
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==7){
-                column.setPreferredWidth(85);
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==8){
-                column.setPreferredWidth(150);
+                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==9){
                 column.setPreferredWidth(90);
             }else if(i==10){
@@ -448,6 +452,32 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 column.setPreferredWidth(107);
             }else if(i==174){
                 column.setPreferredWidth(200);
+            }else if(i==175){
+                column.setPreferredWidth(150);
+            }else if(i==176){
+                column.setPreferredWidth(150);
+            }else if(i==177){
+                column.setPreferredWidth(150);
+            }else if(i==178){
+                column.setPreferredWidth(150);
+            }else if(i==179){
+                column.setPreferredWidth(150);
+            }else if(i==180){
+                column.setPreferredWidth(150);
+            }else if(i==181){
+                column.setPreferredWidth(150);
+            }else if(i==182){
+                column.setPreferredWidth(150);
+            }else if(i==183){
+                column.setPreferredWidth(150);
+            }else if(i==184){
+                column.setPreferredWidth(150);
+            }else if(i==185){
+                column.setPreferredWidth(150);
+            }else if(i==186){
+                column.setPreferredWidth(150);
+            }else if(i==187){
+                column.setPreferredWidth(200);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
@@ -519,6 +549,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         KeteranganDiagnosaKhususGizi.setDocument(new batasInput((byte)50).getKata(KeteranganDiagnosaKhususGizi));
         KeteranganDiketahuiDietisen.setDocument(new batasInput((byte)10).getKata(KeteranganDiketahuiDietisen));
         Rencana.setDocument(new batasInput((int)200).getKata(Rencana));
+        MasalahKeperawatan.setDocument(new batasInput((int)500).getKata(MasalahKeperawatan));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -615,7 +646,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         });
         
         tabModeMasalah=new DefaultTableModel(null,new Object[]{
-                "P","KODE","MASALAH KEPERAWATAN"
+                "P","KODE","DIAGNOSA KEPERAWATAN"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -646,7 +677,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==2){
-                column.setPreferredWidth(350);
+                column.setPreferredWidth(370);
             }
         }
         tbMasalahKeperawatan.setDefaultRenderer(Object.class, new WarnaTable());
@@ -683,13 +714,13 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 column.setMinWidth(0);
                 column.setMaxWidth(0);
             }else if(i==2){
-                column.setPreferredWidth(350);
+                column.setPreferredWidth(360);
             }
         }
         tbRencanaKeperawatan.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabModeDetailMasalah=new DefaultTableModel(null,new Object[]{
-                "Kode","Masalah Keperawatan"
+                "Kode","Diagnosa Keperawatan"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -734,6 +765,14 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         
         ChkAccor.setSelected(false);
         isMenu();
+        label14.setVisible(false);
+        KdPetugas.setVisible(false);
+        NmPetugas.setVisible(false);
+        BtnPetugas.setVisible(false);
+        label15.setVisible(false);
+        KdPetugas2.setVisible(false);
+        NmPetugas2.setVisible(false);
+        BtnPetugas2.setVisible(false);
     }
 
 
@@ -1203,6 +1242,37 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         jLabel279 = new widget.Label();
         KeteranganDiketahuiDietisen = new widget.TextBox();
         jSeparator12 = new javax.swing.JSeparator();
+        jLabel289 = new widget.Label();
+        jLabel290 = new widget.Label();
+        jLabel291 = new widget.Label();
+        DPUsiaLanjut = new widget.ComboBox();
+        jLabel292 = new widget.Label();
+        DPTinggalSendiri = new widget.ComboBox();
+        jLabel293 = new widget.Label();
+        DPKeterbatasanFisik = new widget.ComboBox();
+        jLabel294 = new widget.Label();
+        DPDiagnosaKompleks = new widget.ComboBox();
+        jLabel295 = new widget.Label();
+        DPPerawatanLanjutan = new widget.ComboBox();
+        jLabel296 = new widget.Label();
+        DPObatAntikoagulan = new widget.ComboBox();
+        jLabel297 = new widget.Label();
+        DPJumlahObat = new widget.ComboBox();
+        jLabel298 = new widget.Label();
+        DPReadmisi = new widget.ComboBox();
+        jLabel299 = new widget.Label();
+        DPPerburukan = new widget.ComboBox();
+        jLabel300 = new widget.Label();
+        DPFinansial = new widget.ComboBox();
+        jLabel301 = new widget.Label();
+        DPTidakDikenal = new widget.ComboBox();
+        jLabel302 = new widget.Label();
+        DPLanjut = new widget.TextBox();
+        jSeparator13 = new javax.swing.JSeparator();
+        jLabel303 = new widget.Label();
+        scrollPane7 = new widget.ScrollPane();
+        MasalahKeperawatan = new widget.TextArea();
+        jSeparator14 = new javax.swing.JSeparator();
         Scroll6 = new widget.ScrollPane();
         tbMasalahKeperawatan = new widget.Table();
         TabRencanaKeperawatan = new javax.swing.JTabbedPane();
@@ -1424,7 +1494,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 2723));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 3226));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -1449,7 +1519,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(TNoRM);
         TNoRM.setBounds(207, 10, 100, 23);
 
-        label14.setText("Pengkaji 1 :");
+        label14.setText("Pengkaji :");
         label14.setName("label14"); // NOI18N
         label14.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label14);
@@ -1464,13 +1534,13 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(KdPetugas);
-        KdPetugas.setBounds(74, 40, 100, 23);
+        KdPetugas.setBounds(74, 40, 110, 23);
 
         NmPetugas.setEditable(false);
         NmPetugas.setName("NmPetugas"); // NOI18N
         NmPetugas.setPreferredSize(new java.awt.Dimension(207, 23));
         FormInput.add(NmPetugas);
-        NmPetugas.setBounds(176, 40, 210, 23);
+        NmPetugas.setBounds(186, 40, 638, 23);
 
         BtnPetugas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); // NOI18N
         BtnPetugas.setMnemonic('2');
@@ -1488,7 +1558,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnPetugas);
-        BtnPetugas.setBounds(388, 40, 28, 23);
+        BtnPetugas.setBounds(826, 40, 28, 23);
 
         jLabel8.setText("Tgl.Lahir :");
         jLabel8.setName("jLabel8"); // NOI18N
@@ -4776,6 +4846,299 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         FormInput.add(jSeparator12);
         jSeparator12.setBounds(0, 2530, 880, 1);
 
+        jLabel289.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel289.setText("IX. PERENCANAAN PULANG (DISCHARGE PLANNING)");
+        jLabel289.setName("jLabel289"); // NOI18N
+        FormInput.add(jLabel289);
+        jLabel289.setBounds(10, 2530, 380, 23);
+
+        jLabel290.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel290.setText("Skrining awal kebutuhan Discharge Planning :");
+        jLabel290.setName("jLabel290"); // NOI18N
+        FormInput.add(jLabel290);
+        jLabel290.setBounds(44, 2550, 380, 23);
+
+        jLabel291.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel291.setText("1. Usia lanjut (≥ 65 tahun)");
+        jLabel291.setName("jLabel291"); // NOI18N
+        FormInput.add(jLabel291);
+        jLabel291.setBounds(64, 2570, 710, 23);
+
+        DPUsiaLanjut.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPUsiaLanjut.setName("DPUsiaLanjut"); // NOI18N
+        DPUsiaLanjut.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPUsiaLanjutItemStateChanged(evt);
+            }
+        });
+        DPUsiaLanjut.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPUsiaLanjutKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPUsiaLanjut);
+        DPUsiaLanjut.setBounds(784, 2570, 70, 23);
+
+        jLabel292.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel292.setText("2. Pasien yang tinggal sendiri");
+        jLabel292.setName("jLabel292"); // NOI18N
+        FormInput.add(jLabel292);
+        jLabel292.setBounds(64, 2600, 710, 23);
+
+        DPTinggalSendiri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPTinggalSendiri.setName("DPTinggalSendiri"); // NOI18N
+        DPTinggalSendiri.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPTinggalSendiriItemStateChanged(evt);
+            }
+        });
+        DPTinggalSendiri.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPTinggalSendiriKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPTinggalSendiri);
+        DPTinggalSendiri.setBounds(784, 2600, 70, 23);
+
+        jLabel293.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel293.setText("3. Keterbatasan fisik/kognitif (gangguan mobilitas, pendengaran, penglihatan, retardasi mental, demensia)");
+        jLabel293.setName("jLabel293"); // NOI18N
+        FormInput.add(jLabel293);
+        jLabel293.setBounds(64, 2630, 710, 23);
+
+        DPKeterbatasanFisik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPKeterbatasanFisik.setName("DPKeterbatasanFisik"); // NOI18N
+        DPKeterbatasanFisik.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPKeterbatasanFisikItemStateChanged(evt);
+            }
+        });
+        DPKeterbatasanFisik.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPKeterbatasanFisikKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPKeterbatasanFisik);
+        DPKeterbatasanFisik.setBounds(784, 2630, 70, 23);
+
+        jLabel294.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel294.setText("4. Diagnosa medis kompleks (CHF, ACS, DM, CKD, PPOK, gangguan katup jantung, pasca bedah jantung, dll)");
+        jLabel294.setName("jLabel294"); // NOI18N
+        FormInput.add(jLabel294);
+        jLabel294.setBounds(64, 2660, 710, 23);
+
+        DPDiagnosaKompleks.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPDiagnosaKompleks.setName("DPDiagnosaKompleks"); // NOI18N
+        DPDiagnosaKompleks.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPDiagnosaKompleksItemStateChanged(evt);
+            }
+        });
+        DPDiagnosaKompleks.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPDiagnosaKompleksKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPDiagnosaKompleks);
+        DPDiagnosaKompleks.setBounds(784, 2660, 70, 23);
+
+        jLabel295.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel295.setText("5. Perlu perawatan medis berkelanjutan di rumah (luka bakar, NGT, kateter, trakeostomi, oksigen)");
+        jLabel295.setName("jLabel295"); // NOI18N
+        FormInput.add(jLabel295);
+        jLabel295.setBounds(64, 2690, 710, 23);
+
+        DPPerawatanLanjutan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPPerawatanLanjutan.setName("DPPerawatanLanjutan"); // NOI18N
+        DPPerawatanLanjutan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPPerawatanLanjutanItemStateChanged(evt);
+            }
+        });
+        DPPerawatanLanjutan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPPerawatanLanjutanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPPerawatanLanjutan);
+        DPPerawatanLanjutan.setBounds(784, 2690, 70, 23);
+
+        jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel296.setText("6. Pasien dengan penggunaan obat antikoagulan, antiplatelet, NSAID");
+        jLabel296.setName("jLabel296"); // NOI18N
+        FormInput.add(jLabel296);
+        jLabel296.setBounds(64, 2720, 710, 23);
+
+        DPObatAntikoagulan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPObatAntikoagulan.setName("DPObatAntikoagulan"); // NOI18N
+        DPObatAntikoagulan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPObatAntikoagulanItemStateChanged(evt);
+            }
+        });
+        DPObatAntikoagulan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPObatAntikoagulanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPObatAntikoagulan);
+        DPObatAntikoagulan.setBounds(784, 2720, 70, 23);
+
+        jLabel297.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel297.setText("7. Pasien mendapat ≥ 5 jenis obat");
+        jLabel297.setName("jLabel297"); // NOI18N
+        FormInput.add(jLabel297);
+        jLabel297.setBounds(64, 2750, 710, 23);
+
+        DPJumlahObat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPJumlahObat.setName("DPJumlahObat"); // NOI18N
+        DPJumlahObat.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPJumlahObatItemStateChanged(evt);
+            }
+        });
+        DPJumlahObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPJumlahObatKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPJumlahObat);
+        DPJumlahObat.setBounds(784, 2750, 70, 23);
+
+        jLabel298.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel298.setText("8. Frekuensi readmisi ≥ 3 kali dalam 6 bulan terakhir");
+        jLabel298.setName("jLabel298"); // NOI18N
+        FormInput.add(jLabel298);
+        jLabel298.setBounds(64, 2780, 710, 23);
+
+        DPReadmisi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPReadmisi.setName("DPReadmisi"); // NOI18N
+        DPReadmisi.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPReadmisiItemStateChanged(evt);
+            }
+        });
+        DPReadmisi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPReadmisiKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPReadmisi);
+        DPReadmisi.setBounds(784, 2780, 70, 23);
+
+        jLabel299.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel299.setText("9. Pasien mengalami perburukan kesehatan selama perawatan");
+        jLabel299.setName("jLabel299"); // NOI18N
+        FormInput.add(jLabel299);
+        jLabel299.setBounds(64, 2810, 710, 23);
+
+        DPPerburukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPPerburukan.setName("DPPerburukan"); // NOI18N
+        DPPerburukan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPPerburukanItemStateChanged(evt);
+            }
+        });
+        DPPerburukan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPPerburukanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPPerburukan);
+        DPPerburukan.setBounds(784, 2810, 70, 23);
+
+        jLabel300.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel300.setText("10. Masalah finansial atau keterbatasan akses ke fasilitas kesehatan");
+        jLabel300.setName("jLabel300"); // NOI18N
+        FormInput.add(jLabel300);
+        jLabel300.setBounds(64, 2840, 710, 23);
+
+        DPFinansial.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPFinansial.setName("DPFinansial"); // NOI18N
+        DPFinansial.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPFinansialItemStateChanged(evt);
+            }
+        });
+        DPFinansial.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPFinansialKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPFinansial);
+        DPFinansial.setBounds(784, 2840, 70, 23);
+
+        jLabel301.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel301.setText("11. Pasien tidak dikenal atau tidak ada identitas");
+        jLabel301.setName("jLabel301"); // NOI18N
+        FormInput.add(jLabel301);
+        jLabel301.setBounds(64, 2870, 710, 23);
+
+        DPTidakDikenal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPTidakDikenal.setName("DPTidakDikenal"); // NOI18N
+        DPTidakDikenal.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPTidakDikenalItemStateChanged(evt);
+            }
+        });
+        DPTidakDikenal.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPTidakDikenalKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPTidakDikenal);
+        DPTidakDikenal.setBounds(784, 2870, 70, 23);
+
+        jLabel302.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel302.setText("Lanjutkan pengisian Form kebutuhan Perencanaan Pasien Pulang jika ada jawaban YA :");
+        jLabel302.setName("jLabel302"); // NOI18N
+        FormInput.add(jLabel302);
+        jLabel302.setBounds(44, 2900, 730, 23);
+
+        DPLanjut.setEditable(false);
+        DPLanjut.setText("Tidak");
+        DPLanjut.setFocusTraversalPolicyProvider(true);
+        DPLanjut.setName("DPLanjut"); // NOI18N
+        FormInput.add(DPLanjut);
+        DPLanjut.setBounds(784, 2900, 70, 23);
+
+        jSeparator13.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator13.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator13.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator13.setName("jSeparator13"); // NOI18N
+        FormInput.add(jSeparator13);
+        jSeparator13.setBounds(0, 2930, 880, 1);
+
+        jLabel303.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel303.setText("Masalah Keperawatan :");
+        jLabel303.setName("jLabel303"); // NOI18N
+        FormInput.add(jLabel303);
+        jLabel303.setBounds(10, 2940, 300, 23);
+
+        scrollPane7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane7.setName("scrollPane7"); // NOI18N
+
+        MasalahKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        MasalahKeperawatan.setColumns(20);
+        MasalahKeperawatan.setRows(5);
+        MasalahKeperawatan.setName("MasalahKeperawatan"); // NOI18N
+        MasalahKeperawatan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                MasalahKeperawatanKeyPressed(evt);
+            }
+        });
+        scrollPane7.setViewportView(MasalahKeperawatan);
+
+        FormInput.add(scrollPane7);
+        scrollPane7.setBounds(10, 2963, 844, 63);
+
+        jSeparator14.setBackground(new java.awt.Color(239, 244, 234));
+        jSeparator14.setForeground(new java.awt.Color(239, 244, 234));
+        jSeparator14.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
+        jSeparator14.setName("jSeparator14"); // NOI18N
+        FormInput.add(jSeparator14);
+        jSeparator14.setBounds(0, 3033, 880, 1);
+
         Scroll6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 253)));
         Scroll6.setName("Scroll6"); // NOI18N
         Scroll6.setOpaque(true);
@@ -4797,7 +5160,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         Scroll6.setViewportView(tbMasalahKeperawatan);
 
         FormInput.add(Scroll6);
-        Scroll6.setBounds(10, 2540, 400, 143);
+        Scroll6.setBounds(10, 3068, 415, 118);
 
         TabRencanaKeperawatan.setBackground(new java.awt.Color(255, 255, 254));
         TabRencanaKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
@@ -4837,7 +5200,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         TabRencanaKeperawatan.addTab("Rencana Keperawatan Lainnya", scrollPane5);
 
         FormInput.add(TabRencanaKeperawatan);
-        TabRencanaKeperawatan.setBounds(433, 2540, 420, 143);
+        TabRencanaKeperawatan.setBounds(439, 3043, 415, 143);
 
         BtnTambahMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahMasalah.setMnemonic('3');
@@ -4850,7 +5213,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahMasalah);
-        BtnTambahMasalah.setBounds(363, 2690, 28, 23);
+        BtnTambahMasalah.setBounds(397, 3193, 28, 23);
 
         BtnAllMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllMasalah.setMnemonic('2');
@@ -4868,7 +5231,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllMasalah);
-        BtnAllMasalah.setBounds(331, 2690, 28, 23);
+        BtnAllMasalah.setBounds(365, 3193, 28, 23);
 
         BtnCariMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariMasalah.setMnemonic('1');
@@ -4886,7 +5249,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariMasalah);
-        BtnCariMasalah.setBounds(299, 2690, 28, 23);
+        BtnCariMasalah.setBounds(333, 3193, 28, 23);
 
         TCariMasalah.setToolTipText("Alt+C");
         TCariMasalah.setName("TCariMasalah"); // NOI18N
@@ -4897,7 +5260,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariMasalah);
-        TCariMasalah.setBounds(80, 2690, 215, 23);
+        TCariMasalah.setBounds(74, 3193, 255, 23);
 
         BtnTambahRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahRencana.setMnemonic('3');
@@ -4910,7 +5273,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnTambahRencana);
-        BtnTambahRencana.setBounds(806, 2690, 28, 23);
+        BtnTambahRencana.setBounds(826, 3193, 28, 23);
 
         BtnAllRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllRencana.setMnemonic('2');
@@ -4928,7 +5291,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnAllRencana);
-        BtnAllRencana.setBounds(774, 2690, 28, 23);
+        BtnAllRencana.setBounds(794, 3193, 28, 23);
 
         BtnCariRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariRencana.setMnemonic('1');
@@ -4946,13 +5309,13 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(BtnCariRencana);
-        BtnCariRencana.setBounds(742, 2690, 28, 23);
+        BtnCariRencana.setBounds(762, 3193, 28, 23);
 
         label13.setText("Key Word :");
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label13);
-        label13.setBounds(439, 2690, 60, 23);
+        label13.setBounds(439, 3193, 60, 23);
 
         TCariRencana.setToolTipText("Alt+C");
         TCariRencana.setName("TCariRencana"); // NOI18N
@@ -4963,13 +5326,13 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             }
         });
         FormInput.add(TCariRencana);
-        TCariRencana.setBounds(503, 2690, 235, 23);
+        TCariRencana.setBounds(503, 3193, 255, 23);
 
         label12.setText("Key Word :");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label12);
-        label12.setBounds(16, 2690, 60, 23);
+        label12.setBounds(10, 3193, 60, 23);
 
         jLabel280.setText(":");
         jLabel280.setName("jLabel280"); // NOI18N
@@ -5242,9 +5605,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         if(TNoRM.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Nama Pasien");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas,"Pengkaji 1");
-        }else if(KdPetugas2.getText().trim().equals("")||NmPetugas2.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas2,"Pegkaji 2");
+            Valid.textKosong(BtnPetugas,"Pengkaji");
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(RPS.getText().trim().equals("")){
@@ -5275,8 +5636,11 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                     SkalaSydney3.getSelectedItem().toString(),NilaiSydney3.getText(),SkalaSydney4.getSelectedItem().toString(),NilaiSydney4.getText(),SkalaSydney5.getSelectedItem().toString(),NilaiSydney5.getText(),SkalaSydney6.getSelectedItem().toString(),NilaiSydney6.getText(), 
                     SkalaSydney7.getSelectedItem().toString(),NilaiSydney7.getText(),SkalaSydney8.getSelectedItem().toString(),NilaiSydney8.getText(),SkalaSydney9.getSelectedItem().toString(),NilaiSydney9.getText(),SkalaSydney10.getSelectedItem().toString(),NilaiSydney10.getText(), 
                     SkalaSydney11.getSelectedItem().toString(),NilaiSydney11.getText(),NilaiSydneyTotal.getText(),SkalaGizi1.getSelectedItem().toString(),NilaiGizi1.getText(),SkalaGizi2.getSelectedItem().toString(),NilaiGizi2.getText(),NilaiGiziTotal.getText(),DiagnosaKhususGizi.getSelectedItem().toString(),
-                    KeteranganDiagnosaKhususGizi.getText(),DiketahuiDietisen.getSelectedItem().toString(),KeteranganDiketahuiDietisen.getText(),Rencana.getText(),KdPetugas.getText(),KdPetugas2.getText(),KdDPJP.getText()
+                    KeteranganDiagnosaKhususGizi.getText(),DiketahuiDietisen.getSelectedItem().toString(),KeteranganDiketahuiDietisen.getText(),Rencana.getText(),KdPetugas.getText(),"-",KdDPJP.getText()
                 })==true){
+                    Sequel.menyimpan2("md_penilaian_awal_keperawatan_ranap_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?,?,?",14,new String[]{
+                        TNoRw.getText(),DPUsiaLanjut.getSelectedItem().toString(),DPTinggalSendiri.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPTidakDikenal.getSelectedItem().toString(),DPLanjut.getText(),MasalahKeperawatan.getText()
+                    });
                     for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                         if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
                             Sequel.menyimpan2("penilaian_awal_keperawatan_ranap_masalah","?,?",2,new String[]{TNoRw.getText(),tbMasalahKeperawatan.getValueAt(i,1).toString()});
@@ -5341,9 +5705,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         if(TNoRM.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Nama Pasien");
         }else if(KdPetugas.getText().trim().equals("")||NmPetugas.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas,"Pengkaji 1");
-        }else if(KdPetugas2.getText().trim().equals("")||NmPetugas2.getText().trim().equals("")){
-            Valid.textKosong(BtnPetugas2,"Pegkaji 2");
+            Valid.textKosong(BtnPetugas,"Pengkaji");
         }else if(KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")){
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(RPS.getText().trim().equals("")){
@@ -5463,12 +5825,18 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                     "penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,penilaian_awal_keperawatan_ranap.skrining_gizi1,penilaian_awal_keperawatan_ranap.nilai_gizi1,penilaian_awal_keperawatan_ranap.skrining_gizi2,"+
                     "penilaian_awal_keperawatan_ranap.nilai_gizi2,penilaian_awal_keperawatan_ranap.nilai_total_gizi,penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
                     "penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,penilaian_awal_keperawatan_ranap.rencana,penilaian_awal_keperawatan_ranap.nip1,"+
-                    "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter,"+
+                    "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_usia_lanjut,'Tidak') as dp_usia_lanjut,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tinggal_sendiri,'Tidak') as dp_tinggal_sendiri,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_keterbatasan_fisik_kognitif,'Tidak') as dp_keterbatasan_fisik_kognitif,"+
+                    "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_diagnosa_medis_kompleks,'Tidak') as dp_diagnosa_medis_kompleks,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perawatan_berkelanjutan,'Tidak') as dp_perawatan_berkelanjutan,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_obat_antikoagulan,'Tidak') as dp_obat_antikoagulan,"+
+                    "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_jumlah_obat,'Tidak') as dp_jumlah_obat,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_frekuensi_readmisi,'Tidak') as dp_frekuensi_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perburukan_kesehatan,'Tidak') as dp_perburukan_kesehatan,"+
+                    "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_masalah_finansial,'Tidak') as dp_masalah_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tidak_dikenal,'Tidak') as dp_tidak_dikenal,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_lanjut_perencanaan_pulang,'Tidak') as dp_lanjut_perencanaan_pulang,"+
+                    "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.masalah_keperawatan,'') as masalah_keperawatan,"+
+                    "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,ifnull(pengkaji2.nama,'-') as pengkaji2,dokter.nm_dokter,"+
                     "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pekerjaan,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa "+
                     "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                     "inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
+                    "left join md_penilaian_awal_keperawatan_ranap_lanjutan on md_penilaian_awal_keperawatan_ranap_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
                     "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap.nip1=pengkaji1.nip "+
-                    "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
+                    "left join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
                     "inner join dokter on penilaian_awal_keperawatan_ranap.kd_dokter=dokter.kd_dokter "+
                     "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                     "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where "+
@@ -5501,8 +5869,8 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Lahir</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='25px'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji 1</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji 1</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji 2</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji 2</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode DPJP</td>"+
@@ -5671,6 +6039,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah dibaca dan diketahui oleh Dietisen</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jam Dibaca Dietisen</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Rencana Keperawatan Lainnya</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Usia Lanjut ≥ 65 Th</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Tinggal Sendiri</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Keterbatasan Fisik/Kognitif</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Diagnosa Medis Kompleks</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Perawatan Berkelanjutan Di Rumah</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Obat Antikoagulan/Antiplatelet/NSAID</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Mendapat ≥ 5 Jenis Obat</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Readmisi ≥ 3x Dalam 6 Bulan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Perburukan Kesehatan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Masalah Finansial/Akses Faskes</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Pasien Tidak Dikenal</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Lanjut Form Perencanaan Pulang</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Masalah Keperawatan</td>"+
                                     "</tr>"
                                 );
                                 while(rs.next()){
@@ -5851,6 +6232,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                             "<td valign='top'>"+rs.getString("skrining_gizi_diketahui_dietisen")+"</td>"+
                                             "<td valign='top'>"+rs.getString("skrining_gizi_jam_diketahui_dietisen")+"</td>"+
                                             "<td valign='top'>"+rs.getString("rencana")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_usia_lanjut")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_tinggal_sendiri")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_keterbatasan_fisik_kognitif")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_diagnosa_medis_kompleks")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_perawatan_berkelanjutan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_obat_antikoagulan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_jumlah_obat")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_frekuensi_readmisi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_perburukan_kesehatan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_masalah_finansial")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_tidak_dikenal")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_lanjut_perencanaan_pulang")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("masalah_keperawatan")+"</td>"+
                                         "</tr>"
                                     );
                                 }
@@ -5878,8 +6272,8 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pasien</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Tgl.Lahir</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center' width='25px'>J.K.</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji 1</td>"+
-                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji 1</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>NIP Pengkaji 2</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Nama Pengkaji 2</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Kode DPJP</td>"+
@@ -6048,6 +6442,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Sudah dibaca dan diketahui oleh Dietisen</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Jam Dibaca Dietisen</td>"+
                                         "<td valign='middle' bgcolor='#FFFAFA' align='center'>Rencana Keperawatan Lainnya</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Usia Lanjut ≥ 65 Th</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Tinggal Sendiri</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Keterbatasan Fisik/Kognitif</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Diagnosa Medis Kompleks</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Perawatan Berkelanjutan Di Rumah</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Obat Antikoagulan/Antiplatelet/NSAID</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Mendapat ≥ 5 Jenis Obat</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Readmisi ≥ 3x Dalam 6 Bulan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Perburukan Kesehatan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Masalah Finansial/Akses Faskes</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>DP Pasien Tidak Dikenal</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Lanjut Form Perencanaan Pulang</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAFA' align='center'>Masalah Keperawatan</td>"+
                                     "</tr>"
                                 );
                                 while(rs.next()){
@@ -6228,6 +6635,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                                             "<td valign='top'>"+rs.getString("skrining_gizi_diketahui_dietisen")+"</td>"+
                                             "<td valign='top'>"+rs.getString("skrining_gizi_jam_diketahui_dietisen")+"</td>"+
                                             "<td valign='top'>"+rs.getString("rencana")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_usia_lanjut")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_tinggal_sendiri")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_keterbatasan_fisik_kognitif")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_diagnosa_medis_kompleks")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_perawatan_berkelanjutan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_obat_antikoagulan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_jumlah_obat")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_frekuensi_readmisi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_perburukan_kesehatan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_masalah_finansial")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_tidak_dikenal")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("dp_lanjut_perencanaan_pulang")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("masalah_keperawatan")+"</td>"+
                                         "</tr>"
                                     );
                                 }
@@ -6249,11 +6669,11 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                         case "Laporan 3 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
-                                    "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP Pengkaji 1\";\"Nama Pengkaji 1\";\"NIP Pengkaji 2\";\"Nama Pengkaji 2\";\"Kode DPJP\";\"Nama DPJP\";\"Tgl.Asuhan\";\"Macam Kasus\";\"Anamnesis\";\"Tiba Di Ruang Rawat\";\"Cara Masuk\";\"Riwayat Penyakit Saat Ini\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penyakit Keluarga\";\"Riwayat Penggunaan Obat\";\"Riwayat Pembedahan\";\"Riwayat Dirawat Di RS\";\"Alat Bantu Yang Dipakai\";\"Dalam Keadaan Hamil/Sedang Menyusui\";\"Riwayat Transfusi Darah\";\"Riwayat Alergi\";\"Merokok\";\"Batang/Hari\";\"Alkohol\";\"Gelas/Hari\";\"Obat Tidur\";\"Olah Raga\";\"Kesadaran Mental\";\"Keadaan Umum\";\"GCS(E,V,M)\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"RR(x/menit)\";\"Suhu(°C)\";\"SpO2(%)\";\"BB(Kg)\";\"TB(cm)\";\"Kepala\";\"Wajah\";\"Leher\";\"Kejang\";\"Sensorik\";\"Pulsasi\";\"Sirkulasi\";\"Denyut Nadi\";\"Retraksi\";\"Pola Nafas\";\"Suara Nafas\";\"Batuk & Sekresi\";\"Volume\";\"Jenis Pernafasaan\";\"Irama\";\"Mulut\";\"Lidah\";\"Gigi\";\"Tenggorokan\";\"Abdomen\";\"Peistatik Usus\";\"Anus\";\"Sensorik\";\"Penglihatan\";\"Alat Bantu Penglihatan\";\"Motorik\";\"Pendengaran\";\"Bicara\";\"Otot\";\"Kulit\";\"Warna Kulit\";\"Turgor\";\"Resiko Decubitas\";\"Oedema\";\"Pergerakan Sendi\";\"Kekuatan Otot\";\"Fraktur\";\"Nyeri Sendi\";\"Frekuensi BAB\";\"x/\";\"Konsistensi BAB\";\"Warna BAB\";\"Frekuensi BAK\";\"x/\";\"Warna BAK\";\"Lain-lain BAK\";\"Mandi\";\"Makan/Minum\";\"Berpakaian\";\"Eliminasi\";\"Berpindah\";\"Porsi Makan\";\"Frekuensi Makan\";\"Jenis Makanan\";\"Lama Tidur\";\"Gangguan Tidur\";\"a. Aktifitas Sehari-hari\";\"b. Berjalan\";\"c. Aktifitas\";\"d. Alat Ambulasi\";\"e. Ekstremitas Atas\";\"f. Ekstremitas Bawah\";\"g. Kemampuan Menggenggam\";\"h. Kemampuan Koordinasi\";\"i. Kesimpulan Gangguan Fungsi\";\"a. Kondisi Psikologis\";\"b. Adakah Perilaku\";\"c. Gangguan Jiwa di Masa Lalu\";\"d. Hubungan Pasien\";\"e. Agama\";\"f. Tinggal Dengan\";\"g. Pekerjaan\";\"h. Pembayaran\";\"i. Nilai-nilai Kepercayaan\";\"j. Bahasa Sehari-hari\";\"k. Pendidikan Pasien\";\"l. Pendidikan P.J.\";\"m. Edukasi Diberikan Kepada\";\"Nyeri\";\"Penyebab Nyeri\";\"Kualitas Nyeri\";\"Lokasi Nyeri\";\"Nyeri Menyebar\";\"Skala Nyeri\";\"Waktu / Durasi\";\"Nyeri Hilang Bila\";\"Diberitahukan Pada Dokter\";\"Skala Morse 1\";\"N.M. 1\";\"Skala Morse 2\";\"N.M. 2\";\"Skala Morse 3\";\"N.M. 3\";\"Skala Morse 4\";\"N.M. 4\";\"Skala Morse 5\";\"N.M. 5\";\"Skala Morse 6\";\"N.M. 6\";\"T.M.\";\"Skala Sydney 1\";\"N.S. 1\";\"Skala Sydney 2\";\"N.S. 2\";\"Skala Sydney 3\";\"N.S. 3\";\"Skala Sydney 4\";\"N.S. 4\";\"Skala Sydney 5\";\"N.S. 5\";\"Skala Sydney 6\";\"N.S. 6\";\"Skala Sydney 7\";\"N.S. 7\";\"Skala Sydney 8\";\"N.S. 8\";\"Skala Sydney 9\";\"N.S. 9\";\"Skala Sydney 10\";\"N.S. 10\";\"Skala Sydney 11\";\"N.S. 11\";\"T.S.\";\"1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?\";\"Skor 1\";\"2. Apakah asupan makan berkurang karena tidak nafsu makan ?\";\"Skor 2\";\"Total Skor\";\"Pasien dengan diagnosis khusus\";\"Keterangan Diagnosa Khusus\";\"Sudah dibaca dan diketahui oleh Dietisen\";\"Jam Dibaca Dietisen\";\"Rencana Keperawatan Lainnya\"\n"
+                                    "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"NIP Pengkaji\";\"Nama Pengkaji\";\"NIP Pengkaji 2\";\"Nama Pengkaji 2\";\"Kode DPJP\";\"Nama DPJP\";\"Tgl.Asuhan\";\"Macam Kasus\";\"Anamnesis\";\"Tiba Di Ruang Rawat\";\"Cara Masuk\";\"Riwayat Penyakit Saat Ini\";\"Riwayat Penyakit Dahulu\";\"Riwayat Penyakit Keluarga\";\"Riwayat Penggunaan Obat\";\"Riwayat Pembedahan\";\"Riwayat Dirawat Di RS\";\"Alat Bantu Yang Dipakai\";\"Dalam Keadaan Hamil/Sedang Menyusui\";\"Riwayat Transfusi Darah\";\"Riwayat Alergi\";\"Merokok\";\"Batang/Hari\";\"Alkohol\";\"Gelas/Hari\";\"Obat Tidur\";\"Olah Raga\";\"Kesadaran Mental\";\"Keadaan Umum\";\"GCS(E,V,M)\";\"TD(mmHg)\";\"Nadi(x/menit)\";\"RR(x/menit)\";\"Suhu(°C)\";\"SpO2(%)\";\"BB(Kg)\";\"TB(cm)\";\"Kepala\";\"Wajah\";\"Leher\";\"Kejang\";\"Sensorik\";\"Pulsasi\";\"Sirkulasi\";\"Denyut Nadi\";\"Retraksi\";\"Pola Nafas\";\"Suara Nafas\";\"Batuk & Sekresi\";\"Volume\";\"Jenis Pernafasaan\";\"Irama\";\"Mulut\";\"Lidah\";\"Gigi\";\"Tenggorokan\";\"Abdomen\";\"Peistatik Usus\";\"Anus\";\"Sensorik\";\"Penglihatan\";\"Alat Bantu Penglihatan\";\"Motorik\";\"Pendengaran\";\"Bicara\";\"Otot\";\"Kulit\";\"Warna Kulit\";\"Turgor\";\"Resiko Decubitas\";\"Oedema\";\"Pergerakan Sendi\";\"Kekuatan Otot\";\"Fraktur\";\"Nyeri Sendi\";\"Frekuensi BAB\";\"x/\";\"Konsistensi BAB\";\"Warna BAB\";\"Frekuensi BAK\";\"x/\";\"Warna BAK\";\"Lain-lain BAK\";\"Mandi\";\"Makan/Minum\";\"Berpakaian\";\"Eliminasi\";\"Berpindah\";\"Porsi Makan\";\"Frekuensi Makan\";\"Jenis Makanan\";\"Lama Tidur\";\"Gangguan Tidur\";\"a. Aktifitas Sehari-hari\";\"b. Berjalan\";\"c. Aktifitas\";\"d. Alat Ambulasi\";\"e. Ekstremitas Atas\";\"f. Ekstremitas Bawah\";\"g. Kemampuan Menggenggam\";\"h. Kemampuan Koordinasi\";\"i. Kesimpulan Gangguan Fungsi\";\"a. Kondisi Psikologis\";\"b. Adakah Perilaku\";\"c. Gangguan Jiwa di Masa Lalu\";\"d. Hubungan Pasien\";\"e. Agama\";\"f. Tinggal Dengan\";\"g. Pekerjaan\";\"h. Pembayaran\";\"i. Nilai-nilai Kepercayaan\";\"j. Bahasa Sehari-hari\";\"k. Pendidikan Pasien\";\"l. Pendidikan P.J.\";\"m. Edukasi Diberikan Kepada\";\"Nyeri\";\"Penyebab Nyeri\";\"Kualitas Nyeri\";\"Lokasi Nyeri\";\"Nyeri Menyebar\";\"Skala Nyeri\";\"Waktu / Durasi\";\"Nyeri Hilang Bila\";\"Diberitahukan Pada Dokter\";\"Skala Morse 1\";\"N.M. 1\";\"Skala Morse 2\";\"N.M. 2\";\"Skala Morse 3\";\"N.M. 3\";\"Skala Morse 4\";\"N.M. 4\";\"Skala Morse 5\";\"N.M. 5\";\"Skala Morse 6\";\"N.M. 6\";\"T.M.\";\"Skala Sydney 1\";\"N.S. 1\";\"Skala Sydney 2\";\"N.S. 2\";\"Skala Sydney 3\";\"N.S. 3\";\"Skala Sydney 4\";\"N.S. 4\";\"Skala Sydney 5\";\"N.S. 5\";\"Skala Sydney 6\";\"N.S. 6\";\"Skala Sydney 7\";\"N.S. 7\";\"Skala Sydney 8\";\"N.S. 8\";\"Skala Sydney 9\";\"N.S. 9\";\"Skala Sydney 10\";\"N.S. 10\";\"Skala Sydney 11\";\"N.S. 11\";\"T.S.\";\"1. Apakah ada penurunan BB yang tidak diinginkan selama 6 bulan terakhir ?\";\"Skor 1\";\"2. Apakah asupan makan berkurang karena tidak nafsu makan ?\";\"Skor 2\";\"Total Skor\";\"Pasien dengan diagnosis khusus\";\"Keterangan Diagnosa Khusus\";\"Sudah dibaca dan diketahui oleh Dietisen\";\"Jam Dibaca Dietisen\";\"Rencana Keperawatan Lainnya\";\"DP Usia Lanjut ≥ 65 Th\";\"DP Tinggal Sendiri\";\"DP Keterbatasan Fisik/Kognitif\";\"DP Diagnosa Medis Kompleks\";\"DP Perawatan Berkelanjutan Di Rumah\";\"DP Obat Antikoagulan/Antiplatelet/NSAID\";\"DP Mendapat ≥ 5 Jenis Obat\";\"DP Readmisi ≥ 3x Dalam 6 Bulan\";\"DP Perburukan Kesehatan\";\"DP Masalah Finansial/Akses Faskes\";\"DP Pasien Tidak Dikenal\";\"Lanjut Form Perencanaan Pulang\";\"Masalah Keperawatan\"\n"
                                 ); 
                                 while(rs.next()){
                                     htmlContent.append(
-                                        "\""+rs.getString("no_rawat")+"\";\""+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("nip1")+"\";\""+rs.getString("pengkaji1")+"\";\""+rs.getString("nip2")+"\";\""+rs.getString("pengkaji2")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("tanggal")+"\";\""+rs.getString("kasus_trauma")+"\";\""+rs.getString("informasi")+", "+rs.getString("ket_informasi")+"\";\""+rs.getString("tiba_diruang_rawat")+"\";\""+rs.getString("cara_masuk")+"\";\""+rs.getString("rps")+"\";\""+rs.getString("rpd")+"\";\""+rs.getString("rpk")+"\";\""+rs.getString("rpo")+"\";\""+rs.getString("riwayat_pembedahan")+"\";\""+rs.getString("riwayat_dirawat_dirs")+"\";\""+rs.getString("alat_bantu_dipakai")+"\";\""+rs.getString("riwayat_kehamilan")+", "+rs.getString("riwayat_kehamilan_perkiraan")+"\";\""+rs.getString("riwayat_tranfusi")+"\";\""+rs.getString("riwayat_alergi")+"\";\""+rs.getString("riwayat_merokok")+"\";\""+rs.getString("riwayat_merokok_jumlah")+"\";\""+rs.getString("riwayat_alkohol")+"\";\""+rs.getString("riwayat_alkohol_jumlah")+"\";\""+rs.getString("riwayat_narkoba")+"\";\""+rs.getString("riwayat_olahraga")+"\";\""+rs.getString("pemeriksaan_mental")+"\";\""+rs.getString("pemeriksaan_keadaan_umum")+"\";\""+rs.getString("pemeriksaan_gcs")+"\";\""+rs.getString("pemeriksaan_td")+"\";\""+rs.getString("pemeriksaan_nadi")+"\";\""+rs.getString("pemeriksaan_rr")+"\";\""+rs.getString("pemeriksaan_suhu")+"\";\""+rs.getString("pemeriksaan_spo2")+"\";\""+rs.getString("pemeriksaan_bb")+"\";\""+rs.getString("pemeriksaan_tb")+"\";\""+rs.getString("pemeriksaan_susunan_kepala")+", "+rs.getString("pemeriksaan_susunan_kepala_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_wajah")+", "+rs.getString("pemeriksaan_susunan_wajah_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_leher")+"\";\""+rs.getString("pemeriksaan_susunan_kejang")+", "+rs.getString("pemeriksaan_susunan_kejang_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_sensorik")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_pulsasi")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_sirkulasi")+", "+rs.getString("pemeriksaan_kardiovaskuler_sirkulasi_keterangan")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_denyut_nadi")+"\";\""+rs.getString("pemeriksaan_respirasi_retraksi")+"\";\""+rs.getString("pemeriksaan_respirasi_pola_nafas")+"\";\""+rs.getString("pemeriksaan_respirasi_suara_nafas")+"\";\""+rs.getString("pemeriksaan_respirasi_batuk")+"\";\""+rs.getString("pemeriksaan_respirasi_volume_pernafasan")+"\";\""+rs.getString("pemeriksaan_respirasi_jenis_pernafasan")+", "+rs.getString("pemeriksaan_respirasi_jenis_pernafasan_keterangan")+"\";\""+rs.getString("pemeriksaan_respirasi_irama_nafas")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_mulut")+", "+rs.getString("pemeriksaan_gastrointestinal_mulut_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_lidah")+", "+rs.getString("pemeriksaan_gastrointestinal_lidah_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_gigi")+", "+rs.getString("pemeriksaan_gastrointestinal_gigi_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_tenggorokan")+", "+rs.getString("pemeriksaan_gastrointestinal_tenggorokan_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_abdomen")+", "+rs.getString("pemeriksaan_gastrointestinal_abdomen_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_peistatik_usus")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_anus")+"\";\""+rs.getString("pemeriksaan_neurologi_sensorik")+"\";\""+rs.getString("pemeriksaan_neurologi_pengelihatan")+", "+rs.getString("pemeriksaan_neurologi_pengelihatan_keterangan")+"\";\""+rs.getString("pemeriksaan_neurologi_alat_bantu_penglihatan")+"\";\""+rs.getString("pemeriksaan_neurologi_motorik")+"\";\""+rs.getString("pemeriksaan_neurologi_pendengaran")+"\";\""+rs.getString("pemeriksaan_neurologi_bicara")+", "+rs.getString("pemeriksaan_neurologi_bicara_keterangan")+"\";\""+rs.getString("pemeriksaan_neurologi_kekuatan_otot")+"\";\""+rs.getString("pemeriksaan_integument_kulit")+"\";\""+rs.getString("pemeriksaan_integument_warnakulit")+"\";\""+rs.getString("pemeriksaan_integument_turgor")+"\";\""+rs.getString("pemeriksaan_integument_dekubitas")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_oedema")+", "+rs.getString("pemeriksaan_muskuloskletal_oedema_keterangan")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_pergerakan_sendi")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_kekauatan_otot")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_fraktur")+", "+rs.getString("pemeriksaan_muskuloskletal_fraktur_keterangan")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_nyeri_sendi")+", "+rs.getString("pemeriksaan_muskuloskletal_nyeri_sendi_keterangan")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_frekuensi_jumlah")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_frekuensi_durasi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_konsistensi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_warna")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_frekuensi_jumlah")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_frekuensi_durasi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_warna")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_lainlain")+"\";\""+rs.getString("pola_aktifitas_mandi")+"\";\""+rs.getString("pola_aktifitas_makanminum")+"\";\""+rs.getString("pola_aktifitas_berpakaian")+"\";\""+rs.getString("pola_aktifitas_eliminasi")+"\";\""+rs.getString("pola_aktifitas_berpindah")+"\";\""+rs.getString("pola_nutrisi_porsi_makan")+"\";\""+rs.getString("pola_nutrisi_frekuesi_makan")+"\";\""+rs.getString("pola_nutrisi_jenis_makanan")+"\";\""+rs.getString("pola_tidur_lama_tidur")+"\";\""+rs.getString("pola_tidur_gangguan")+"\";\""+rs.getString("pengkajian_fungsi_kemampuan_sehari")+"\";\""+rs.getString("pengkajian_fungsi_berjalan")+", "+rs.getString("pengkajian_fungsi_berjalan_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_aktifitas")+"\";\""+rs.getString("pengkajian_fungsi_ambulasi")+"\";\""+rs.getString("pengkajian_fungsi_ekstrimitas_atas")+", "+rs.getString("pengkajian_fungsi_ekstrimitas_atas_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_ekstrimitas_bawah")+", "+rs.getString("pengkajian_fungsi_ekstrimitas_bawah_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_menggenggam")+", "+rs.getString("pengkajian_fungsi_menggenggam_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_koordinasi")+", "+rs.getString("pengkajian_fungsi_koordinasi_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_kesimpulan")+"\";\""+rs.getString("riwayat_psiko_kondisi_psiko")+"\";\""+rs.getString("riwayat_psiko_perilaku")+", "+rs.getString("riwayat_psiko_perilaku_keterangan")+"\";\""+rs.getString("riwayat_psiko_gangguan_jiwa")+"\";\""+rs.getString("riwayat_psiko_hubungan_keluarga")+"\";\""+rs.getString("agama")+"\";\""+rs.getString("riwayat_psiko_tinggal")+", "+rs.getString("riwayat_psiko_tinggal_keterangan")+"\";\""+rs.getString("pekerjaan")+"\";\""+rs.getString("png_jawab")+"\";\""+rs.getString("riwayat_psiko_nilai_kepercayaan")+", "+rs.getString("riwayat_psiko_nilai_kepercayaan_keterangan")+"\";\""+rs.getString("nama_bahasa")+"\";\""+rs.getString("pnd")+"\";\""+rs.getString("riwayat_psiko_pendidikan_pj")+"\";\""+rs.getString("riwayat_psiko_edukasi_diberikan")+", "+rs.getString("riwayat_psiko_edukasi_diberikan_keterangan")+"\";\""+rs.getString("penilaian_nyeri")+"\";\""+rs.getString("penilaian_nyeri_penyebab")+", "+rs.getString("penilaian_nyeri_ket_penyebab")+"\";\""+rs.getString("penilaian_nyeri_kualitas")+", "+rs.getString("penilaian_nyeri_ket_kualitas")+"\";\""+rs.getString("penilaian_nyeri_lokasi")+"\";\""+rs.getString("penilaian_nyeri_menyebar")+"\";\""+rs.getString("penilaian_nyeri_skala")+"\";\""+rs.getString("penilaian_nyeri_waktu")+"\";\""+rs.getString("penilaian_nyeri_hilang")+", "+rs.getString("penilaian_nyeri_ket_hilang")+"\";\""+rs.getString("penilaian_nyeri_diberitahukan_dokter")+", "+rs.getString("penilaian_nyeri_jam_diberitahukan_dokter")+"\";\""+rs.getString("penilaian_jatuhmorse_skala1")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai1")+"\";\""+rs.getString("penilaian_jatuhmorse_skala2")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai2")+"\";\""+rs.getString("penilaian_jatuhmorse_skala3")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai3")+"\";\""+rs.getString("penilaian_jatuhmorse_skala4")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai4")+"\";\""+rs.getString("penilaian_jatuhmorse_skala5")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai5")+"\";\""+rs.getString("penilaian_jatuhmorse_skala6")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai6")+"\";\""+rs.getString("penilaian_jatuhmorse_totalnilai")+"\";\""+rs.getString("penilaian_jatuhsydney_skala1")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai1")+"\";\""+rs.getString("penilaian_jatuhsydney_skala2")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai2")+"\";\""+rs.getString("penilaian_jatuhsydney_skala3")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai3")+"\";\""+rs.getString("penilaian_jatuhsydney_skala4")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai4")+"\";\""+rs.getString("penilaian_jatuhsydney_skala5")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai5")+"\";\""+rs.getString("penilaian_jatuhsydney_skala6")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai6")+"\";\""+rs.getString("penilaian_jatuhsydney_skala7")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai7")+"\";\""+rs.getString("penilaian_jatuhsydney_skala8")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai8")+"\";\""+rs.getString("penilaian_jatuhsydney_skala9")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai9")+"\";\""+rs.getString("penilaian_jatuhsydney_skala10")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai10")+"\";\""+rs.getString("penilaian_jatuhsydney_skala11")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai11")+"\";\""+rs.getString("penilaian_jatuhsydney_totalnilai")+"\";\""+rs.getString("skrining_gizi1")+"\";\""+rs.getString("nilai_gizi1")+"\";\""+rs.getString("skrining_gizi2")+"\";\""+rs.getString("nilai_gizi2")+"\";\""+rs.getString("nilai_total_gizi")+"\";\""+rs.getString("skrining_gizi_diagnosa_khusus")+"\";\""+rs.getString("skrining_gizi_ket_diagnosa_khusus")+"\";\""+rs.getString("skrining_gizi_diketahui_dietisen")+"\";\""+rs.getString("skrining_gizi_jam_diketahui_dietisen")+"\";\""+rs.getString("rencana")+"\"\n"
+                                        "\""+rs.getString("no_rawat")+"\";\""+rs.getString("no_rkm_medis")+"\";\""+rs.getString("nm_pasien")+"\";\""+rs.getString("tgl_lahir")+"\";\""+rs.getString("jk")+"\";\""+rs.getString("nip1")+"\";\""+rs.getString("pengkaji1")+"\";\""+rs.getString("nip2")+"\";\""+rs.getString("pengkaji2")+"\";\""+rs.getString("kd_dokter")+"\";\""+rs.getString("nm_dokter")+"\";\""+rs.getString("tanggal")+"\";\""+rs.getString("kasus_trauma")+"\";\""+rs.getString("informasi")+", "+rs.getString("ket_informasi")+"\";\""+rs.getString("tiba_diruang_rawat")+"\";\""+rs.getString("cara_masuk")+"\";\""+rs.getString("rps")+"\";\""+rs.getString("rpd")+"\";\""+rs.getString("rpk")+"\";\""+rs.getString("rpo")+"\";\""+rs.getString("riwayat_pembedahan")+"\";\""+rs.getString("riwayat_dirawat_dirs")+"\";\""+rs.getString("alat_bantu_dipakai")+"\";\""+rs.getString("riwayat_kehamilan")+", "+rs.getString("riwayat_kehamilan_perkiraan")+"\";\""+rs.getString("riwayat_tranfusi")+"\";\""+rs.getString("riwayat_alergi")+"\";\""+rs.getString("riwayat_merokok")+"\";\""+rs.getString("riwayat_merokok_jumlah")+"\";\""+rs.getString("riwayat_alkohol")+"\";\""+rs.getString("riwayat_alkohol_jumlah")+"\";\""+rs.getString("riwayat_narkoba")+"\";\""+rs.getString("riwayat_olahraga")+"\";\""+rs.getString("pemeriksaan_mental")+"\";\""+rs.getString("pemeriksaan_keadaan_umum")+"\";\""+rs.getString("pemeriksaan_gcs")+"\";\""+rs.getString("pemeriksaan_td")+"\";\""+rs.getString("pemeriksaan_nadi")+"\";\""+rs.getString("pemeriksaan_rr")+"\";\""+rs.getString("pemeriksaan_suhu")+"\";\""+rs.getString("pemeriksaan_spo2")+"\";\""+rs.getString("pemeriksaan_bb")+"\";\""+rs.getString("pemeriksaan_tb")+"\";\""+rs.getString("pemeriksaan_susunan_kepala")+", "+rs.getString("pemeriksaan_susunan_kepala_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_wajah")+", "+rs.getString("pemeriksaan_susunan_wajah_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_leher")+"\";\""+rs.getString("pemeriksaan_susunan_kejang")+", "+rs.getString("pemeriksaan_susunan_kejang_keterangan")+"\";\""+rs.getString("pemeriksaan_susunan_sensorik")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_pulsasi")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_sirkulasi")+", "+rs.getString("pemeriksaan_kardiovaskuler_sirkulasi_keterangan")+"\";\""+rs.getString("pemeriksaan_kardiovaskuler_denyut_nadi")+"\";\""+rs.getString("pemeriksaan_respirasi_retraksi")+"\";\""+rs.getString("pemeriksaan_respirasi_pola_nafas")+"\";\""+rs.getString("pemeriksaan_respirasi_suara_nafas")+"\";\""+rs.getString("pemeriksaan_respirasi_batuk")+"\";\""+rs.getString("pemeriksaan_respirasi_volume_pernafasan")+"\";\""+rs.getString("pemeriksaan_respirasi_jenis_pernafasan")+", "+rs.getString("pemeriksaan_respirasi_jenis_pernafasan_keterangan")+"\";\""+rs.getString("pemeriksaan_respirasi_irama_nafas")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_mulut")+", "+rs.getString("pemeriksaan_gastrointestinal_mulut_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_lidah")+", "+rs.getString("pemeriksaan_gastrointestinal_lidah_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_gigi")+", "+rs.getString("pemeriksaan_gastrointestinal_gigi_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_tenggorokan")+", "+rs.getString("pemeriksaan_gastrointestinal_tenggorokan_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_abdomen")+", "+rs.getString("pemeriksaan_gastrointestinal_abdomen_keterangan")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_peistatik_usus")+"\";\""+rs.getString("pemeriksaan_gastrointestinal_anus")+"\";\""+rs.getString("pemeriksaan_neurologi_sensorik")+"\";\""+rs.getString("pemeriksaan_neurologi_pengelihatan")+", "+rs.getString("pemeriksaan_neurologi_pengelihatan_keterangan")+"\";\""+rs.getString("pemeriksaan_neurologi_alat_bantu_penglihatan")+"\";\""+rs.getString("pemeriksaan_neurologi_motorik")+"\";\""+rs.getString("pemeriksaan_neurologi_pendengaran")+"\";\""+rs.getString("pemeriksaan_neurologi_bicara")+", "+rs.getString("pemeriksaan_neurologi_bicara_keterangan")+"\";\""+rs.getString("pemeriksaan_neurologi_kekuatan_otot")+"\";\""+rs.getString("pemeriksaan_integument_kulit")+"\";\""+rs.getString("pemeriksaan_integument_warnakulit")+"\";\""+rs.getString("pemeriksaan_integument_turgor")+"\";\""+rs.getString("pemeriksaan_integument_dekubitas")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_oedema")+", "+rs.getString("pemeriksaan_muskuloskletal_oedema_keterangan")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_pergerakan_sendi")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_kekauatan_otot")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_fraktur")+", "+rs.getString("pemeriksaan_muskuloskletal_fraktur_keterangan")+"\";\""+rs.getString("pemeriksaan_muskuloskletal_nyeri_sendi")+", "+rs.getString("pemeriksaan_muskuloskletal_nyeri_sendi_keterangan")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_frekuensi_jumlah")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_frekuensi_durasi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_konsistensi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bab_warna")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_frekuensi_jumlah")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_frekuensi_durasi")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_warna")+"\";\""+rs.getString("pemeriksaan_eliminasi_bak_lainlain")+"\";\""+rs.getString("pola_aktifitas_mandi")+"\";\""+rs.getString("pola_aktifitas_makanminum")+"\";\""+rs.getString("pola_aktifitas_berpakaian")+"\";\""+rs.getString("pola_aktifitas_eliminasi")+"\";\""+rs.getString("pola_aktifitas_berpindah")+"\";\""+rs.getString("pola_nutrisi_porsi_makan")+"\";\""+rs.getString("pola_nutrisi_frekuesi_makan")+"\";\""+rs.getString("pola_nutrisi_jenis_makanan")+"\";\""+rs.getString("pola_tidur_lama_tidur")+"\";\""+rs.getString("pola_tidur_gangguan")+"\";\""+rs.getString("pengkajian_fungsi_kemampuan_sehari")+"\";\""+rs.getString("pengkajian_fungsi_berjalan")+", "+rs.getString("pengkajian_fungsi_berjalan_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_aktifitas")+"\";\""+rs.getString("pengkajian_fungsi_ambulasi")+"\";\""+rs.getString("pengkajian_fungsi_ekstrimitas_atas")+", "+rs.getString("pengkajian_fungsi_ekstrimitas_atas_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_ekstrimitas_bawah")+", "+rs.getString("pengkajian_fungsi_ekstrimitas_bawah_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_menggenggam")+", "+rs.getString("pengkajian_fungsi_menggenggam_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_koordinasi")+", "+rs.getString("pengkajian_fungsi_koordinasi_keterangan")+"\";\""+rs.getString("pengkajian_fungsi_kesimpulan")+"\";\""+rs.getString("riwayat_psiko_kondisi_psiko")+"\";\""+rs.getString("riwayat_psiko_perilaku")+", "+rs.getString("riwayat_psiko_perilaku_keterangan")+"\";\""+rs.getString("riwayat_psiko_gangguan_jiwa")+"\";\""+rs.getString("riwayat_psiko_hubungan_keluarga")+"\";\""+rs.getString("agama")+"\";\""+rs.getString("riwayat_psiko_tinggal")+", "+rs.getString("riwayat_psiko_tinggal_keterangan")+"\";\""+rs.getString("pekerjaan")+"\";\""+rs.getString("png_jawab")+"\";\""+rs.getString("riwayat_psiko_nilai_kepercayaan")+", "+rs.getString("riwayat_psiko_nilai_kepercayaan_keterangan")+"\";\""+rs.getString("nama_bahasa")+"\";\""+rs.getString("pnd")+"\";\""+rs.getString("riwayat_psiko_pendidikan_pj")+"\";\""+rs.getString("riwayat_psiko_edukasi_diberikan")+", "+rs.getString("riwayat_psiko_edukasi_diberikan_keterangan")+"\";\""+rs.getString("penilaian_nyeri")+"\";\""+rs.getString("penilaian_nyeri_penyebab")+", "+rs.getString("penilaian_nyeri_ket_penyebab")+"\";\""+rs.getString("penilaian_nyeri_kualitas")+", "+rs.getString("penilaian_nyeri_ket_kualitas")+"\";\""+rs.getString("penilaian_nyeri_lokasi")+"\";\""+rs.getString("penilaian_nyeri_menyebar")+"\";\""+rs.getString("penilaian_nyeri_skala")+"\";\""+rs.getString("penilaian_nyeri_waktu")+"\";\""+rs.getString("penilaian_nyeri_hilang")+", "+rs.getString("penilaian_nyeri_ket_hilang")+"\";\""+rs.getString("penilaian_nyeri_diberitahukan_dokter")+", "+rs.getString("penilaian_nyeri_jam_diberitahukan_dokter")+"\";\""+rs.getString("penilaian_jatuhmorse_skala1")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai1")+"\";\""+rs.getString("penilaian_jatuhmorse_skala2")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai2")+"\";\""+rs.getString("penilaian_jatuhmorse_skala3")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai3")+"\";\""+rs.getString("penilaian_jatuhmorse_skala4")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai4")+"\";\""+rs.getString("penilaian_jatuhmorse_skala5")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai5")+"\";\""+rs.getString("penilaian_jatuhmorse_skala6")+"\";\""+rs.getString("penilaian_jatuhmorse_nilai6")+"\";\""+rs.getString("penilaian_jatuhmorse_totalnilai")+"\";\""+rs.getString("penilaian_jatuhsydney_skala1")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai1")+"\";\""+rs.getString("penilaian_jatuhsydney_skala2")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai2")+"\";\""+rs.getString("penilaian_jatuhsydney_skala3")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai3")+"\";\""+rs.getString("penilaian_jatuhsydney_skala4")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai4")+"\";\""+rs.getString("penilaian_jatuhsydney_skala5")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai5")+"\";\""+rs.getString("penilaian_jatuhsydney_skala6")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai6")+"\";\""+rs.getString("penilaian_jatuhsydney_skala7")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai7")+"\";\""+rs.getString("penilaian_jatuhsydney_skala8")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai8")+"\";\""+rs.getString("penilaian_jatuhsydney_skala9")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai9")+"\";\""+rs.getString("penilaian_jatuhsydney_skala10")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai10")+"\";\""+rs.getString("penilaian_jatuhsydney_skala11")+"\";\""+rs.getString("penilaian_jatuhsydney_nilai11")+"\";\""+rs.getString("penilaian_jatuhsydney_totalnilai")+"\";\""+rs.getString("skrining_gizi1")+"\";\""+rs.getString("nilai_gizi1")+"\";\""+rs.getString("skrining_gizi2")+"\";\""+rs.getString("nilai_gizi2")+"\";\""+rs.getString("nilai_total_gizi")+"\";\""+rs.getString("skrining_gizi_diagnosa_khusus")+"\";\""+rs.getString("skrining_gizi_ket_diagnosa_khusus")+"\";\""+rs.getString("skrining_gizi_diketahui_dietisen")+"\";\""+rs.getString("skrining_gizi_jam_diketahui_dietisen")+"\";\""+rs.getString("rencana")+"\";\""+rs.getString("dp_usia_lanjut")+"\";\""+rs.getString("dp_tinggal_sendiri")+"\";\""+rs.getString("dp_keterbatasan_fisik_kognitif")+"\";\""+rs.getString("dp_diagnosa_medis_kompleks")+"\";\""+rs.getString("dp_perawatan_berkelanjutan")+"\";\""+rs.getString("dp_obat_antikoagulan")+"\";\""+rs.getString("dp_jumlah_obat")+"\";\""+rs.getString("dp_frekuensi_readmisi")+"\";\""+rs.getString("dp_perburukan_kesehatan")+"\";\""+rs.getString("dp_masalah_finansial")+"\";\""+rs.getString("dp_tidak_dikenal")+"\";\""+rs.getString("dp_lanjut_perencanaan_pulang")+"\";\""+rs.getString("masalah_keperawatan")+"\"\n"
                                     );
                                 }
                                 f = new File("RMPenilaianAwalKeperawatanRanap.csv");            
@@ -6333,8 +6753,12 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 getMasalah();
             } catch (java.lang.NullPointerException e) {
             }
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
-                TabRawat.setSelectedIndex(0);
+            if(evt.getClickCount()==2){
+                try {
+                    getData();
+                    TabRawat.setSelectedIndex(0);
+                } catch (java.lang.NullPointerException e) {
+                }
             }
         }
 }//GEN-LAST:event_tbObatMouseClicked
@@ -6508,12 +6932,18 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 "penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,penilaian_awal_keperawatan_ranap.skrining_gizi1,penilaian_awal_keperawatan_ranap.nilai_gizi1,penilaian_awal_keperawatan_ranap.skrining_gizi2,"+
                 "penilaian_awal_keperawatan_ranap.nilai_gizi2,penilaian_awal_keperawatan_ranap.nilai_total_gizi,penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
                 "penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,penilaian_awal_keperawatan_ranap.rencana,penilaian_awal_keperawatan_ranap.nip1,"+
-                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_usia_lanjut,'Tidak') as dp_usia_lanjut,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tinggal_sendiri,'Tidak') as dp_tinggal_sendiri,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_keterbatasan_fisik_kognitif,'Tidak') as dp_keterbatasan_fisik_kognitif,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_diagnosa_medis_kompleks,'Tidak') as dp_diagnosa_medis_kompleks,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perawatan_berkelanjutan,'Tidak') as dp_perawatan_berkelanjutan,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_obat_antikoagulan,'Tidak') as dp_obat_antikoagulan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_jumlah_obat,'Tidak') as dp_jumlah_obat,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_frekuensi_readmisi,'Tidak') as dp_frekuensi_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perburukan_kesehatan,'Tidak') as dp_perburukan_kesehatan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_masalah_finansial,'Tidak') as dp_masalah_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tidak_dikenal,'Tidak') as dp_tidak_dikenal,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_lanjut_perencanaan_pulang,'Tidak') as dp_lanjut_perencanaan_pulang,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.masalah_keperawatan,'') as masalah_keperawatan,"+
+                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,ifnull(pengkaji2.nama,'-') as pengkaji2,dokter.nm_dokter,"+
                 "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pekerjaan,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
+                "left join md_penilaian_awal_keperawatan_ranap_lanjutan on md_penilaian_awal_keperawatan_ranap_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
                 "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap.nip1=pengkaji1.nip "+
-                "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
+                "left join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
                 "inner join dokter on penilaian_awal_keperawatan_ranap.kd_dokter=dokter.kd_dokter "+
                 "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                 "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
@@ -6576,12 +7006,18 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 "penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,penilaian_awal_keperawatan_ranap.skrining_gizi1,penilaian_awal_keperawatan_ranap.nilai_gizi1,penilaian_awal_keperawatan_ranap.skrining_gizi2,"+
                 "penilaian_awal_keperawatan_ranap.nilai_gizi2,penilaian_awal_keperawatan_ranap.nilai_total_gizi,penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
                 "penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,penilaian_awal_keperawatan_ranap.rencana,penilaian_awal_keperawatan_ranap.nip1,"+
-                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_usia_lanjut,'Tidak') as dp_usia_lanjut,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tinggal_sendiri,'Tidak') as dp_tinggal_sendiri,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_keterbatasan_fisik_kognitif,'Tidak') as dp_keterbatasan_fisik_kognitif,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_diagnosa_medis_kompleks,'Tidak') as dp_diagnosa_medis_kompleks,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perawatan_berkelanjutan,'Tidak') as dp_perawatan_berkelanjutan,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_obat_antikoagulan,'Tidak') as dp_obat_antikoagulan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_jumlah_obat,'Tidak') as dp_jumlah_obat,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_frekuensi_readmisi,'Tidak') as dp_frekuensi_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perburukan_kesehatan,'Tidak') as dp_perburukan_kesehatan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_masalah_finansial,'Tidak') as dp_masalah_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tidak_dikenal,'Tidak') as dp_tidak_dikenal,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_lanjut_perencanaan_pulang,'Tidak') as dp_lanjut_perencanaan_pulang,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.masalah_keperawatan,'') as masalah_keperawatan,"+
+                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,ifnull(pengkaji2.nama,'-') as pengkaji2,dokter.nm_dokter,"+
                 "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pekerjaan,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
+                "left join md_penilaian_awal_keperawatan_ranap_lanjutan on md_penilaian_awal_keperawatan_ranap_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
                 "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap.nip1=pengkaji1.nip "+
-                "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
+                "left join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
                 "inner join dokter on penilaian_awal_keperawatan_ranap.kd_dokter=dokter.kd_dokter "+
                 "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                 "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
@@ -7495,8 +7931,100 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         Valid.pindah(evt,KeteranganDiagnosaKhususGizi,KeteranganDiketahuiDietisen);
     }//GEN-LAST:event_DiketahuiDietisenKeyPressed
 
+    private void DPUsiaLanjutKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPUsiaLanjutKeyPressed
+        Valid.pindah(evt,KeteranganDiketahuiDietisen,DPTinggalSendiri);
+    }//GEN-LAST:event_DPUsiaLanjutKeyPressed
+
+    private void DPUsiaLanjutItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPUsiaLanjutItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPUsiaLanjutItemStateChanged
+
+    private void DPTinggalSendiriKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPTinggalSendiriKeyPressed
+        Valid.pindah(evt,DPUsiaLanjut,DPKeterbatasanFisik);
+    }//GEN-LAST:event_DPTinggalSendiriKeyPressed
+
+    private void DPTinggalSendiriItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPTinggalSendiriItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPTinggalSendiriItemStateChanged
+
+    private void DPKeterbatasanFisikKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPKeterbatasanFisikKeyPressed
+        Valid.pindah(evt,DPTinggalSendiri,DPDiagnosaKompleks);
+    }//GEN-LAST:event_DPKeterbatasanFisikKeyPressed
+
+    private void DPKeterbatasanFisikItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPKeterbatasanFisikItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPKeterbatasanFisikItemStateChanged
+
+    private void DPDiagnosaKompleksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPDiagnosaKompleksKeyPressed
+        Valid.pindah(evt,DPKeterbatasanFisik,DPPerawatanLanjutan);
+    }//GEN-LAST:event_DPDiagnosaKompleksKeyPressed
+
+    private void DPDiagnosaKompleksItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPDiagnosaKompleksItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPDiagnosaKompleksItemStateChanged
+
+    private void DPPerawatanLanjutanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPPerawatanLanjutanKeyPressed
+        Valid.pindah(evt,DPDiagnosaKompleks,DPObatAntikoagulan);
+    }//GEN-LAST:event_DPPerawatanLanjutanKeyPressed
+
+    private void DPPerawatanLanjutanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPPerawatanLanjutanItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPPerawatanLanjutanItemStateChanged
+
+    private void DPObatAntikoagulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPObatAntikoagulanKeyPressed
+        Valid.pindah(evt,DPPerawatanLanjutan,DPJumlahObat);
+    }//GEN-LAST:event_DPObatAntikoagulanKeyPressed
+
+    private void DPObatAntikoagulanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPObatAntikoagulanItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPObatAntikoagulanItemStateChanged
+
+    private void DPJumlahObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPJumlahObatKeyPressed
+        Valid.pindah(evt,DPObatAntikoagulan,DPReadmisi);
+    }//GEN-LAST:event_DPJumlahObatKeyPressed
+
+    private void DPJumlahObatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPJumlahObatItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPJumlahObatItemStateChanged
+
+    private void DPReadmisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPReadmisiKeyPressed
+        Valid.pindah(evt,DPJumlahObat,DPPerburukan);
+    }//GEN-LAST:event_DPReadmisiKeyPressed
+
+    private void DPReadmisiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPReadmisiItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPReadmisiItemStateChanged
+
+    private void DPPerburukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPPerburukanKeyPressed
+        Valid.pindah(evt,DPReadmisi,DPFinansial);
+    }//GEN-LAST:event_DPPerburukanKeyPressed
+
+    private void DPPerburukanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPPerburukanItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPPerburukanItemStateChanged
+
+    private void DPFinansialKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPFinansialKeyPressed
+        Valid.pindah(evt,DPPerburukan,DPTidakDikenal);
+    }//GEN-LAST:event_DPFinansialKeyPressed
+
+    private void DPFinansialItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPFinansialItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPFinansialItemStateChanged
+
+    private void DPTidakDikenalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPTidakDikenalKeyPressed
+        Valid.pindah(evt,DPFinansial,MasalahKeperawatan);
+    }//GEN-LAST:event_DPTidakDikenalKeyPressed
+
+    private void DPTidakDikenalItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPTidakDikenalItemStateChanged
+        isLanjutPerencanaanPulang();
+    }//GEN-LAST:event_DPTidakDikenalItemStateChanged
+
+    private void MasalahKeperawatanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_MasalahKeperawatanKeyPressed
+        Valid.pindah2(evt,DPTidakDikenal,TCariMasalah);
+    }//GEN-LAST:event_MasalahKeperawatanKeyPressed
+
     private void KeteranganDiketahuiDietisenKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_KeteranganDiketahuiDietisenKeyPressed
-        Valid.pindah(evt,DiketahuiDietisen,TCariMasalah);
+        Valid.pindah(evt,DiketahuiDietisen,DPUsiaLanjut);
     }//GEN-LAST:event_KeteranganDiketahuiDietisenKeyPressed
 
     private void tbMasalahKeperawatanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbMasalahKeperawatanMouseClicked
@@ -7575,7 +8103,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         }else if((evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN)||(evt.getKeyCode()==KeyEvent.VK_TAB)){
             Rencana.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            KeteranganDiketahuiDietisen.requestFocus();
+            MasalahKeperawatan.requestFocus();
         }
     }//GEN-LAST:event_TCariMasalahKeyPressed
 
@@ -8155,6 +8683,37 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
     private widget.Table tbObat;
     private widget.Table tbRencanaDetail;
     private widget.Table tbRencanaKeperawatan;
+    private widget.ComboBox DPUsiaLanjut;
+    private widget.ComboBox DPTinggalSendiri;
+    private widget.ComboBox DPKeterbatasanFisik;
+    private widget.ComboBox DPDiagnosaKompleks;
+    private widget.ComboBox DPPerawatanLanjutan;
+    private widget.ComboBox DPObatAntikoagulan;
+    private widget.ComboBox DPJumlahObat;
+    private widget.ComboBox DPReadmisi;
+    private widget.ComboBox DPPerburukan;
+    private widget.ComboBox DPFinansial;
+    private widget.ComboBox DPTidakDikenal;
+    private widget.TextBox DPLanjut;
+    private widget.TextArea MasalahKeperawatan;
+    private widget.Label jLabel289;
+    private widget.Label jLabel290;
+    private widget.Label jLabel291;
+    private widget.Label jLabel292;
+    private widget.Label jLabel293;
+    private widget.Label jLabel294;
+    private widget.Label jLabel295;
+    private widget.Label jLabel296;
+    private widget.Label jLabel297;
+    private widget.Label jLabel298;
+    private widget.Label jLabel299;
+    private widget.Label jLabel300;
+    private widget.Label jLabel301;
+    private widget.Label jLabel302;
+    private widget.Label jLabel303;
+    private javax.swing.JSeparator jSeparator13;
+    private javax.swing.JSeparator jSeparator14;
+    private widget.ScrollPane scrollPane7;
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
@@ -8218,12 +8777,18 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 "penilaian_awal_keperawatan_ranap.penilaian_jatuhsydney_totalnilai,penilaian_awal_keperawatan_ranap.skrining_gizi1,penilaian_awal_keperawatan_ranap.nilai_gizi1,penilaian_awal_keperawatan_ranap.skrining_gizi2,"+
                 "penilaian_awal_keperawatan_ranap.nilai_gizi2,penilaian_awal_keperawatan_ranap.nilai_total_gizi,penilaian_awal_keperawatan_ranap.skrining_gizi_diagnosa_khusus,penilaian_awal_keperawatan_ranap.skrining_gizi_ket_diagnosa_khusus,"+
                 "penilaian_awal_keperawatan_ranap.skrining_gizi_diketahui_dietisen,penilaian_awal_keperawatan_ranap.skrining_gizi_jam_diketahui_dietisen,penilaian_awal_keperawatan_ranap.rencana,penilaian_awal_keperawatan_ranap.nip1,"+
-                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_usia_lanjut,'Tidak') as dp_usia_lanjut,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tinggal_sendiri,'Tidak') as dp_tinggal_sendiri,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_keterbatasan_fisik_kognitif,'Tidak') as dp_keterbatasan_fisik_kognitif,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_diagnosa_medis_kompleks,'Tidak') as dp_diagnosa_medis_kompleks,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perawatan_berkelanjutan,'Tidak') as dp_perawatan_berkelanjutan,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_obat_antikoagulan,'Tidak') as dp_obat_antikoagulan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_jumlah_obat,'Tidak') as dp_jumlah_obat,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_frekuensi_readmisi,'Tidak') as dp_frekuensi_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_perburukan_kesehatan,'Tidak') as dp_perburukan_kesehatan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_masalah_finansial,'Tidak') as dp_masalah_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_tidak_dikenal,'Tidak') as dp_tidak_dikenal,ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.dp_lanjut_perencanaan_pulang,'Tidak') as dp_lanjut_perencanaan_pulang,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_lanjutan.masalah_keperawatan,'') as masalah_keperawatan,"+
+                "penilaian_awal_keperawatan_ranap.nip2,penilaian_awal_keperawatan_ranap.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,ifnull(pengkaji2.nama,'-') as pengkaji2,dokter.nm_dokter,"+
                 "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pekerjaan,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_awal_keperawatan_ranap on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
+                "left join md_penilaian_awal_keperawatan_ranap_lanjutan on md_penilaian_awal_keperawatan_ranap_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap.no_rawat "+
                 "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap.nip1=pengkaji1.nip "+
-                "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
+                "left join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap.nip2=pengkaji2.nip "+
                 "inner join dokter on penilaian_awal_keperawatan_ranap.kd_dokter=dokter.kd_dokter "+
                 "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
                 "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj where "+
@@ -8290,7 +8855,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                         rs.getString("penilaian_jatuhsydney_skala10"),rs.getString("penilaian_jatuhsydney_nilai10"),rs.getString("penilaian_jatuhsydney_skala11"),rs.getString("penilaian_jatuhsydney_nilai11"),
                         rs.getString("penilaian_jatuhsydney_totalnilai"),rs.getString("skrining_gizi1"),rs.getString("nilai_gizi1"),rs.getString("skrining_gizi2"),rs.getString("nilai_gizi2"),rs.getString("nilai_total_gizi"),
                         rs.getString("skrining_gizi_diagnosa_khusus"),rs.getString("skrining_gizi_ket_diagnosa_khusus"),rs.getString("skrining_gizi_diketahui_dietisen"),rs.getString("skrining_gizi_jam_diketahui_dietisen"),
-                        rs.getString("rencana")
+                        rs.getString("rencana"),rs.getString("dp_usia_lanjut"),rs.getString("dp_tinggal_sendiri"),rs.getString("dp_keterbatasan_fisik_kognitif"),rs.getString("dp_diagnosa_medis_kompleks"),rs.getString("dp_perawatan_berkelanjutan"),rs.getString("dp_obat_antikoagulan"),rs.getString("dp_jumlah_obat"),rs.getString("dp_frekuensi_readmisi"),rs.getString("dp_perburukan_kesehatan"),rs.getString("dp_masalah_finansial"),rs.getString("dp_tidak_dikenal"),rs.getString("dp_lanjut_perencanaan_pulang"),rs.getString("masalah_keperawatan")
                     });
                 }
             } catch (Exception e) {
@@ -8501,6 +9066,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         KeteranganDiagnosaKhususGizi.setText("");
         DiketahuiDietisen.setSelectedIndex(0);
         KeteranganDiketahuiDietisen.setText("");
+        DPUsiaLanjut.setSelectedIndex(0);
+        DPTinggalSendiri.setSelectedIndex(0);
+        DPKeterbatasanFisik.setSelectedIndex(0);
+        DPDiagnosaKompleks.setSelectedIndex(0);
+        DPPerawatanLanjutan.setSelectedIndex(0);
+        DPObatAntikoagulan.setSelectedIndex(0);
+        DPJumlahObat.setSelectedIndex(0);
+        DPReadmisi.setSelectedIndex(0);
+        DPPerburukan.setSelectedIndex(0);
+        DPFinansial.setSelectedIndex(0);
+        DPTidakDikenal.setSelectedIndex(0);
+        DPLanjut.setText("Tidak");
+        MasalahKeperawatan.setText("");
         Rencana.setText("");
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
@@ -8924,6 +9502,19 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
             DiketahuiDietisen.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),172).toString());
             KeteranganDiketahuiDietisen.setText(tbObat.getValueAt(tbObat.getSelectedRow(),173).toString());
             Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),174).toString());
+            DPUsiaLanjut.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),175).toString());
+            DPTinggalSendiri.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),176).toString());
+            DPKeterbatasanFisik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),177).toString());
+            DPDiagnosaKompleks.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),178).toString());
+            DPPerawatanLanjutan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),179).toString());
+            DPObatAntikoagulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),180).toString());
+            DPJumlahObat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),181).toString());
+            DPReadmisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),182).toString());
+            DPPerburukan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),183).toString());
+            DPFinansial.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),184).toString());
+            DPTidakDikenal.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),185).toString());
+            DPLanjut.setText(tbObat.getValueAt(tbObat.getSelectedRow(),186).toString());
+            MasalahKeperawatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),187).toString());
             
             try {
                 Valid.tabelKosong(tabModeMasalah);
@@ -9044,7 +9635,12 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                 KdPetugas.setText("");
                 JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
             }
-        }            
+        }else{
+            label14.setVisible(true);
+            KdPetugas.setVisible(true);
+            NmPetugas.setVisible(true);
+            BtnPetugas.setVisible(true);
+        }
     }
 
     public void setTampil(){
@@ -9133,6 +9729,7 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         if(Sequel.queryu2tf("delete from penilaian_awal_keperawatan_ranap where no_rawat=?",1,new String[]{
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
+            Sequel.meghapus("md_penilaian_awal_keperawatan_ranap_lanjutan","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
             TNoRM1.setText("");
             TPasien1.setText("");
             ChkAccor.setSelected(false);
@@ -9170,8 +9767,12 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
                     SkalaSydney3.getSelectedItem().toString(),NilaiSydney3.getText(),SkalaSydney4.getSelectedItem().toString(),NilaiSydney4.getText(),SkalaSydney5.getSelectedItem().toString(),NilaiSydney5.getText(),SkalaSydney6.getSelectedItem().toString(),NilaiSydney6.getText(), 
                     SkalaSydney7.getSelectedItem().toString(),NilaiSydney7.getText(),SkalaSydney8.getSelectedItem().toString(),NilaiSydney8.getText(),SkalaSydney9.getSelectedItem().toString(),NilaiSydney9.getText(),SkalaSydney10.getSelectedItem().toString(),NilaiSydney10.getText(), 
                     SkalaSydney11.getSelectedItem().toString(),NilaiSydney11.getText(),NilaiSydneyTotal.getText(),SkalaGizi1.getSelectedItem().toString(),NilaiGizi1.getText(),SkalaGizi2.getSelectedItem().toString(),NilaiGizi2.getText(),NilaiGiziTotal.getText(),DiagnosaKhususGizi.getSelectedItem().toString(),
-                    KeteranganDiagnosaKhususGizi.getText(),DiketahuiDietisen.getSelectedItem().toString(),KeteranganDiketahuiDietisen.getText(),Rencana.getText(),KdPetugas.getText(),KdPetugas2.getText(),KdDPJP.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
+                    KeteranganDiagnosaKhususGizi.getText(),DiketahuiDietisen.getSelectedItem().toString(),KeteranganDiketahuiDietisen.getText(),Rencana.getText(),KdPetugas.getText(),"-",KdDPJP.getText(),tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
              })==true){
+                Sequel.meghapus("md_penilaian_awal_keperawatan_ranap_lanjutan","no_rawat",TNoRw.getText());
+                Sequel.menyimpan2("md_penilaian_awal_keperawatan_ranap_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?,?,?",14,new String[]{
+                    TNoRw.getText(),DPUsiaLanjut.getSelectedItem().toString(),DPTinggalSendiri.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPTidakDikenal.getSelectedItem().toString(),DPLanjut.getText(),MasalahKeperawatan.getText()
+                });
                 Sequel.meghapus("penilaian_awal_keperawatan_ranap_masalah","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
@@ -9208,6 +9809,24 @@ public final class RMPenilaianAwalKeperawatanRanap extends javax.swing.JDialog {
         }
     }
     
+    private void isLanjutPerencanaanPulang(){
+        if(DPUsiaLanjut.getSelectedItem().toString().equals("Ya")||
+           DPTinggalSendiri.getSelectedItem().toString().equals("Ya")||
+           DPKeterbatasanFisik.getSelectedItem().toString().equals("Ya")||
+           DPDiagnosaKompleks.getSelectedItem().toString().equals("Ya")||
+           DPPerawatanLanjutan.getSelectedItem().toString().equals("Ya")||
+           DPObatAntikoagulan.getSelectedItem().toString().equals("Ya")||
+           DPJumlahObat.getSelectedItem().toString().equals("Ya")||
+           DPReadmisi.getSelectedItem().toString().equals("Ya")||
+           DPPerburukan.getSelectedItem().toString().equals("Ya")||
+           DPFinansial.getSelectedItem().toString().equals("Ya")||
+           DPTidakDikenal.getSelectedItem().toString().equals("Ya")){
+            DPLanjut.setText("Ya");
+        }else{
+            DPLanjut.setText("Tidak");
+        }
+    }
+
     private void isTotalGizi(){
         try {
             NilaiGiziTotal.setText((Integer.parseInt(NilaiGizi1.getText())+Integer.parseInt(NilaiGizi2.getText()))+"");

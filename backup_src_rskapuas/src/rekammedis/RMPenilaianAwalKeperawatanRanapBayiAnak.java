@@ -102,7 +102,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             "Nyeri Menangis","N.N.Menangis","Nyeri Bersuara","N.N.Bersuara","Total Nilai Nyeri","Kondisi Nyeri","Lokasi Nyeri","Durasi Nyeri","Frekuensi Nyeri",
             "Nyeri Hilang Bila","Keterangan Nyeri Hilang","Nyeri Diberitahukan Dokter","Jam Nyeri Diberitahukan","Informasi Perencanaan Pulang","Lama Rawat Rata-rata",
             "Perencanaan Pulang","Kondisi Klinis Saat Pulang","Perawatan Lanjutan Yang Diberikan Di Rumah","Cara Transportasi Pulang","Transportasi Yang Digunakan",
-            "Rencana Keperawatan Lainnya"
+            "Rencana Keperawatan Lainnya","Pendamping/Wali Diberi Informasi Perencanaan Pulang","Keterbatasan Fisik/Kognitif","Diagnosa Medis Kompleks/Kronis","Perlu Perawatan Berkelanjutan Di Rumah","Obat Antikoagulan/Antiplatelet/NSAID","Mendapat >= 5 Jenis Obat","Readmisi >= 3 Kali Dalam 6 Bulan","Perburukan Kesehatan Selama Perawatan","Masalah Finansial/Akses Faskes","Lanjut Form Perencanaan Pulang","Masalah Keperawatan"
         }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -112,7 +112,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         tbObat.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbObat.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 197; i++) {
+        for (i = 0; i < 208; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(105);
@@ -508,12 +508,35 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 column.setPreferredWidth(150);
             }else if(i==196){
                 column.setPreferredWidth(250);
+            }else if(i==197){
+                column.setPreferredWidth(250);
+            }else if(i==198){
+                column.setPreferredWidth(150);
+            }else if(i==199){
+                column.setPreferredWidth(170);
+            }else if(i==200){
+                column.setPreferredWidth(210);
+            }else if(i==201){
+                column.setPreferredWidth(200);
+            }else if(i==202){
+                column.setPreferredWidth(140);
+            }else if(i==203){
+                column.setPreferredWidth(175);
+            }else if(i==204){
+                column.setPreferredWidth(200);
+            }else if(i==205){
+                column.setPreferredWidth(165);
+            }else if(i==206){
+                column.setPreferredWidth(170);
+            }else if(i==207){
+                column.setPreferredWidth(250);
             }
         }
         tbObat.setDefaultRenderer(Object.class, new WarnaTable());
         
         TNoRw.setDocument(new batasInput((byte)17).getKata(TNoRw));
         KetAnamnesis.setDocument(new batasInput((byte)30).getKata(KetAnamnesis));
+        BahasaSehari.setDocument(new batasInput((byte)30).getKata(BahasaSehari));
         RPS.setDocument(new batasInput((int)300).getKata(RPS));
         RPD.setDocument(new batasInput((int)150).getKata(RPD));
         RPK.setDocument(new batasInput((int)150).getKata(RPK));
@@ -587,6 +610,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         KondisiPulang.setDocument(new batasInput((int)100).getKata(KondisiPulang));
         PerawatanLanjutan.setDocument(new batasInput((int)300).getKata(PerawatanLanjutan));
         Rencana.setDocument(new batasInput((int)200).getKata(Rencana));
+        TMasalahKeperawatan.setDocument(new batasInput((int)300).getKata(TMasalahKeperawatan));
         
         if(koneksiDB.CARICEPAT().equals("aktif")){
             TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
@@ -683,7 +707,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         });
         
         tabModeMasalah=new DefaultTableModel(null,new Object[]{
-                "P","KODE","MASALAH KEPERAWATAN"
+                "P","KODE","DIAGNOSA KEPERAWATAN"
             }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -720,7 +744,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         tbMasalahKeperawatan.setDefaultRenderer(Object.class, new WarnaTable());
         
         tabModeDetailMasalah=new DefaultTableModel(null,new Object[]{
-                "Kode","Masalah Keperawatan"
+                "Kode","Diagnosa Keperawatan"
             }){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -921,6 +945,14 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         
         ChkAccor.setSelected(false);
         isMenu();
+        SkalaResiko1.setSelectedIndex(3);
+        SkalaResiko2.setSelectedIndex(1);
+        SkalaResiko3.setSelectedIndex(3);
+        SkalaResiko4.setSelectedIndex(2);
+        SkalaResiko5.setSelectedIndex(3);
+        SkalaResiko6.setSelectedIndex(2);
+        SkalaResiko7.setSelectedIndex(2);
+        isHumptyDumpty();
     }
 
 
@@ -1417,6 +1449,40 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         jLabel265 = new widget.Label();
         jLabel266 = new widget.Label();
         TransportasiYangDigunakan = new widget.ComboBox();
+        jLabel289 = new widget.Label();
+        jLabel290 = new widget.Label();
+        PendampingPulang = new widget.ComboBox();
+        jLabel291 = new widget.Label();
+        jLabel292 = new widget.Label();
+        jLabel293 = new widget.Label();
+        DPKeterbatasanFisik = new widget.ComboBox();
+        jLabel294 = new widget.Label();
+        jLabel295 = new widget.Label();
+        DPDiagnosaKompleks = new widget.ComboBox();
+        jLabel296 = new widget.Label();
+        jLabel297 = new widget.Label();
+        DPPerawatanLanjutan = new widget.ComboBox();
+        jLabel298 = new widget.Label();
+        jLabel299 = new widget.Label();
+        DPObatAntikoagulan = new widget.ComboBox();
+        jLabel300 = new widget.Label();
+        jLabel301 = new widget.Label();
+        DPJumlahObat = new widget.ComboBox();
+        jLabel302 = new widget.Label();
+        jLabel303 = new widget.Label();
+        DPReadmisi = new widget.ComboBox();
+        jLabel304 = new widget.Label();
+        jLabel305 = new widget.Label();
+        DPPerburukan = new widget.ComboBox();
+        jLabel306 = new widget.Label();
+        jLabel307 = new widget.Label();
+        DPFinansial = new widget.ComboBox();
+        jLabel308 = new widget.Label();
+        jLabel309 = new widget.Label();
+        DPLanjutanForm = new widget.ComboBox();
+        jLabel310 = new widget.Label();
+        scrollPane8 = new widget.ScrollPane();
+        TMasalahKeperawatan = new widget.TextArea();
         jLabel236 = new widget.Label();
         jLabel237 = new widget.Label();
         internalFrame3 = new widget.InternalFrame();
@@ -1446,6 +1512,8 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         tbMasalahDetailMasalah = new widget.Table();
         Scroll11 = new widget.ScrollPane();
         tbRencanaDetail = new widget.Table();
+        scrollPane10 = new widget.ScrollPane();
+        DetailMasalahKeperawatan = new widget.TextArea();
         scrollPane6 = new widget.ScrollPane();
         DetailRencana = new widget.TextArea();
 
@@ -1728,7 +1796,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         FormInput.setBackground(new java.awt.Color(255, 255, 255));
         FormInput.setBorder(null);
         FormInput.setName("FormInput"); // NOI18N
-        FormInput.setPreferredSize(new java.awt.Dimension(870, 2688));
+        FormInput.setPreferredSize(new java.awt.Dimension(870, 3088));
         FormInput.setLayout(null);
 
         TNoRw.setHighlighter(null);
@@ -2070,7 +2138,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         jSeparator12.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(239, 244, 234)));
         jSeparator12.setName("jSeparator12"); // NOI18N
         FormInput.add(jSeparator12);
-        jSeparator12.setBounds(0, 2495, 880, 1);
+        jSeparator12.setBounds(0, 2895, 880, 1);
 
         Scroll6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 253)));
         Scroll6.setName("Scroll6"); // NOI18N
@@ -2093,7 +2161,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         Scroll6.setViewportView(tbMasalahKeperawatan);
 
         FormInput.add(Scroll6);
-        Scroll6.setBounds(10, 2505, 400, 143);
+        Scroll6.setBounds(10, 2905, 400, 143);
 
         TabRencanaKeperawatan.setBackground(new java.awt.Color(255, 255, 254));
         TabRencanaKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
@@ -2133,7 +2201,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         TabRencanaKeperawatan.addTab("Rencana Keperawatan Lainnya", scrollPane5);
 
         FormInput.add(TabRencanaKeperawatan);
-        TabRencanaKeperawatan.setBounds(433, 2505, 420, 143);
+        TabRencanaKeperawatan.setBounds(433, 2905, 420, 143);
 
         BtnTambahMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahMasalah.setMnemonic('3');
@@ -2146,7 +2214,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnTambahMasalah);
-        BtnTambahMasalah.setBounds(363, 2655, 28, 23);
+        BtnTambahMasalah.setBounds(363, 3055, 28, 23);
 
         BtnAllMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllMasalah.setMnemonic('2');
@@ -2164,7 +2232,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnAllMasalah);
-        BtnAllMasalah.setBounds(331, 2655, 28, 23);
+        BtnAllMasalah.setBounds(331, 3055, 28, 23);
 
         BtnCariMasalah.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariMasalah.setMnemonic('1');
@@ -2182,7 +2250,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnCariMasalah);
-        BtnCariMasalah.setBounds(299, 2655, 28, 23);
+        BtnCariMasalah.setBounds(299, 3055, 28, 23);
 
         TCariMasalah.setToolTipText("Alt+C");
         TCariMasalah.setName("TCariMasalah"); // NOI18N
@@ -2193,7 +2261,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(TCariMasalah);
-        TCariMasalah.setBounds(80, 2655, 215, 23);
+        TCariMasalah.setBounds(80, 3055, 215, 23);
 
         BtnTambahRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png"))); // NOI18N
         BtnTambahRencana.setMnemonic('3');
@@ -2206,7 +2274,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnTambahRencana);
-        BtnTambahRencana.setBounds(806, 2655, 28, 23);
+        BtnTambahRencana.setBounds(806, 3055, 28, 23);
 
         BtnAllRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Search-16x16.png"))); // NOI18N
         BtnAllRencana.setMnemonic('2');
@@ -2224,7 +2292,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnAllRencana);
-        BtnAllRencana.setBounds(774, 2655, 28, 23);
+        BtnAllRencana.setBounds(774, 3055, 28, 23);
 
         BtnCariRencana.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/accept.png"))); // NOI18N
         BtnCariRencana.setMnemonic('1');
@@ -2242,13 +2310,13 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(BtnCariRencana);
-        BtnCariRencana.setBounds(742, 2655, 28, 23);
+        BtnCariRencana.setBounds(742, 3055, 28, 23);
 
         label13.setText("Key Word :");
         label13.setName("label13"); // NOI18N
         label13.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label13);
-        label13.setBounds(439, 2655, 60, 23);
+        label13.setBounds(439, 3055, 60, 23);
 
         TCariRencana.setToolTipText("Alt+C");
         TCariRencana.setName("TCariRencana"); // NOI18N
@@ -2259,13 +2327,13 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             }
         });
         FormInput.add(TCariRencana);
-        TCariRencana.setBounds(503, 2655, 235, 23);
+        TCariRencana.setBounds(503, 3055, 235, 23);
 
         label12.setText("Key Word :");
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(60, 23));
         FormInput.add(label12);
-        label12.setBounds(16, 2655, 60, 23);
+        label12.setBounds(16, 3055, 60, 23);
 
         jLabel64.setText(":");
         jLabel64.setName("jLabel64"); // NOI18N
@@ -3592,7 +3660,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         FormInput.add(jLabel163);
         jLabel163.setBounds(558, 1120, 90, 23);
 
-        IntegumentDecubitus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Usia > 65 tahun", "Obesitas", "Imobilisasi", "Paraplegi/Vegetative State", "Dirawat Di HCU", "Penyakit Kronis (DM", "CHF", "CKD)", "Inkontinentia Uri/Alvi" }));
+        IntegumentDecubitus.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak Ada", "Usia > 65 tahun", "Obesitas", "Imobilisasi", "Paraplegi/Vegetative State", "Dirawat Di HCU", "Penyakit Kronis (DM, CHF, CKD)", "Inkontinentia Uri/Alvi" }));
         IntegumentDecubitus.setName("IntegumentDecubitus"); // NOI18N
         IntegumentDecubitus.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -5273,6 +5341,285 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         FormInput.add(TransportasiYangDigunakan);
         TransportasiYangDigunakan.setBounds(511, 2465, 140, 23);
 
+        jLabel289.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel289.setText("Pendamping/Wali Yang Diberikan Informasi Perencanaan Pulang");
+        jLabel289.setName("jLabel289"); // NOI18N
+        FormInput.add(jLabel289);
+        jLabel289.setBounds(44, 2495, 340, 23);
+
+        jLabel290.setText(":");
+        jLabel290.setName("jLabel290"); // NOI18N
+        FormInput.add(jLabel290);
+        jLabel290.setBounds(0, 2495, 390, 23);
+
+        PendampingPulang.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Orang Tua", "Kakak", "Kakek", "Nenek", "Tante", "Paman", "Kerabat" }));
+        PendampingPulang.setName("PendampingPulang"); // NOI18N
+        PendampingPulang.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                PendampingPulangKeyPressed(evt);
+            }
+        });
+        FormInput.add(PendampingPulang);
+        PendampingPulang.setBounds(394, 2495, 110, 23);
+
+        jLabel291.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel291.setText("Skrining Awal Kebutuhan Discharge Planning :");
+        jLabel291.setName("jLabel291"); // NOI18N
+        FormInput.add(jLabel291);
+        jLabel291.setBounds(44, 2525, 400, 23);
+
+        jLabel292.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel292.setText("1. Keterbatasan Fisik Atau Kognitif (Gangguan Mobilitas, Gangguan Pendengaran, Gangguan Penglihatan, Retardasi Mental, Demensia)");
+        jLabel292.setName("jLabel292"); // NOI18N
+        FormInput.add(jLabel292);
+        jLabel292.setBounds(54, 2555, 710, 23);
+
+        jLabel293.setText(":");
+        jLabel293.setName("jLabel293"); // NOI18N
+        FormInput.add(jLabel293);
+        jLabel293.setBounds(0, 2555, 770, 23);
+
+        DPKeterbatasanFisik.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPKeterbatasanFisik.setName("DPKeterbatasanFisik"); // NOI18N
+        DPKeterbatasanFisik.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPKeterbatasanFisikItemStateChanged(evt);
+            }
+        });
+        DPKeterbatasanFisik.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPKeterbatasanFisikKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPKeterbatasanFisik);
+        DPKeterbatasanFisik.setBounds(774, 2555, 80, 23);
+
+        jLabel294.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel294.setText("2. Pasien Dengan Diagnosa Medis Kompleks/Kronis (Penyakit Jantung Bawaan, Asma Berat, DM Tipe 1, Dll)");
+        jLabel294.setName("jLabel294"); // NOI18N
+        FormInput.add(jLabel294);
+        jLabel294.setBounds(54, 2585, 710, 23);
+
+        jLabel295.setText(":");
+        jLabel295.setName("jLabel295"); // NOI18N
+        FormInput.add(jLabel295);
+        jLabel295.setBounds(0, 2585, 770, 23);
+
+        DPDiagnosaKompleks.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPDiagnosaKompleks.setName("DPDiagnosaKompleks"); // NOI18N
+        DPDiagnosaKompleks.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPDiagnosaKompleksItemStateChanged(evt);
+            }
+        });
+        DPDiagnosaKompleks.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPDiagnosaKompleksKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPDiagnosaKompleks);
+        DPDiagnosaKompleks.setBounds(774, 2585, 80, 23);
+
+        jLabel296.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel296.setText("3. Perlu Perawatan Medis Berkelanjutan Di Rumah (Luka Bakar, Pemasangan NGT, Kateter, Trakeostomi, Oksigen)");
+        jLabel296.setName("jLabel296"); // NOI18N
+        FormInput.add(jLabel296);
+        jLabel296.setBounds(54, 2615, 710, 23);
+
+        jLabel297.setText(":");
+        jLabel297.setName("jLabel297"); // NOI18N
+        FormInput.add(jLabel297);
+        jLabel297.setBounds(0, 2615, 770, 23);
+
+        DPPerawatanLanjutan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPPerawatanLanjutan.setName("DPPerawatanLanjutan"); // NOI18N
+        DPPerawatanLanjutan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPPerawatanLanjutanItemStateChanged(evt);
+            }
+        });
+        DPPerawatanLanjutan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPPerawatanLanjutanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPPerawatanLanjutan);
+        DPPerawatanLanjutan.setBounds(774, 2615, 80, 23);
+
+        jLabel298.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel298.setText("4. Pasien Dengan Penggunaan Obat Antikoagulan, Antiplatelet, NSAID");
+        jLabel298.setName("jLabel298"); // NOI18N
+        FormInput.add(jLabel298);
+        jLabel298.setBounds(54, 2645, 710, 23);
+
+        jLabel299.setText(":");
+        jLabel299.setName("jLabel299"); // NOI18N
+        FormInput.add(jLabel299);
+        jLabel299.setBounds(0, 2645, 770, 23);
+
+        DPObatAntikoagulan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPObatAntikoagulan.setName("DPObatAntikoagulan"); // NOI18N
+        DPObatAntikoagulan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPObatAntikoagulanItemStateChanged(evt);
+            }
+        });
+        DPObatAntikoagulan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPObatAntikoagulanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPObatAntikoagulan);
+        DPObatAntikoagulan.setBounds(774, 2645, 80, 23);
+
+        jLabel300.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel300.setText("5. Pasien Mendapat >= 5 Jenis Obat");
+        jLabel300.setName("jLabel300"); // NOI18N
+        FormInput.add(jLabel300);
+        jLabel300.setBounds(54, 2675, 710, 23);
+
+        jLabel301.setText(":");
+        jLabel301.setName("jLabel301"); // NOI18N
+        FormInput.add(jLabel301);
+        jLabel301.setBounds(0, 2675, 770, 23);
+
+        DPJumlahObat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPJumlahObat.setName("DPJumlahObat"); // NOI18N
+        DPJumlahObat.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPJumlahObatItemStateChanged(evt);
+            }
+        });
+        DPJumlahObat.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPJumlahObatKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPJumlahObat);
+        DPJumlahObat.setBounds(774, 2675, 80, 23);
+
+        jLabel302.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel302.setText("6. Frekuensi Readmisi >= 3 Kali Dalam 6 Bulan Terakhir");
+        jLabel302.setName("jLabel302"); // NOI18N
+        FormInput.add(jLabel302);
+        jLabel302.setBounds(54, 2705, 710, 23);
+
+        jLabel303.setText(":");
+        jLabel303.setName("jLabel303"); // NOI18N
+        FormInput.add(jLabel303);
+        jLabel303.setBounds(0, 2705, 770, 23);
+
+        DPReadmisi.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPReadmisi.setName("DPReadmisi"); // NOI18N
+        DPReadmisi.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPReadmisiItemStateChanged(evt);
+            }
+        });
+        DPReadmisi.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPReadmisiKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPReadmisi);
+        DPReadmisi.setBounds(774, 2705, 80, 23);
+
+        jLabel304.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel304.setText("7. Pasien Mengalami Perburukan Kesehatan Selama Perawatan");
+        jLabel304.setName("jLabel304"); // NOI18N
+        FormInput.add(jLabel304);
+        jLabel304.setBounds(54, 2735, 710, 23);
+
+        jLabel305.setText(":");
+        jLabel305.setName("jLabel305"); // NOI18N
+        FormInput.add(jLabel305);
+        jLabel305.setBounds(0, 2735, 770, 23);
+
+        DPPerburukan.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPPerburukan.setName("DPPerburukan"); // NOI18N
+        DPPerburukan.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPPerburukanItemStateChanged(evt);
+            }
+        });
+        DPPerburukan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPPerburukanKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPPerburukan);
+        DPPerburukan.setBounds(774, 2735, 80, 23);
+
+        jLabel306.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel306.setText("8. Masalah Finansial Atau Keterbatasan Akses Ke Fasilitas Kesehatan");
+        jLabel306.setName("jLabel306"); // NOI18N
+        FormInput.add(jLabel306);
+        jLabel306.setBounds(54, 2765, 710, 23);
+
+        jLabel307.setText(":");
+        jLabel307.setName("jLabel307"); // NOI18N
+        FormInput.add(jLabel307);
+        jLabel307.setBounds(0, 2765, 770, 23);
+
+        DPFinansial.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPFinansial.setName("DPFinansial"); // NOI18N
+        DPFinansial.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                DPFinansialItemStateChanged(evt);
+            }
+        });
+        DPFinansial.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPFinansialKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPFinansial);
+        DPFinansial.setBounds(774, 2765, 80, 23);
+
+        jLabel308.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel308.setText("Lanjutkan Pengisian Form Kebutuhan Perencanaan Pasien Pulang Jika Ada Jawaban Ya");
+        jLabel308.setName("jLabel308"); // NOI18N
+        FormInput.add(jLabel308);
+        jLabel308.setBounds(44, 2795, 600, 23);
+
+        jLabel309.setText(":");
+        jLabel309.setName("jLabel309"); // NOI18N
+        FormInput.add(jLabel309);
+        jLabel309.setBounds(0, 2795, 770, 23);
+
+        DPLanjutanForm.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Tidak", "Ya" }));
+        DPLanjutanForm.setName("DPLanjutanForm"); // NOI18N
+        DPLanjutanForm.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DPLanjutanFormKeyPressed(evt);
+            }
+        });
+        FormInput.add(DPLanjutanForm);
+        DPLanjutanForm.setBounds(774, 2795, 80, 23);
+
+        jLabel310.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel310.setText("Masalah Keperawatan :");
+        jLabel310.setName("jLabel310"); // NOI18N
+        FormInput.add(jLabel310);
+        jLabel310.setBounds(44, 2825, 300, 23);
+
+        scrollPane8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane8.setName("scrollPane8"); // NOI18N
+
+        TMasalahKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        TMasalahKeperawatan.setColumns(20);
+        TMasalahKeperawatan.setRows(5);
+        TMasalahKeperawatan.setName("TMasalahKeperawatan"); // NOI18N
+        TMasalahKeperawatan.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                TMasalahKeperawatanKeyPressed(evt);
+            }
+        });
+        scrollPane8.setViewportView(TMasalahKeperawatan);
+
+        FormInput.add(scrollPane8);
+        scrollPane8.setBounds(44, 2848, 810, 43);
+
         jLabel236.setText(":");
         jLabel236.setName("jLabel236"); // NOI18N
         FormInput.add(jLabel236);
@@ -5451,7 +5798,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
 
         FormMasalahRencana.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)));
         FormMasalahRencana.setName("FormMasalahRencana"); // NOI18N
-        FormMasalahRencana.setLayout(new java.awt.GridLayout(4, 0, 1, 1));
+        FormMasalahRencana.setLayout(new java.awt.GridLayout(5, 0, 1, 1));
 
         scrollPane9.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)), "Riwayat Imunisasi :", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         scrollPane9.setName("scrollPane9"); // NOI18N
@@ -5460,6 +5807,17 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         scrollPane9.setViewportView(tbImunisasi2);
 
         FormMasalahRencana.add(scrollPane9);
+
+        scrollPane10.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)), "Masalah Keperawatan :", javax.swing.border.TitledBorder.LEFT, javax.swing.border.TitledBorder.TOP, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
+        scrollPane10.setName("scrollPane10"); // NOI18N
+
+        DetailMasalahKeperawatan.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 5, 1, 1));
+        DetailMasalahKeperawatan.setColumns(20);
+        DetailMasalahKeperawatan.setRows(5);
+        DetailMasalahKeperawatan.setName("DetailMasalahKeperawatan"); // NOI18N
+        scrollPane10.setViewportView(DetailMasalahKeperawatan);
+
+        FormMasalahRencana.add(scrollPane10);
 
         Scroll7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 254)));
         Scroll7.setName("Scroll7"); // NOI18N
@@ -5514,6 +5872,9 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(RPS.getText().trim().equals("")){
             Valid.textKosong(RPS,"Riwayat Penyakit Sekarang");
+        }else if(TMasalahKeperawatan.getText().length()>300){
+            JOptionPane.showMessageDialog(null,"Maaf, Masalah Keperawatan maksimal 300 karakter, saat ini "+TMasalahKeperawatan.getText().length()+" karakter...!!");
+            TMasalahKeperawatan.requestFocus();
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -5586,6 +5947,9 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             Valid.textKosong(BtnDPJP,"DPJP");
         }else if(RPS.getText().trim().equals("")){
             Valid.textKosong(RPS,"Riwayat Penyakit Sekarang");
+        }else if(TMasalahKeperawatan.getText().length()>300){
+            JOptionPane.showMessageDialog(null,"Maaf, Masalah Keperawatan maksimal 300 karakter, saat ini "+TMasalahKeperawatan.getText().length()+" karakter...!!");
+            TMasalahKeperawatan.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -5835,6 +6199,17 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Cara Transportasi Pulang</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Transportasi Yang Digunakan</b></td>"+
                         "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Rencana Keperawatan Lainnya</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Pendamping/Wali Diberi Informasi Perencanaan Pulang</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Keterbatasan Fisik/Kognitif</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Diagnosa Medis Kompleks/Kronis</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perlu Perawatan Berkelanjutan Di Rumah</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Obat Antikoagulan/Antiplatelet/NSAID</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Mendapat &ge; 5 Jenis Obat</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Readmisi &ge; 3 Kali Dalam 6 Bulan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Perburukan Kesehatan Selama Perawatan</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Finansial/Akses Faskes</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Lanjut Form Perencanaan Pulang</b></td>"+
+                        "<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Masalah Keperawatan</b></td>"+
                     "</tr>"
                 );
 
@@ -6038,12 +6413,23 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                             "<td valign='top'>"+tbObat.getValueAt(i,194).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,195).toString()+"</td>"+
                             "<td valign='top'>"+tbObat.getValueAt(i,196).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,197).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,198).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,199).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,200).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,201).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,202).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,203).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,204).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,205).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,206).toString()+"</td>"+
+                            "<td valign='top'>"+tbObat.getValueAt(i,207).toString()+"</td>"+
                         "</tr>");
                 }
                 
                 LoadHTML.setText(
                     "<html>"+
-                      "<table width='12000px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
+                      "<table width='14000px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
                        htmlContent.toString()+
                       "</table>"+
                     "</html>"
@@ -6141,8 +6527,12 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 getImunisasi();
             } catch (java.lang.NullPointerException e) {
             }
-            if((evt.getClickCount()==2)&&(tbObat.getSelectedColumn()==0)){
-                TabRawat.setSelectedIndex(0);
+            if(evt.getClickCount()==2){
+                try {
+                    getData();
+                    TabRawat.setSelectedIndex(0);
+                } catch (java.lang.NullPointerException e) {
+                }
             }
         }
 }//GEN-LAST:event_tbObatMouseClicked
@@ -6159,6 +6549,10 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 }
             }else if(evt.getKeyCode()==KeyEvent.VK_SPACE){
                 try {
+                    ChkAccor.setSelected(true);
+                    isMenu();
+                    getMasalah();
+                    getImunisasi();
                     getData();
                     TabRawat.setSelectedIndex(0);
                 } catch (java.lang.NullPointerException e) {
@@ -6344,7 +6738,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         }else if((evt.getKeyCode()==KeyEvent.VK_PAGE_DOWN)||(evt.getKeyCode()==KeyEvent.VK_TAB)){
             Rencana.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_PAGE_UP){
-            TransportasiYangDigunakan.requestFocus();
+            TMasalahKeperawatan.requestFocus();
         }
     }//GEN-LAST:event_TCariMasalahKeyPressed
 
@@ -7162,8 +7556,84 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     }//GEN-LAST:event_CaraTransportasiPulangKeyPressed
 
     private void TransportasiYangDigunakanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TransportasiYangDigunakanKeyPressed
-        Valid.pindah(evt,CaraTransportasiPulang,TCariMasalah);
+        Valid.pindah(evt,CaraTransportasiPulang,PendampingPulang);
     }//GEN-LAST:event_TransportasiYangDigunakanKeyPressed
+
+    private void PendampingPulangKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_PendampingPulangKeyPressed
+        Valid.pindah(evt,TransportasiYangDigunakan,DPKeterbatasanFisik);
+    }//GEN-LAST:event_PendampingPulangKeyPressed
+
+    private void DPKeterbatasanFisikItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPKeterbatasanFisikItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPKeterbatasanFisikItemStateChanged
+
+    private void DPKeterbatasanFisikKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPKeterbatasanFisikKeyPressed
+        Valid.pindah(evt,PendampingPulang,DPDiagnosaKompleks);
+    }//GEN-LAST:event_DPKeterbatasanFisikKeyPressed
+
+    private void DPDiagnosaKompleksItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPDiagnosaKompleksItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPDiagnosaKompleksItemStateChanged
+
+    private void DPDiagnosaKompleksKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPDiagnosaKompleksKeyPressed
+        Valid.pindah(evt,DPKeterbatasanFisik,DPPerawatanLanjutan);
+    }//GEN-LAST:event_DPDiagnosaKompleksKeyPressed
+
+    private void DPPerawatanLanjutanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPPerawatanLanjutanItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPPerawatanLanjutanItemStateChanged
+
+    private void DPPerawatanLanjutanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPPerawatanLanjutanKeyPressed
+        Valid.pindah(evt,DPDiagnosaKompleks,DPObatAntikoagulan);
+    }//GEN-LAST:event_DPPerawatanLanjutanKeyPressed
+
+    private void DPObatAntikoagulanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPObatAntikoagulanItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPObatAntikoagulanItemStateChanged
+
+    private void DPObatAntikoagulanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPObatAntikoagulanKeyPressed
+        Valid.pindah(evt,DPPerawatanLanjutan,DPJumlahObat);
+    }//GEN-LAST:event_DPObatAntikoagulanKeyPressed
+
+    private void DPJumlahObatItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPJumlahObatItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPJumlahObatItemStateChanged
+
+    private void DPJumlahObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPJumlahObatKeyPressed
+        Valid.pindah(evt,DPObatAntikoagulan,DPReadmisi);
+    }//GEN-LAST:event_DPJumlahObatKeyPressed
+
+    private void DPReadmisiItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPReadmisiItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPReadmisiItemStateChanged
+
+    private void DPReadmisiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPReadmisiKeyPressed
+        Valid.pindah(evt,DPJumlahObat,DPPerburukan);
+    }//GEN-LAST:event_DPReadmisiKeyPressed
+
+    private void DPPerburukanItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPPerburukanItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPPerburukanItemStateChanged
+
+    private void DPPerburukanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPPerburukanKeyPressed
+        Valid.pindah(evt,DPReadmisi,DPFinansial);
+    }//GEN-LAST:event_DPPerburukanKeyPressed
+
+    private void DPFinansialItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_DPFinansialItemStateChanged
+        isSkriningDischargePlanning();
+    }//GEN-LAST:event_DPFinansialItemStateChanged
+
+    private void DPFinansialKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPFinansialKeyPressed
+        Valid.pindah(evt,DPPerburukan,DPLanjutanForm);
+    }//GEN-LAST:event_DPFinansialKeyPressed
+
+    private void DPLanjutanFormKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DPLanjutanFormKeyPressed
+        Valid.pindah(evt,DPFinansial,TMasalahKeperawatan);
+    }//GEN-LAST:event_DPLanjutanFormKeyPressed
+
+    private void TMasalahKeperawatanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TMasalahKeperawatanKeyPressed
+        Valid.pindah2(evt,DPLanjutanForm,TCariMasalah);
+    }//GEN-LAST:event_TMasalahKeperawatanKeyPressed
 
     private void BtnKeluarImunisasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarImunisasiActionPerformed
         DlgRiwayatImunisasi.dispose();
@@ -7233,8 +7703,10 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             param.put("emailrs",akses.getemailrs());
             param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
             param.put("nyeri",Sequel.cariGambar("select gambar.nyeri from gambar"));
-            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),91).toString());
-            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),92).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),91).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()));
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),5).toString());
+            param.put("finger","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),6).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),5).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()));
+            finger=Sequel.cariIsi("select sha1(sidikjari.sidikjari) from sidikjari inner join pegawai on pegawai.id=sidikjari.id where pegawai.nik=?",tbObat.getValueAt(tbObat.getSelectedRow(),7).toString());
+            param.put("finger2","Dikeluarkan di "+akses.getnamars()+", Kabupaten/Kota "+akses.getkabupatenrs()+"\nDitandatangani secara elektronik oleh "+tbObat.getValueAt(tbObat.getSelectedRow(),8).toString()+"\nID "+(finger.equals("")?tbObat.getValueAt(tbObat.getSelectedRow(),7).toString():finger)+"\n"+Valid.SetTgl3(tbObat.getValueAt(tbObat.getSelectedRow(),11).toString()));
             try {
                 masalahkeperawatan="";
                 ps2=koneksi.prepareStatement(
@@ -7293,7 +7765,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                     "select master_imunisasi.kode_imunisasi,master_imunisasi.nama_imunisasi,riwayat_imunisasi.no_imunisasi from master_imunisasi inner join riwayat_imunisasi on riwayat_imunisasi.kode_imunisasi=master_imunisasi.kode_imunisasi "+
                     "where riwayat_imunisasi.no_rkm_medis=? group by riwayat_imunisasi.no_imunisasi order by riwayat_imunisasi.no_imunisasi desc ");
                 try {
-                    ps2.setString(1,TNoRM1.getText());
+                    ps2.setString(1,tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
                     rs2=ps2.executeQuery();
                     while(rs2.next()){
                         masalahkeperawatan=rs2.getString("nama_imunisasi")+" Ke "+rs2.getString("no_imunisasi")+", "+masalahkeperawatan;
@@ -7312,29 +7784,79 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 System.out.println("Notif : "+e);
             }
             param.put("imunisasi",masalahkeperawatan);
-            Valid.MyReportqry("rptCetakPenilaianAwalKeperawatanRalanAnak.jasper","report","::[ Laporan Penilaian Awal Keperawatan Ralan Bayi/Anak ]::",
-                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,bahasa_pasien.nama_bahasa,cacat_fisik.nama_cacat,penilaian_awal_keperawatan_ranap_bayi.tanggal,"+
-                "penilaian_awal_keperawatan_ranap_bayi.informasi,penilaian_awal_keperawatan_ranap_bayi.td,penilaian_awal_keperawatan_ranap_bayi.nadi,penilaian_awal_keperawatan_ranap_bayi.rr,penilaian_awal_keperawatan_ranap_bayi.suhu,penilaian_awal_keperawatan_ranap_bayi.gcs,"+
-                "penilaian_awal_keperawatan_ranap_bayi.bb,penilaian_awal_keperawatan_ranap_bayi.tb,penilaian_awal_keperawatan_ranap_bayi.lp,penilaian_awal_keperawatan_ranap_bayi.lk,penilaian_awal_keperawatan_ranap_bayi.ld,penilaian_awal_keperawatan_ranap_bayi.keluhan_utama,"+
-                "penilaian_awal_keperawatan_ranap_bayi.rpd,penilaian_awal_keperawatan_ranap_bayi.rpk,penilaian_awal_keperawatan_ranap_bayi.rpo,penilaian_awal_keperawatan_ranap_bayi.alergi,penilaian_awal_keperawatan_ranap_bayi.anakke,penilaian_awal_keperawatan_ranap_bayi.darisaudara,"+
-                "penilaian_awal_keperawatan_ranap_bayi.caralahir,penilaian_awal_keperawatan_ranap_bayi.ket_caralahir,penilaian_awal_keperawatan_ranap_bayi.umurkelahiran,penilaian_awal_keperawatan_ranap_bayi.kelainanbawaan,penilaian_awal_keperawatan_ranap_bayi.ket_kelainan_bawaan,"+
-                "penilaian_awal_keperawatan_ranap_bayi.usiatengkurap,penilaian_awal_keperawatan_ranap_bayi.usiaduduk,penilaian_awal_keperawatan_ranap_bayi.usiaberdiri,penilaian_awal_keperawatan_ranap_bayi.usiagigipertama,penilaian_awal_keperawatan_ranap_bayi.usiaberjalan,"+
-                "penilaian_awal_keperawatan_ranap_bayi.usiabicara,penilaian_awal_keperawatan_ranap_bayi.usiamembaca,penilaian_awal_keperawatan_ranap_bayi.usiamenulis,penilaian_awal_keperawatan_ranap_bayi.gangguanemosi,penilaian_awal_keperawatan_ranap_bayi.alat_bantu,"+
-                "penilaian_awal_keperawatan_ranap_bayi.ket_bantu,penilaian_awal_keperawatan_ranap_bayi.prothesa,penilaian_awal_keperawatan_ranap_bayi.ket_pro,penilaian_awal_keperawatan_ranap_bayi.adl,penilaian_awal_keperawatan_ranap_bayi.status_psiko,"+
-                "penilaian_awal_keperawatan_ranap_bayi.ket_psiko,penilaian_awal_keperawatan_ranap_bayi.hub_keluarga,penilaian_awal_keperawatan_ranap_bayi.pengasuh,penilaian_awal_keperawatan_ranap_bayi.ket_pengasuh,penilaian_awal_keperawatan_ranap_bayi.ekonomi,"+
-                "penilaian_awal_keperawatan_ranap_bayi.budaya,penilaian_awal_keperawatan_ranap_bayi.ket_budaya,penilaian_awal_keperawatan_ranap_bayi.edukasi,penilaian_awal_keperawatan_ranap_bayi.ket_edukasi,penilaian_awal_keperawatan_ranap_bayi.berjalan_a,"+
-                "penilaian_awal_keperawatan_ranap_bayi.berjalan_b,penilaian_awal_keperawatan_ranap_bayi.berjalan_c,penilaian_awal_keperawatan_ranap_bayi.hasil,penilaian_awal_keperawatan_ranap_bayi.lapor,penilaian_awal_keperawatan_ranap_bayi.ket_lapor,"+
-                "penilaian_awal_keperawatan_ranap_bayi.sg1,penilaian_awal_keperawatan_ranap_bayi.nilai1,penilaian_awal_keperawatan_ranap_bayi.sg2,penilaian_awal_keperawatan_ranap_bayi.nilai2,penilaian_awal_keperawatan_ranap_bayi.sg3,penilaian_awal_keperawatan_ranap_bayi.nilai3,"+
-                "penilaian_awal_keperawatan_ranap_bayi.sg4,penilaian_awal_keperawatan_ranap_bayi.nilai4,penilaian_awal_keperawatan_ranap_bayi.total_hasil,penilaian_awal_keperawatan_ranap_bayi.wajah,penilaian_awal_keperawatan_ranap_bayi.nilaiwajah,penilaian_awal_keperawatan_ranap_bayi.kaki,"+
-                "penilaian_awal_keperawatan_ranap_bayi.nilaikaki,penilaian_awal_keperawatan_ranap_bayi.aktifitas,penilaian_awal_keperawatan_ranap_bayi.nilaiaktifitas,penilaian_awal_keperawatan_ranap_bayi.menangis,penilaian_awal_keperawatan_ranap_bayi.nilaimenangis,"+
-                "penilaian_awal_keperawatan_ranap_bayi.bersuara,penilaian_awal_keperawatan_ranap_bayi.nilaibersuara,penilaian_awal_keperawatan_ranap_bayi.hasilnyeri,penilaian_awal_keperawatan_ranap_bayi.nyeri,penilaian_awal_keperawatan_ranap_bayi.lokasi,"+
-                "penilaian_awal_keperawatan_ranap_bayi.durasi,penilaian_awal_keperawatan_ranap_bayi.frekuensi,penilaian_awal_keperawatan_ranap_bayi.nyeri_hilang,penilaian_awal_keperawatan_ranap_bayi.ket_nyeri,penilaian_awal_keperawatan_ranap_bayi.pada_dokter,"+
-                "penilaian_awal_keperawatan_ranap_bayi.ket_dokter,penilaian_awal_keperawatan_ranap_bayi.rencana,penilaian_awal_keperawatan_ranap_bayi.nip,petugas.nama "+
+            Valid.MyReportqry("rptCetakPenilaianAwalKeperawatanRanapBayiAnak.jasper","report","::[ Laporan Penilaian Awal Keperawatan Ranap Bayi/Anak ]::",
+                "select reg_periksa.no_rawat,pasien.no_rkm_medis,pasien.nm_pasien,if(pasien.jk='L','Laki-Laki','Perempuan') as jk,pasien.tgl_lahir,pasien.agama,pasien.pnd,bahasa_pasien.nama_bahasa,penjab.png_jawab,"+
+                "penilaian_awal_keperawatan_ranap_bayi.tanggal,penilaian_awal_keperawatan_ranap_bayi.informasi,penilaian_awal_keperawatan_ranap_bayi.ket_informasi,penilaian_awal_keperawatan_ranap_bayi.tiba_diruang_rawat,"+
+                "penilaian_awal_keperawatan_ranap_bayi.rps,penilaian_awal_keperawatan_ranap_bayi.rpd,penilaian_awal_keperawatan_ranap_bayi.rpk,penilaian_awal_keperawatan_ranap_bayi.rpo,penilaian_awal_keperawatan_ranap_bayi.alergi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_tengkurap,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_duduk,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berdiri,"+
+                "penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gigi_pertama,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berjalan,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_bicara,"+
+                "penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_membaca,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_menulis,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gangguan_emosi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.persalinan_anakke,penilaian_awal_keperawatan_ranap_bayi.persalinan_darisaudara,penilaian_awal_keperawatan_ranap_bayi.persalinan_kelahiran,"+
+                "penilaian_awal_keperawatan_ranap_bayi.persalinan_kelahiran_keterangan,penilaian_awal_keperawatan_ranap_bayi.persalinan_umur_kelahiran,penilaian_awal_keperawatan_ranap_bayi.persalinan_kelainan_bawaan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.persalinan_kelainan_bawaan_keterangan,penilaian_awal_keperawatan_ranap_bayi.persalinan_bb_lahir,penilaian_awal_keperawatan_ranap_bayi.persalinan_pb_lahir,"+
+                "penilaian_awal_keperawatan_ranap_bayi.persalinan_lainnya,penilaian_awal_keperawatan_ranap_bayi.fisik_kesadaran,penilaian_awal_keperawatan_ranap_bayi.fisik_gcs,penilaian_awal_keperawatan_ranap_bayi.fisik_td,"+
+                "penilaian_awal_keperawatan_ranap_bayi.fisik_rr,penilaian_awal_keperawatan_ranap_bayi.fisik_suhu,penilaian_awal_keperawatan_ranap_bayi.fisik_nadi,penilaian_awal_keperawatan_ranap_bayi.fisik_bb,"+
+                "penilaian_awal_keperawatan_ranap_bayi.fisik_tb,penilaian_awal_keperawatan_ranap_bayi.fisik_lp,penilaian_awal_keperawatan_ranap_bayi.fisik_lk,penilaian_awal_keperawatan_ranap_bayi.fisik_ld,"+
+                "penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_kepala,penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_kepala_keterangan,penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_wajah,"+
+                "penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_wajah_keterangan,penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_leher,penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_kejang,"+
+                "penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_kejang_keterangan,penilaian_awal_keperawatan_ranap_bayi.saraf_pusat_sensorik,penilaian_awal_keperawatan_ranap_bayi.kardiovaskuler_pulsasi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.kardiovaskuler_sirkulasi,penilaian_awal_keperawatan_ranap_bayi.kardiovaskuler_sirkulasi_keterangan,penilaian_awal_keperawatan_ranap_bayi.kardiovaskuler_denyut_nadi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.respirasi_retraksi,penilaian_awal_keperawatan_ranap_bayi.respirasi_pola_nafas,penilaian_awal_keperawatan_ranap_bayi.respirasi_suara_nafas,penilaian_awal_keperawatan_ranap_bayi.respirasi_batuk,"+
+                "penilaian_awal_keperawatan_ranap_bayi.respirasi_volume,penilaian_awal_keperawatan_ranap_bayi.respirasi_jenis_pernapasan,penilaian_awal_keperawatan_ranap_bayi.respirasi_jenis_pernapasan_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.respirasi_irama,penilaian_awal_keperawatan_ranap_bayi.gastro_mulut,penilaian_awal_keperawatan_ranap_bayi.gastro_mulut_keterangan,penilaian_awal_keperawatan_ranap_bayi.gastro_tenggorakan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.gastro_tenggorakan_keterangan,penilaian_awal_keperawatan_ranap_bayi.gastro_lidah,penilaian_awal_keperawatan_ranap_bayi.gastro_lidah_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.gastro_abdomen,penilaian_awal_keperawatan_ranap_bayi.gastro_abdomen_keterangan,penilaian_awal_keperawatan_ranap_bayi.gastro_gigi,penilaian_awal_keperawatan_ranap_bayi.gastro_gigi_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.gastro_usus,penilaian_awal_keperawatan_ranap_bayi.gastro_anus,penilaian_awal_keperawatan_ranap_bayi.neurologi_sensorik,penilaian_awal_keperawatan_ranap_bayi.neurologi_pengilihatan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.neurologi_pengilihatan_keterangan,penilaian_awal_keperawatan_ranap_bayi.neurologi_alat_bantu_penglihatan,penilaian_awal_keperawatan_ranap_bayi.neurologi_motorik,"+
+                "penilaian_awal_keperawatan_ranap_bayi.neurologi_pendengaran,penilaian_awal_keperawatan_ranap_bayi.neurologi_bicara,penilaian_awal_keperawatan_ranap_bayi.neurologi_bicara_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.neurologi_otot,penilaian_awal_keperawatan_ranap_bayi.inte_kulit,penilaian_awal_keperawatan_ranap_bayi.inte_warna_kulit,penilaian_awal_keperawatan_ranap_bayi.inte_tugor,"+
+                "penilaian_awal_keperawatan_ranap_bayi.inte_decubi,penilaian_awal_keperawatan_ranap_bayi.musku_odema,penilaian_awal_keperawatan_ranap_bayi.musku_odema_keterangan,penilaian_awal_keperawatan_ranap_bayi.musku_pegerakansendi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.musku_otot,penilaian_awal_keperawatan_ranap_bayi.musku_fraktur,penilaian_awal_keperawatan_ranap_bayi.musku_fraktur_keterangan,penilaian_awal_keperawatan_ranap_bayi.musku_nyerisendi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.musku_nyerisendi_keterangan,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bab_frekuensi,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bab_frekuensi_per,"+
+                "penilaian_awal_keperawatan_ranap_bayi.eliminasi_bab_konsistesi,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bab_warna,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bak_frekuensi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.eliminasi_bak_frekuensi_per,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bak_warna,penilaian_awal_keperawatan_ranap_bayi.eliminasi_bak_lainlain,"+
+                "penilaian_awal_keperawatan_ranap_bayi.psiko_kondisi,penilaian_awal_keperawatan_ranap_bayi.psiko_perilaku,penilaian_awal_keperawatan_ranap_bayi.psiko_perilaku_keterangan,penilaian_awal_keperawatan_ranap_bayi.psiko_gangguan_jiwa,"+
+                "penilaian_awal_keperawatan_ranap_bayi.psiko_hubungan_pasien,penilaian_awal_keperawatan_ranap_bayi.psiko_tinggal_dengan,penilaian_awal_keperawatan_ranap_bayi.psiko_tinggal_dengan_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.psiko_pekerjaan_pj,penilaian_awal_keperawatan_ranap_bayi.psiko_nilai_kepercayaan,penilaian_awal_keperawatan_ranap_bayi.psiko_nilai_kepercayaan_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.psiko_pendidikan_pj,penilaian_awal_keperawatan_ranap_bayi.psiko_edukasi,penilaian_awal_keperawatan_ranap_bayi.psiko_edukasi_keterangan,penilaian_awal_keperawatan_ranap_bayi.edukasi_bahasa,"+
+                "penilaian_awal_keperawatan_ranap_bayi.edukasi_baca_tulis,penilaian_awal_keperawatan_ranap_bayi.edukasi_penerjemah,penilaian_awal_keperawatan_ranap_bayi.edukasi_penerjemah_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.edukasi_terdapat_hambatan,penilaian_awal_keperawatan_ranap_bayi.edukasi_hambatan_belajar,penilaian_awal_keperawatan_ranap_bayi.edukasi_hambatan_belajar_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.edukasi_hambatan_bicara,penilaian_awal_keperawatan_ranap_bayi.edukasi_bahasa_isyarat,penilaian_awal_keperawatan_ranap_bayi.edukasi_cara_belajar,"+
+                "penilaian_awal_keperawatan_ranap_bayi.edukasi_menerima_informasi,penilaian_awal_keperawatan_ranap_bayi.edukasi_menerima_informasi_keterangan,penilaian_awal_keperawatan_ranap_bayi.edukasi_nutrisi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.edukasi_penyakit,penilaian_awal_keperawatan_ranap_bayi.edukasi_pengobatan,penilaian_awal_keperawatan_ranap_bayi.edukasi_perawatan,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi1,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nilai_gizi1,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi2,penilaian_awal_keperawatan_ranap_bayi.nilai_gizi2,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi3,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nilai_gizi3,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi4,penilaian_awal_keperawatan_ranap_bayi.nilai_gizi4,penilaian_awal_keperawatan_ranap_bayi.total_nilai,"+
+                "penilaian_awal_keperawatan_ranap_bayi.keterangan_skrining_gizi,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala1,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai1,"+
+                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala2,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai2,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala3,"+
+                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai3,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala4,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai4,"+
+                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala5,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai5,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala6,"+
+                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai6,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala7,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai7,"+
+                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_totalnilai,penilaian_awal_keperawatan_ranap_bayi.hasil_skrining_penilaian_humptydumpty,penilaian_awal_keperawatan_ranap_bayi.nyeri_wajah,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_wajah,penilaian_awal_keperawatan_ranap_bayi.nyeri_kaki,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_kaki,penilaian_awal_keperawatan_ranap_bayi.nyeri_aktifitas,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_aktifitas,penilaian_awal_keperawatan_ranap_bayi.nyeri_menangis,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_menangis,penilaian_awal_keperawatan_ranap_bayi.nyeri_bersuara,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_bersuara,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_total,penilaian_awal_keperawatan_ranap_bayi.nyeri_kondisi,penilaian_awal_keperawatan_ranap_bayi.nyeri_lokasi,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nyeri_durasi,penilaian_awal_keperawatan_ranap_bayi.nyeri_frekuensi,penilaian_awal_keperawatan_ranap_bayi.nyeri_hilang,penilaian_awal_keperawatan_ranap_bayi.nyeri_hilang_keterangan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.nyeri_diberitahukan_pada_dokter,penilaian_awal_keperawatan_ranap_bayi.nyeri_diberitahukan_pada_dokter_keterangan,penilaian_awal_keperawatan_ranap_bayi.informasi_perencanaan_pulang,"+
+                "penilaian_awal_keperawatan_ranap_bayi.lama_ratarata,penilaian_awal_keperawatan_ranap_bayi.perencanaan_pulang,penilaian_awal_keperawatan_ranap_bayi.kondisi_klinis_pulang,"+
+                "penilaian_awal_keperawatan_ranap_bayi.perawatan_lanjutan_dirumah,penilaian_awal_keperawatan_ranap_bayi.cara_transportasi_pulang,penilaian_awal_keperawatan_ranap_bayi.transportasi_digunakan,"+
+                "penilaian_awal_keperawatan_ranap_bayi.rencana,penilaian_awal_keperawatan_ranap_bayi.nip1,penilaian_awal_keperawatan_ranap_bayi.nip2,penilaian_awal_keperawatan_ranap_bayi.kd_dokter,pengkaji1.nama as pengkaji1,"+
+                "pengkaji2.nama as pengkaji2,dokter.nm_dokter,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.pendamping_wali,'') as pendamping_wali,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_keterbatasan_fisik,'') as skrining_keterbatasan_fisik,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_diagnosa_kompleks,'') as skrining_diagnosa_kompleks,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_perawatan_lanjutan,'') as skrining_perawatan_lanjutan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_obat_antikoagulan,'') as skrining_obat_antikoagulan,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_jumlah_obat,'') as skrining_jumlah_obat,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_readmisi,'') as skrining_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_perburukan,'') as skrining_perburukan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_finansial,'') as skrining_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.lanjutan_form_perencanaan,'') as lanjutan_form_perencanaan,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.masalah_keperawatan,'') as masalah_keperawatan "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_awal_keperawatan_ranap_bayi on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap_bayi.no_rawat "+
-                "inner join petugas on penilaian_awal_keperawatan_ranap_bayi.nip=petugas.nip "+
+                "left join md_penilaian_awal_keperawatan_ranap_bayi_lanjutan on md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap_bayi.no_rawat "+
+                "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap_bayi.nip1=pengkaji1.nip "+
+                "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap_bayi.nip2=pengkaji2.nip "+
+                "inner join dokter on penilaian_awal_keperawatan_ranap_bayi.kd_dokter=dokter.kd_dokter "+
                 "inner join bahasa_pasien on bahasa_pasien.id=pasien.bahasa_pasien "+
-                "inner join cacat_fisik on cacat_fisik.id=pasien.cacat_fisik where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
+                "inner join penjab on penjab.kd_pj=reg_periksa.kd_pj "+
+                "where reg_periksa.no_rawat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
         }else{
             JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
@@ -7872,6 +8394,42 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     private widget.Table tbObat;
     private widget.Table tbRencanaDetail;
     private widget.Table tbRencanaKeperawatan;
+    private widget.Label jLabel289;
+    private widget.Label jLabel290;
+    private widget.ComboBox PendampingPulang;
+    private widget.Label jLabel291;
+    private widget.Label jLabel292;
+    private widget.Label jLabel293;
+    private widget.ComboBox DPKeterbatasanFisik;
+    private widget.Label jLabel294;
+    private widget.Label jLabel295;
+    private widget.ComboBox DPDiagnosaKompleks;
+    private widget.Label jLabel296;
+    private widget.Label jLabel297;
+    private widget.ComboBox DPPerawatanLanjutan;
+    private widget.Label jLabel298;
+    private widget.Label jLabel299;
+    private widget.ComboBox DPObatAntikoagulan;
+    private widget.Label jLabel300;
+    private widget.Label jLabel301;
+    private widget.ComboBox DPJumlahObat;
+    private widget.Label jLabel302;
+    private widget.Label jLabel303;
+    private widget.ComboBox DPReadmisi;
+    private widget.Label jLabel304;
+    private widget.Label jLabel305;
+    private widget.ComboBox DPPerburukan;
+    private widget.Label jLabel306;
+    private widget.Label jLabel307;
+    private widget.ComboBox DPFinansial;
+    private widget.Label jLabel308;
+    private widget.Label jLabel309;
+    private widget.ComboBox DPLanjutanForm;
+    private widget.Label jLabel310;
+    private widget.TextArea TMasalahKeperawatan;
+    private widget.ScrollPane scrollPane8;
+    private widget.TextArea DetailMasalahKeperawatan;
+    private widget.ScrollPane scrollPane10;
     // End of variables declaration//GEN-END:variables
 
     private void tampil() {
@@ -7880,9 +8438,9 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             ps=koneksi.prepareStatement(
                 "select penilaian_awal_keperawatan_ranap_bayi.no_rawat,penilaian_awal_keperawatan_ranap_bayi.tanggal,penilaian_awal_keperawatan_ranap_bayi.informasi,penilaian_awal_keperawatan_ranap_bayi.ket_informasi,"+
                 "penilaian_awal_keperawatan_ranap_bayi.tiba_diruang_rawat,penilaian_awal_keperawatan_ranap_bayi.rps,penilaian_awal_keperawatan_ranap_bayi.rpd,penilaian_awal_keperawatan_ranap_bayi.rpk,penilaian_awal_keperawatan_ranap_bayi.rpo,"+
-                "penilaian_awal_keperawatan_ranap_bayi.alergi,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_tengkurap,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_duduk,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berdiri,"+
-                "penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gigi_pertama,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berjalan,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_bicara,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_membaca,"+
-                "penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_menulis,penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gangguan_emosi,penilaian_awal_keperawatan_ranap_bayi.persalinan_anakke,penilaian_awal_keperawatan_ranap_bayi.persalinan_darisaudara,"+
+                "penilaian_awal_keperawatan_ranap_bayi.alergi,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_tengkurap,'') as tumbuh_kembang_tengkurap,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_duduk,'') as tumbuh_kembang_duduk,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berdiri,'') as tumbuh_kembang_berdiri,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gigi_pertama,'') as tumbuh_kembang_gigi_pertama,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_berjalan,'') as tumbuh_kembang_berjalan,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_bicara,'') as tumbuh_kembang_bicara,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_membaca,'') as tumbuh_kembang_membaca,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_menulis,'') as tumbuh_kembang_menulis,ifnull(penilaian_awal_keperawatan_ranap_bayi.tumbuh_kembang_gangguan_emosi,'') as tumbuh_kembang_gangguan_emosi,penilaian_awal_keperawatan_ranap_bayi.persalinan_anakke,penilaian_awal_keperawatan_ranap_bayi.persalinan_darisaudara,"+
                 "penilaian_awal_keperawatan_ranap_bayi.persalinan_kelahiran,penilaian_awal_keperawatan_ranap_bayi.persalinan_kelahiran_keterangan,penilaian_awal_keperawatan_ranap_bayi.persalinan_umur_kelahiran,penilaian_awal_keperawatan_ranap_bayi.persalinan_kelainan_bawaan,"+
                 "penilaian_awal_keperawatan_ranap_bayi.persalinan_kelainan_bawaan_keterangan,penilaian_awal_keperawatan_ranap_bayi.persalinan_bb_lahir,penilaian_awal_keperawatan_ranap_bayi.persalinan_pb_lahir,penilaian_awal_keperawatan_ranap_bayi.persalinan_lainnya,"+
                 "penilaian_awal_keperawatan_ranap_bayi.fisik_kesadaran,penilaian_awal_keperawatan_ranap_bayi.fisik_gcs,penilaian_awal_keperawatan_ranap_bayi.fisik_td,penilaian_awal_keperawatan_ranap_bayi.fisik_rr,penilaian_awal_keperawatan_ranap_bayi.fisik_suhu,"+
@@ -7912,22 +8470,24 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 "penilaian_awal_keperawatan_ranap_bayi.edukasi_penyakit,penilaian_awal_keperawatan_ranap_bayi.edukasi_pengobatan,penilaian_awal_keperawatan_ranap_bayi.edukasi_perawatan,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi1,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nilai_gizi1,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi2,penilaian_awal_keperawatan_ranap_bayi.nilai_gizi2,penilaian_awal_keperawatan_ranap_bayi.skrining_gizi3,penilaian_awal_keperawatan_ranap_bayi.nilai_gizi3,"+
                 "penilaian_awal_keperawatan_ranap_bayi.skrining_gizi4,penilaian_awal_keperawatan_ranap_bayi.nilai_gizi4,penilaian_awal_keperawatan_ranap_bayi.total_nilai,penilaian_awal_keperawatan_ranap_bayi.keterangan_skrining_gizi,"+
-                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala1,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai1,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala2,"+
-                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai2,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala3,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai3,"+
-                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala4,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai4,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala5,"+
-                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai5,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala6,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai6,"+
-                "penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala7,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai7,penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_totalnilai,"+
-                "penilaian_awal_keperawatan_ranap_bayi.hasil_skrining_penilaian_humptydumpty,penilaian_awal_keperawatan_ranap_bayi.nyeri_wajah,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_wajah,penilaian_awal_keperawatan_ranap_bayi.nyeri_kaki,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala1,'') as penilaian_humptydumpty_skala1,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai1,'') as penilaian_humptydumpty_nilai1,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala2,'') as penilaian_humptydumpty_skala2,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai2,'') as penilaian_humptydumpty_nilai2,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala3,'') as penilaian_humptydumpty_skala3,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai3,'') as penilaian_humptydumpty_nilai3,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala4,'') as penilaian_humptydumpty_skala4,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai4,'') as penilaian_humptydumpty_nilai4,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala5,'') as penilaian_humptydumpty_skala5,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai5,'') as penilaian_humptydumpty_nilai5,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala6,'') as penilaian_humptydumpty_skala6,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai6,'') as penilaian_humptydumpty_nilai6,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_skala7,'') as penilaian_humptydumpty_skala7,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_nilai7,'') as penilaian_humptydumpty_nilai7,ifnull(penilaian_awal_keperawatan_ranap_bayi.penilaian_humptydumpty_totalnilai,'') as penilaian_humptydumpty_totalnilai,"+
+                "ifnull(penilaian_awal_keperawatan_ranap_bayi.hasil_skrining_penilaian_humptydumpty,'') as hasil_skrining_penilaian_humptydumpty,penilaian_awal_keperawatan_ranap_bayi.nyeri_wajah,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_wajah,penilaian_awal_keperawatan_ranap_bayi.nyeri_kaki,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_kaki,penilaian_awal_keperawatan_ranap_bayi.nyeri_aktifitas,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_aktifitas,penilaian_awal_keperawatan_ranap_bayi.nyeri_menangis,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_menangis,penilaian_awal_keperawatan_ranap_bayi.nyeri_bersuara,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_bersuara,penilaian_awal_keperawatan_ranap_bayi.nyeri_nilai_total,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nyeri_kondisi,penilaian_awal_keperawatan_ranap_bayi.nyeri_lokasi,penilaian_awal_keperawatan_ranap_bayi.nyeri_durasi,penilaian_awal_keperawatan_ranap_bayi.nyeri_frekuensi,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nyeri_hilang,penilaian_awal_keperawatan_ranap_bayi.nyeri_hilang_keterangan,penilaian_awal_keperawatan_ranap_bayi.nyeri_diberitahukan_pada_dokter,penilaian_awal_keperawatan_ranap_bayi.nyeri_diberitahukan_pada_dokter_keterangan,"+
                 "penilaian_awal_keperawatan_ranap_bayi.informasi_perencanaan_pulang,penilaian_awal_keperawatan_ranap_bayi.lama_ratarata,penilaian_awal_keperawatan_ranap_bayi.perencanaan_pulang,penilaian_awal_keperawatan_ranap_bayi.kondisi_klinis_pulang,"+
-                "penilaian_awal_keperawatan_ranap_bayi.perawatan_lanjutan_dirumah,penilaian_awal_keperawatan_ranap_bayi.cara_transportasi_pulang,penilaian_awal_keperawatan_ranap_bayi.transportasi_digunakan,penilaian_awal_keperawatan_ranap_bayi.rencana,"+
+                "penilaian_awal_keperawatan_ranap_bayi.perawatan_lanjutan_dirumah,penilaian_awal_keperawatan_ranap_bayi.cara_transportasi_pulang,penilaian_awal_keperawatan_ranap_bayi.transportasi_digunakan,ifnull(penilaian_awal_keperawatan_ranap_bayi.rencana,'') as rencana,"+
                 "penilaian_awal_keperawatan_ranap_bayi.nip1,penilaian_awal_keperawatan_ranap_bayi.nip2,penilaian_awal_keperawatan_ranap_bayi.kd_dokter,pasien.tgl_lahir,pasien.jk,pengkaji1.nama as pengkaji1,pengkaji2.nama as pengkaji2,dokter.nm_dokter,"+
-                "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa "+
+                "reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.agama,pasien.pnd,penjab.png_jawab,bahasa_pasien.nama_bahasa,"+
+                "ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.pendamping_wali,'') as pendamping_wali,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_keterbatasan_fisik,'') as skrining_keterbatasan_fisik,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_diagnosa_kompleks,'') as skrining_diagnosa_kompleks,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_perawatan_lanjutan,'') as skrining_perawatan_lanjutan,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_obat_antikoagulan,'') as skrining_obat_antikoagulan,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_jumlah_obat,'') as skrining_jumlah_obat,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_readmisi,'') as skrining_readmisi,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_perburukan,'') as skrining_perburukan,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.skrining_finansial,'') as skrining_finansial,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.lanjutan_form_perencanaan,'') as lanjutan_form_perencanaan,ifnull(md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.masalah_keperawatan,'') as masalah_keperawatan "+
                 "from reg_periksa inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
                 "inner join penilaian_awal_keperawatan_ranap_bayi on reg_periksa.no_rawat=penilaian_awal_keperawatan_ranap_bayi.no_rawat "+
+                "left join md_penilaian_awal_keperawatan_ranap_bayi_lanjutan on md_penilaian_awal_keperawatan_ranap_bayi_lanjutan.no_rawat=penilaian_awal_keperawatan_ranap_bayi.no_rawat "+
                 "inner join petugas as pengkaji1 on penilaian_awal_keperawatan_ranap_bayi.nip1=pengkaji1.nip "+
                 "inner join petugas as pengkaji2 on penilaian_awal_keperawatan_ranap_bayi.nip2=pengkaji2.nip "+
                 "inner join dokter on penilaian_awal_keperawatan_ranap_bayi.kd_dokter=dokter.kd_dokter "+
@@ -7982,7 +8542,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                         rs.getString("nyeri_nilai_aktifitas"),rs.getString("nyeri_menangis"),rs.getString("nyeri_nilai_menangis"),rs.getString("nyeri_bersuara"),rs.getString("nyeri_nilai_bersuara"),rs.getString("nyeri_nilai_total"),rs.getString("nyeri_kondisi"),
                         rs.getString("nyeri_lokasi"),rs.getString("nyeri_durasi"),rs.getString("nyeri_frekuensi"),rs.getString("nyeri_hilang"),rs.getString("nyeri_hilang_keterangan"),rs.getString("nyeri_diberitahukan_pada_dokter"),rs.getString("nyeri_diberitahukan_pada_dokter_keterangan"),
                         rs.getString("informasi_perencanaan_pulang"),rs.getString("lama_ratarata"),rs.getString("perencanaan_pulang"),rs.getString("kondisi_klinis_pulang"),rs.getString("perawatan_lanjutan_dirumah"),rs.getString("cara_transportasi_pulang"),
-                        rs.getString("transportasi_digunakan"),rs.getString("rencana")
+                        rs.getString("transportasi_digunakan"),rs.getString("rencana"),rs.getString("pendamping_wali"),rs.getString("skrining_keterbatasan_fisik"),rs.getString("skrining_diagnosa_kompleks"),rs.getString("skrining_perawatan_lanjutan"),rs.getString("skrining_obat_antikoagulan"),rs.getString("skrining_jumlah_obat"),rs.getString("skrining_readmisi"),rs.getString("skrining_perburukan"),rs.getString("skrining_finansial"),rs.getString("lanjutan_form_perencanaan"),rs.getString("masalah_keperawatan")
                     });
                 }
             } catch (Exception e) {
@@ -8185,6 +8745,17 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         CaraTransportasiPulang.setSelectedIndex(0);
         TransportasiYangDigunakan.setSelectedIndex(0);
         Rencana.setText("");
+        PendampingPulang.setSelectedIndex(0);
+        DPKeterbatasanFisik.setSelectedIndex(0);
+        DPDiagnosaKompleks.setSelectedIndex(0);
+        DPPerawatanLanjutan.setSelectedIndex(0);
+        DPObatAntikoagulan.setSelectedIndex(0);
+        DPJumlahObat.setSelectedIndex(0);
+        DPReadmisi.setSelectedIndex(0);
+        DPPerburukan.setSelectedIndex(0);
+        DPFinansial.setSelectedIndex(0);
+        DPLanjutanForm.setSelectedIndex(0);
+        TMasalahKeperawatan.setText("");
         for (i = 0; i < tabModeMasalah.getRowCount(); i++) {
             tabModeMasalah.setValueAt(false,i,0);
         }
@@ -8388,6 +8959,30 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             CaraTransportasiPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),194).toString());                
             TransportasiYangDigunakan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),195).toString());                
             Rencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),196).toString());  
+            if(tbObat.getValueAt(tbObat.getSelectedRow(),197).toString().equals("")){
+                PendampingPulang.setSelectedIndex(0);
+                DPKeterbatasanFisik.setSelectedIndex(0);
+                DPDiagnosaKompleks.setSelectedIndex(0);
+                DPPerawatanLanjutan.setSelectedIndex(0);
+                DPObatAntikoagulan.setSelectedIndex(0);
+                DPJumlahObat.setSelectedIndex(0);
+                DPReadmisi.setSelectedIndex(0);
+                DPPerburukan.setSelectedIndex(0);
+                DPFinansial.setSelectedIndex(0);
+                DPLanjutanForm.setSelectedIndex(0);
+            }else{
+                PendampingPulang.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),197).toString());
+                DPKeterbatasanFisik.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),198).toString());
+                DPDiagnosaKompleks.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),199).toString());
+                DPPerawatanLanjutan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),200).toString());
+                DPObatAntikoagulan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),201).toString());
+                DPJumlahObat.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),202).toString());
+                DPReadmisi.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),203).toString());
+                DPPerburukan.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),204).toString());
+                DPFinansial.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),205).toString());
+                DPLanjutanForm.setSelectedItem(tbObat.getValueAt(tbObat.getSelectedRow(),206).toString());
+            }
+            TMasalahKeperawatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),207).toString());
             Valid.tabelKosong(tabModeMasalah);
             Valid.tabelKosong(tabModeRencana);
             Valid.tabelKosong(tabModeImunisasi);
@@ -8411,6 +9006,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             Valid.SetTgl2(TglAsuhan,tbObat.getValueAt(tbObat.getSelectedRow(),11).toString());    
             Valid.SetTgl(TanggalPulang,tbObat.getValueAt(tbObat.getSelectedRow(),191).toString());  
         }
+        isHumptyDumpty();
     }
 
     private void isRawat() {
@@ -8511,6 +9107,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
             TNoRM1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString());
             TPasien1.setText(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString()); 
             DetailRencana.setText(tbObat.getValueAt(tbObat.getSelectedRow(),196).toString());
+            DetailMasalahKeperawatan.setText(tbObat.getValueAt(tbObat.getSelectedRow(),207).toString());
             try {
                 Valid.tabelKosong(tabModeDetailMasalah);
                 ps=koneksi.prepareStatement(
@@ -8633,6 +9230,8 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         if(Sequel.queryu2tf("delete from penilaian_awal_keperawatan_ranap_bayi where no_rawat=?",1,new String[]{
             tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()
         })==true){
+            Sequel.meghapus("md_penilaian_awal_keperawatan_ranap_bayi_lanjutan","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
+            DetailMasalahKeperawatan.setText("");
             TNoRM1.setText("");
             TPasien1.setText("");
             Valid.tabelKosong(tabModeDetailMasalah);
@@ -8647,6 +9246,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     }
 
     private void ganti() {
+        isHumptyDumpty();
         if(Sequel.mengedittf("penilaian_awal_keperawatan_ranap_bayi","no_rawat=?","no_rawat=?,tanggal=?,informasi=?,ket_informasi=?,tiba_diruang_rawat=?,rps=?,rpd=?,rpk=?,rpo=?,alergi=?,tumbuh_kembang_tengkurap=?,tumbuh_kembang_duduk=?,tumbuh_kembang_berdiri=?,tumbuh_kembang_gigi_pertama=?,tumbuh_kembang_berjalan=?,tumbuh_kembang_bicara=?,tumbuh_kembang_membaca=?,tumbuh_kembang_menulis=?,tumbuh_kembang_gangguan_emosi=?,persalinan_anakke=?,persalinan_darisaudara=?,persalinan_kelahiran=?,persalinan_kelahiran_keterangan=?,persalinan_umur_kelahiran=?,persalinan_kelainan_bawaan=?,persalinan_kelainan_bawaan_keterangan=?,persalinan_bb_lahir=?,persalinan_pb_lahir=?,persalinan_lainnya=?,fisik_kesadaran=?,fisik_gcs=?,fisik_td=?,fisik_rr=?,fisik_suhu=?,fisik_nadi=?,fisik_bb=?,fisik_tb=?,fisik_lp=?,fisik_lk=?,fisik_ld=?,saraf_pusat_kepala=?,saraf_pusat_kepala_keterangan=?,saraf_pusat_wajah=?,saraf_pusat_wajah_keterangan=?,saraf_pusat_leher=?,saraf_pusat_kejang=?,saraf_pusat_kejang_keterangan=?,saraf_pusat_sensorik=?,kardiovaskuler_pulsasi=?,kardiovaskuler_sirkulasi=?,kardiovaskuler_sirkulasi_keterangan=?,kardiovaskuler_denyut_nadi=?,respirasi_retraksi=?,respirasi_pola_nafas=?,respirasi_suara_nafas=?,respirasi_batuk=?,respirasi_volume=?,respirasi_jenis_pernapasan=?,respirasi_jenis_pernapasan_keterangan=?,respirasi_irama=?,gastro_mulut=?,gastro_mulut_keterangan=?,gastro_tenggorakan=?,gastro_tenggorakan_keterangan=?,gastro_lidah=?,gastro_lidah_keterangan=?,gastro_abdomen=?,gastro_abdomen_keterangan=?,gastro_gigi=?,gastro_gigi_keterangan=?,gastro_usus=?,gastro_anus=?,neurologi_sensorik=?,neurologi_pengilihatan=?,neurologi_pengilihatan_keterangan=?,neurologi_alat_bantu_penglihatan=?,neurologi_motorik=?,neurologi_pendengaran=?,neurologi_bicara=?,neurologi_bicara_keterangan=?,neurologi_otot=?,inte_kulit=?,inte_warna_kulit=?,inte_tugor=?,inte_decubi=?,musku_odema=?,musku_odema_keterangan=?,musku_pegerakansendi=?,musku_otot=?,musku_fraktur=?,musku_fraktur_keterangan=?,musku_nyerisendi=?,musku_nyerisendi_keterangan=?,eliminasi_bab_frekuensi=?,eliminasi_bab_frekuensi_per=?,eliminasi_bab_konsistesi=?,eliminasi_bab_warna=?,eliminasi_bak_frekuensi=?,eliminasi_bak_frekuensi_per=?,eliminasi_bak_warna=?,eliminasi_bak_lainlain=?,psiko_kondisi=?,psiko_perilaku=?,psiko_perilaku_keterangan=?,psiko_gangguan_jiwa=?,psiko_hubungan_pasien=?,psiko_tinggal_dengan=?,psiko_tinggal_dengan_keterangan=?,psiko_pekerjaan_pj=?,psiko_nilai_kepercayaan=?,psiko_nilai_kepercayaan_keterangan=?,psiko_pendidikan_pj=?,psiko_edukasi=?,psiko_edukasi_keterangan=?,edukasi_bahasa=?,edukasi_baca_tulis=?,edukasi_penerjemah=?,edukasi_penerjemah_keterangan=?,edukasi_terdapat_hambatan=?,edukasi_hambatan_belajar=?,edukasi_hambatan_belajar_keterangan=?,edukasi_hambatan_bicara=?,edukasi_bahasa_isyarat=?,edukasi_cara_belajar=?,edukasi_menerima_informasi=?,edukasi_menerima_informasi_keterangan=?,edukasi_nutrisi=?,edukasi_penyakit=?,edukasi_pengobatan=?,edukasi_perawatan=?,skrining_gizi1=?,nilai_gizi1=?,skrining_gizi2=?,nilai_gizi2=?,skrining_gizi3=?,nilai_gizi3=?,skrining_gizi4=?,nilai_gizi4=?,total_nilai=?,keterangan_skrining_gizi=?,penilaian_humptydumpty_skala1=?,penilaian_humptydumpty_nilai1=?,penilaian_humptydumpty_skala2=?,penilaian_humptydumpty_nilai2=?,penilaian_humptydumpty_skala3=?,penilaian_humptydumpty_nilai3=?,penilaian_humptydumpty_skala4=?,penilaian_humptydumpty_nilai4=?,penilaian_humptydumpty_skala5=?,penilaian_humptydumpty_nilai5=?,penilaian_humptydumpty_skala6=?,penilaian_humptydumpty_nilai6=?,penilaian_humptydumpty_skala7=?,penilaian_humptydumpty_nilai7=?,penilaian_humptydumpty_totalnilai=?,hasil_skrining_penilaian_humptydumpty=?,nyeri_wajah=?,nyeri_nilai_wajah=?,nyeri_kaki=?,nyeri_nilai_kaki=?,nyeri_aktifitas=?,nyeri_nilai_aktifitas=?,nyeri_menangis=?,nyeri_nilai_menangis=?,nyeri_bersuara=?,nyeri_nilai_bersuara=?,nyeri_nilai_total=?,nyeri_kondisi=?,nyeri_lokasi=?,nyeri_durasi=?,nyeri_frekuensi=?,nyeri_hilang=?,nyeri_hilang_keterangan=?,nyeri_diberitahukan_pada_dokter=?,nyeri_diberitahukan_pada_dokter_keterangan=?,informasi_perencanaan_pulang=?,lama_ratarata=?,perencanaan_pulang=?,kondisi_klinis_pulang=?,perawatan_lanjutan_dirumah=?,cara_transportasi_pulang=?,transportasi_digunakan=?,rencana=?,nip1=?,nip2=?,kd_dokter=?",187,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Anamnesis.getSelectedItem().toString(),KetAnamnesis.getText(),TibadiRuang.getSelectedItem().toString(),RPS.getText(),RPD.getText(),RPK.getText(),RPO.getText(),Alergi.getText(),UsiaTengkurap.getText(),UsiaDuduk.getText(),UsiaBerdiri.getText(),UsiaGigi.getText(),UsiaBerjalan.getText(),UsiaBicara.getText(),UsiaMembaca.getText(),UsiaMenulis.getText(),
                 GangguanEmosi.getText(),Anakke.getText(),DariSaudara.getText(),CaraKelahiran.getSelectedItem().toString(),KetCaraKelahiran.getText(),UmurKelahiran.getSelectedItem().toString(),KelainanBawaan.getSelectedItem().toString(),KetKelainanBawaan.getText(),BBLahir.getText(),PBLahir.getText(),RiwayatPersalinanLainnya.getText(),Kesadaran.getSelectedItem().toString(),GCS.getText(),TD.getText(),RR.getText(),Suhu.getText(),Nadi.getText(),BB.getText(),TB.getText(),LP.getText(),
@@ -8860,6 +9460,26 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                 tbObat.setValueAt(CaraTransportasiPulang.getSelectedItem().toString(),tbObat.getSelectedRow(),194);                
                 tbObat.setValueAt(TransportasiYangDigunakan.getSelectedItem().toString(),tbObat.getSelectedRow(),195);                
                 tbObat.setValueAt(Rencana.getText(),tbObat.getSelectedRow(),196);   
+                tbObat.setValueAt(PendampingPulang.getSelectedItem().toString(),tbObat.getSelectedRow(),197);
+                tbObat.setValueAt(DPKeterbatasanFisik.getSelectedItem().toString(),tbObat.getSelectedRow(),198);
+                tbObat.setValueAt(DPDiagnosaKompleks.getSelectedItem().toString(),tbObat.getSelectedRow(),199);
+                tbObat.setValueAt(DPPerawatanLanjutan.getSelectedItem().toString(),tbObat.getSelectedRow(),200);
+                tbObat.setValueAt(DPObatAntikoagulan.getSelectedItem().toString(),tbObat.getSelectedRow(),201);
+                tbObat.setValueAt(DPJumlahObat.getSelectedItem().toString(),tbObat.getSelectedRow(),202);
+                tbObat.setValueAt(DPReadmisi.getSelectedItem().toString(),tbObat.getSelectedRow(),203);
+                tbObat.setValueAt(DPPerburukan.getSelectedItem().toString(),tbObat.getSelectedRow(),204);
+                tbObat.setValueAt(DPFinansial.getSelectedItem().toString(),tbObat.getSelectedRow(),205);
+                tbObat.setValueAt(DPLanjutanForm.getSelectedItem().toString(),tbObat.getSelectedRow(),206);
+                tbObat.setValueAt(TMasalahKeperawatan.getText(),tbObat.getSelectedRow(),207);
+                if(Sequel.cariIsiAngka("select count(no_rawat) from md_penilaian_awal_keperawatan_ranap_bayi_lanjutan where no_rawat=?",TNoRw.getText())>0){
+                    Sequel.mengedittf("md_penilaian_awal_keperawatan_ranap_bayi_lanjutan","no_rawat=?","pendamping_wali=?,skrining_keterbatasan_fisik=?,skrining_diagnosa_kompleks=?,skrining_perawatan_lanjutan=?,skrining_obat_antikoagulan=?,skrining_jumlah_obat=?,skrining_readmisi=?,skrining_perburukan=?,skrining_finansial=?,lanjutan_form_perencanaan=?,masalah_keperawatan=?",12,new String[]{
+                        PendampingPulang.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPLanjutanForm.getSelectedItem().toString(),TMasalahKeperawatan.getText(),TNoRw.getText()
+                    });
+                }else{
+                    Sequel.menyimpantf2("md_penilaian_awal_keperawatan_ranap_bayi_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?",12,new String[]{
+                        TNoRw.getText(),PendampingPulang.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPLanjutanForm.getSelectedItem().toString(),TMasalahKeperawatan.getText()
+                    });
+                }
                 Sequel.meghapus("penilaian_awal_keperawatan_ranap_bayi_masalah","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 Sequel.meghapus("penilaian_awal_keperawatan_ranap_bayi_rencana","no_rawat",tbObat.getValueAt(tbObat.getSelectedRow(),0).toString());
                 Valid.tabelKosong(tabModeDetailMasalah);
@@ -8891,6 +9511,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                     });
                 }
                 DetailRencana.setText(Rencana.getText());
+                DetailMasalahKeperawatan.setText(TMasalahKeperawatan.getText());
                 TNoRM1.setText(TNoRM.getText());
                 TPasien1.setText(TPasien.getText());
                 emptTeks();
@@ -9073,6 +9694,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
     }
     
     private void simpan() {
+        isHumptyDumpty();
         if(Sequel.menyimpantf("penilaian_awal_keperawatan_ranap_bayi","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","No.Rawat",186,new String[]{
                 TNoRw.getText(),Valid.SetTgl(TglAsuhan.getSelectedItem()+"")+" "+TglAsuhan.getSelectedItem().toString().substring(11,19),Anamnesis.getSelectedItem().toString(),KetAnamnesis.getText(),TibadiRuang.getSelectedItem().toString(),RPS.getText(),RPD.getText(),RPK.getText(),RPO.getText(),Alergi.getText(),UsiaTengkurap.getText(),UsiaDuduk.getText(),UsiaBerdiri.getText(),UsiaGigi.getText(),UsiaBerjalan.getText(),UsiaBicara.getText(),UsiaMembaca.getText(),UsiaMenulis.getText(),
                 GangguanEmosi.getText(),Anakke.getText(),DariSaudara.getText(),CaraKelahiran.getSelectedItem().toString(),KetCaraKelahiran.getText(),UmurKelahiran.getSelectedItem().toString(),KelainanBawaan.getSelectedItem().toString(),KetKelainanBawaan.getText(),BBLahir.getText(),PBLahir.getText(),RiwayatPersalinanLainnya.getText(),Kesadaran.getSelectedItem().toString(),GCS.getText(),TD.getText(),RR.getText(),Suhu.getText(),Nadi.getText(),BB.getText(),TB.getText(),LP.getText(),
@@ -9103,7 +9725,11 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                     PemahamanPenyakit.getSelectedItem().toString(),PemahamanPengobatan.getSelectedItem().toString(),PemahamanPerawatan.getSelectedItem().toString(),SG1.getSelectedItem().toString(),NilaiGizi1.getText(),SG2.getSelectedItem().toString(),NilaiGizi2.getText(),SG3.getSelectedItem().toString(),NilaiGizi3.getText(),SG4.getSelectedItem().toString(),NilaiGizi4.getText(),TotalNilaiGizi.getText(),KeteranganSkriningGizi.getText(),SkalaResiko1.getSelectedItem().toString(),NilaiResiko1.getText(),
                     SkalaResiko2.getSelectedItem().toString(),NilaiResiko2.getText(),SkalaResiko3.getSelectedItem().toString(),NilaiResiko3.getText(),SkalaResiko4.getSelectedItem().toString(),NilaiResiko4.getText(),SkalaResiko5.getSelectedItem().toString(),NilaiResiko5.getText(),SkalaResiko6.getSelectedItem().toString(),NilaiResiko6.getText(),SkalaResiko7.getSelectedItem().toString(),NilaiResiko7.getText(),NilaiResikoTotal.getText(),KeteranganTingkatRisiko.getText(),SkalaWajah.getSelectedItem().toString(),
                     NilaiWajah.getText(),SkalaKaki.getSelectedItem().toString(),NilaiKaki.getText(),SkalaAktifitas.getSelectedItem().toString(),NilaiAktifitas.getText(),SkalaMenangis.getSelectedItem().toString(),NilaiMenangis.getText(),SkalaBersuara.getSelectedItem().toString(),NilaiBersuara.getText(),SkalaNyeri.getText(),Nyeri.getSelectedItem().toString(),LokasiNyeri.getText(),DurasiNyeri.getText(),FrekuensiNyeri.getText(),NyeriHilang.getSelectedItem().toString(),KetNyeriHilang.getText(),
-                    NyeriPadaDokter.getSelectedItem().toString(),NyeriJamDiberitahuDokter.getText(),InformasiPerencanaanPulang.getSelectedItem().toString(),LamaRatarata.getText(),Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KondisiPulang.getText(),PerawatanLanjutan.getText(),CaraTransportasiPulang.getSelectedItem().toString(),TransportasiYangDigunakan.getSelectedItem().toString(),Rencana.getText()
+                    NyeriPadaDokter.getSelectedItem().toString(),NyeriJamDiberitahuDokter.getText(),InformasiPerencanaanPulang.getSelectedItem().toString(),LamaRatarata.getText(),Valid.SetTgl(TanggalPulang.getSelectedItem()+""),KondisiPulang.getText(),PerawatanLanjutan.getText(),CaraTransportasiPulang.getSelectedItem().toString(),TransportasiYangDigunakan.getSelectedItem().toString(),Rencana.getText(),
+                    PendampingPulang.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPLanjutanForm.getSelectedItem().toString(),TMasalahKeperawatan.getText()
+                });
+                Sequel.menyimpantf2("md_penilaian_awal_keperawatan_ranap_bayi_lanjutan","?,?,?,?,?,?,?,?,?,?,?,?",12,new String[]{
+                    TNoRw.getText(),PendampingPulang.getSelectedItem().toString(),DPKeterbatasanFisik.getSelectedItem().toString(),DPDiagnosaKompleks.getSelectedItem().toString(),DPPerawatanLanjutan.getSelectedItem().toString(),DPObatAntikoagulan.getSelectedItem().toString(),DPJumlahObat.getSelectedItem().toString(),DPReadmisi.getSelectedItem().toString(),DPPerburukan.getSelectedItem().toString(),DPFinansial.getSelectedItem().toString(),DPLanjutanForm.getSelectedItem().toString(),TMasalahKeperawatan.getText()
                 });
                 for (i = 0; i < tbMasalahKeperawatan.getRowCount(); i++) {
                     if(tbMasalahKeperawatan.getValueAt(i,0).toString().equals("true")){
@@ -9124,6 +9750,7 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
                     }
                 }
                 DetailRencana.setText(Rencana.getText());
+                DetailMasalahKeperawatan.setText(TMasalahKeperawatan.getText());
                 TNoRM1.setText(TNoRM.getText());
                 TPasien1.setText(TPasien.getText());
                 LCount.setText(""+tabMode.getRowCount());
@@ -9131,6 +9758,27 @@ public final class RMPenilaianAwalKeperawatanRanapBayiAnak extends javax.swing.J
         }
     }
     
+    private void isHumptyDumpty(){
+        SkalaResiko1ItemStateChanged(null);
+        SkalaResiko2ItemStateChanged(null);
+        SkalaResiko3ItemStateChanged(null);
+        SkalaResiko4ItemStateChanged(null);
+        SkalaResiko5ItemStateChanged(null);
+        SkalaResiko6ItemStateChanged(null);
+        SkalaResiko7ItemStateChanged(null);
+    }
+    
+    private void isSkriningDischargePlanning(){
+        if(DPKeterbatasanFisik.getSelectedItem().toString().equals("Ya")||DPDiagnosaKompleks.getSelectedItem().toString().equals("Ya")||
+                DPPerawatanLanjutan.getSelectedItem().toString().equals("Ya")||DPObatAntikoagulan.getSelectedItem().toString().equals("Ya")||
+                DPJumlahObat.getSelectedItem().toString().equals("Ya")||DPReadmisi.getSelectedItem().toString().equals("Ya")||
+                DPPerburukan.getSelectedItem().toString().equals("Ya")||DPFinansial.getSelectedItem().toString().equals("Ya")){
+            DPLanjutanForm.setSelectedItem("Ya");
+        }else{
+            DPLanjutanForm.setSelectedItem("Tidak");
+        }
+    }
+
     private void isTotalResikoJatuh(){
         try {
             NilaiResikoTotal.setText((Integer.parseInt(NilaiResiko1.getText())+Integer.parseInt(NilaiResiko2.getText())+Integer.parseInt(NilaiResiko3.getText())+Integer.parseInt(NilaiResiko4.getText())+Integer.parseInt(NilaiResiko5.getText())+Integer.parseInt(NilaiResiko6.getText())+Integer.parseInt(NilaiResiko7.getText()))+"");
